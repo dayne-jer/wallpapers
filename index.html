@@ -357,7 +357,8 @@ footer a{color:var(--ink)}
 .monrow{display:flex;justify-content:center;align-items:flex-end;gap:0}
 .mon{flex:0 1 min(860px,calc((100svh - 280px) * 1.62));min-width:0;display:flex;flex-direction:column;transition:flex-basis .35s}
 .room.dual .mon{flex-basis:min(860px,calc((100svh - 280px) * 1.62))}
-.room.dual .rz>.lbw{max-width:none}
+.room.dual .rz>.lbw{max-width:none;width:100%}
+.room.dual .rz{display:flex;flex-direction:column;justify-content:flex-end}
 .mon.sec{display:none}.room.dual .mon.sec{display:flex}
 .room.swap .mon.main{order:2}
 .monb{border-radius:12px;padding:10px;background:linear-gradient(#22283d,#10131f);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
@@ -787,7 +788,12 @@ const lb=$("lb"),room=$("room"),rbg=$("rbg"),mini=$("mini");
 const ROOMS=/*ROOMS*/[{"id":"evening","name":"Brown","dual":{"f":"room-evening-2w.jpg","w":2196,"h":941,"s":[[493,267,602,339],[1100,267,605,340]]},"single":{"f":"room-evening-1w.jpg","w":2600,"h":1114,"s":[[862,257,875,493]]}},{"id":"rain","name":"Black","dual":{"f":"room-rain-2w.jpg","w":2196,"h":941,"s":[[492,266,603,340],[1100,266,605,340]]},"single":{"f":"room-rain-1w.jpg","w":2600,"h":1114,"s":[[862,257,875,493]]}},{"id":"morning","name":"White","dual":{"f":"room-morning-2w.jpg","w":2196,"h":941,"s":[[493,267,602,339],[1101,268,602,338]]},"single":{"f":"room-morning-1w.jpg","w":2600,"h":1114,"s":[[862,257,875,493]]}}]/*/ROOMS*/;
 let roomId="off";try{const v=localStorage.getItem("dj-room");if(v&&(v==="off"||ROOMS.some(r=>r.id===v)))roomId=v}catch(_){}
 const SCR={L:$("scrL"),R:$("scrR")};
+/* dual uses the same preview height as single: work out the single monitor's size (same rules as the CSS) and give dual at least that height */
+function dualHeight(){if(!dualOn){rz.style.minHeight=rz.style.height="";return}const vh=innerHeight,W=room.clientWidth,pad=Math.max(innerWidth*.04,24);
+ const w=Math.min(860,(vh-280)*1.62,Math.min(1080,W)-2*pad),neck=Math.min(34,Math.max(18,vh*.03)),top=Math.min(40,Math.max(20,vh*.035));
+ rz.style.minHeight=rz.style.height=Math.round(top+w*9/16+20+neck-2)+"px"}
 function layoutRoom(){
+ dualHeight();
  const R=ROOMS.find(r=>r.id===roomId),v=R&&(dualOn?R.dual:R.single);
  const on=!!v&&lb.classList.contains("open");room.classList.toggle("rm",on);
  $("roomn").textContent=v?R.name:"";
