@@ -49,6 +49,9 @@ nav .wrap{position:relative;display:flex;align-items:center;gap:10px;height:66px
 .pill[aria-pressed=true]{background:rgba(255,210,74,.2);border-color:#ffd24a;color:#ffd24a}
 @media(max-width:620px){.pill.h{display:none}.logo small{display:none}}
 .langw{position:relative}
+html:not(.app) .apponly{display:none!important}.app .noapp{display:none!important}
+.langm.appm{min-width:390px}.appm button span{white-space:nowrap}.langm.appm button[aria-checked]{color:var(--ink)}.langm.appm button.danger{color:#ff8fb3}.appm hr{border:0;border-top:1px solid var(--line);margin:4px 6px}.appm button.danger{color:#ff8fb3}
+.appbusy{cursor:default;opacity:.9}.apperr{color:#ff8fb3;font-size:13px;flex-basis:100%}.appnote{color:var(--mut,#a9b0c8);font-size:13px;flex-basis:100%}
 #langb .tri{width:21px;height:21px;margin:-2px 0}
 #langb .chev{width:14px;height:14px;opacity:.7;transition:transform .2s}#langb[aria-expanded=true] .chev{transform:rotate(180deg)}
 .langm{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;padding:6px;border-radius:14px;background:rgba(14,21,48,.97);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55);display:grid;gap:2px;z-index:30}
@@ -59,7 +62,7 @@ nav .wrap{position:relative;display:flex;align-items:center;gap:10px;height:66px
 </style>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="https://x.com/DayneJer" title="DayneJer on X / Twitter">DayneJer <small lang="ja" title="Live wallpapers">ライブ壁紙</small></a>
-  <a class="pill h" href="#gallery" id="navAll">Wallpapers</a><a class="pill h" href="#how">How to use</a><div class="langw notr"><button class="pill" id="langb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="i tri" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="trB" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><rect x="0.6" y="7.6" width="14.6" height="13" rx="3.2" fill="#000"/><path d="M17.4 3.3v1.4M13.4 5.6h8M15.3 5.9c.6 2.6 2.4 4.6 5.3 5.6M19.5 5.9c-.7 3-2.6 5-5.2 6" fill="none" stroke="#000" stroke-width="1.35" stroke-linecap="round"/></mask><mask id="trF" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path d="M5.2 17.4 7.9 10.9l2.7 6.5M6.3 15.2h3.2" fill="none" stroke="#000" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path mask="url(#trB)" d="M12.2 1.6h8.6a2.4 2.4 0 0 1 2.4 2.4v7.4a2.4 2.4 0 0 1-2.4 2.4h-.6l.4 3.4-3.6-3.4h-4.8a2.4 2.4 0 0 1-2.4-2.4V4a2.4 2.4 0 0 1 2.4-2.4z"/><path mask="url(#trF)" d="M3.8 8.4h8.2a2.4 2.4 0 0 1 2.4 2.4v6.8a2.4 2.4 0 0 1-2.4 2.4H7.4L3.6 23l.3-3H3.8a2.4 2.4 0 0 1-2.4-2.4v-6.8a2.4 2.4 0 0 1 2.4-2.4z"/></svg><b>English</b><svg class="i chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></svg></button><div class="langm" id="langm" role="menu" hidden></div></div><button class="pill" id="navSaved" type="button" style="cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#star"/></svg>Saved <b id="svn2">0</b></button>
+  <a class="pill h" href="#gallery" id="navAll">Wallpapers</a><a class="pill h noapp" href="#how">How to use</a><button class="pill apponly" id="appPause" type="button"><svg class="i" viewBox="0 0 24 24"><path id="appPauseP" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg><span id="appPauseT">Pause wallpapers</span></button><div class="langw apponly"><button class="pill" id="appGear" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-1.7-1L15 3.4h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button><div class="langm appm" id="appm" role="menu" hidden></div></div><div class="langw notr"><button class="pill" id="langb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="i tri" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="trB" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><rect x="0.6" y="7.6" width="14.6" height="13" rx="3.2" fill="#000"/><path d="M17.4 3.3v1.4M13.4 5.6h8M15.3 5.9c.6 2.6 2.4 4.6 5.3 5.6M19.5 5.9c-.7 3-2.6 5-5.2 6" fill="none" stroke="#000" stroke-width="1.35" stroke-linecap="round"/></mask><mask id="trF" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path d="M5.2 17.4 7.9 10.9l2.7 6.5M6.3 15.2h3.2" fill="none" stroke="#000" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path mask="url(#trB)" d="M12.2 1.6h8.6a2.4 2.4 0 0 1 2.4 2.4v7.4a2.4 2.4 0 0 1-2.4 2.4h-.6l.4 3.4-3.6-3.4h-4.8a2.4 2.4 0 0 1-2.4-2.4V4a2.4 2.4 0 0 1 2.4-2.4z"/><path mask="url(#trF)" d="M3.8 8.4h8.2a2.4 2.4 0 0 1 2.4 2.4v6.8a2.4 2.4 0 0 1-2.4 2.4H7.4L3.6 23l.3-3H3.8a2.4 2.4 0 0 1-2.4-2.4v-6.8a2.4 2.4 0 0 1 2.4-2.4z"/></svg><b>English</b><svg class="i chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></svg></button><div class="langm" id="langm" role="menu" hidden></div></div><button class="pill" id="navSaved" type="button" style="cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#star"/></svg>Saved <b id="svn2">0</b></button>
   <a class="pill" href="https://x.com/DayneJer" aria-label="DayneJer on X (Twitter)"><svg class="i" style="width:15px;height:15px"><use href="#x"/></svg><span class="xt">X / Twitter</span></a>
 </div></nav>
 
@@ -247,7 +250,7 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
 .step p{margin:0;color:var(--mute)}
 .step small{display:block;margin-top:10px;color:var(--ice);font-size:13px}
 </style>
-<section class="how" id="how"><div class="wrap">
+<section class="how noapp" id="how"><div class="wrap">
   <h2>Set one up in a minute</h2>
   <p class="sub">Every file is a silent MP4 that loops cleanly, so it works almost anywhere.</p>
   <div class="steps">
@@ -256,7 +259,7 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
     <div class="step"><span class="n">3</span><h3>Mac</h3><p>Wallpaper Engine doesn't run on Mac, but live wallpaper apps such as Backdrop or iWallpaper play these MP4s on your desktop, and some on the lock screen too.</p><small>Desktop, and lock screen with some apps.</small></div>
     <div class="step"><span class="n">4</span><h3>iPhone and Android</h3><p>iPhone: turn the MP4 into a Live Photo with a free converter app and set it as your lock screen; it plays a few seconds when you wake the phone. Android: use the Wallpaper Engine companion app or your phone's video wallpaper setting.</p><small>Phones show the centre of the scene.</small></div>
   </div>
-  <div class="geton"><span>Also on</span><a class="btn ghost" href="https://daynejer.itch.io/anime-live-wallpapers"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S2 9.7 2 8zm0 9.6c.9.3 2 .3 3-.2 1 .6 2.4.7 3.5.2 1 .5 2.5.5 3.5 0 1.1.5 2.5.4 3.5-.2 1 .5 2.1.5 3 .2V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm6 2.4v4h4v-4z"/></svg>itch.io</a></div>
+  <div class="geton noapp"><span>Also on</span><a class="btn ghost" href="https://daynejer.itch.io/anime-live-wallpapers"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S2 9.7 2 8zm0 9.6c.9.3 2 .3 3-.2 1 .6 2.4.7 3.5.2 1 .5 2.5.5 3.5 0 1.1.5 2.5.4 3.5-.2 1 .5 2.1.5 3 .2V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm6 2.4v4h4v-4z"/></svg>itch.io</a></div>
 </div></section>
 
 <style>
@@ -608,6 +611,9 @@ const CH=[["anime","Anime characters"],["game","Game characters"],["original","O
 const RS=[[1080,"1080p"],[720,"720p"]];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
+/* app mode: the site opened inside the DayneJer Wallpapers Windows app (?app=1). Download buttons become "Set as wallpaper". */
+var APP=/[?&]app=1(&|$)/.test(location.search)&&!!(window.chrome&&chrome.webview),AS={monitors:[],paused:false,settings:{}},ABUSY=null,AERR="";
+if(APP)document.documentElement.classList.add("app");
 const K=n=>n>=1000?(Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,"")+"K+":n>=100?Math.floor(n/100)*100+"+":n>=10?Math.floor(n/10)*10+"+":"";
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const byId=Object.fromEntries(W.map(w=>[w.id,w]));
@@ -768,13 +774,13 @@ function render(){const M=cur();
  const two=dualOn&&!same&&S.L!==S.R,O2=S[oth(sel)];
  $("sec2").innerHTML=!dualOn?"":same?"The same wallpaper is on both screens.":`${Cap(SIDE[oth(sel)])} screen: <b>${e(O2.t)}</b> · art by <a href="https://x.com/${e(O2.h)}" style="color:var(--pink)">${e(O2.a)}</a> · ${O2.r}p`;
  const paired=two&&pairs.some(p=>p[0]===S.L.id&&p[1]===S.R.id);
- $("lba").innerHTML=(two?dlA(S.L,"Download left")+dlA(S.R,"Download right",1)+`<button class="btn ghost" id="dlboth" type="button"><svg class="i"><use href="#dl"/></svg>Download both</button>`:dlA(M,`Download ${M.r}p MP4`))
+ $("lba").innerHTML=APP?appButtons(M,two):(two?dlA(S.L,"Download left")+dlA(S.R,"Download right",1)+`<button class="btn ghost" id="dlboth" type="button"><svg class="i"><use href="#dl"/></svg>Download both</button>`:dlA(M,`Download ${M.r}p MP4`))
   +(M.ws?`<a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${e(M.ws)}"><svg class="i"><use href="#steam"/></svg>Get it on Steam Workshop</a>`:`<span class="btn ghost" style="opacity:.55;cursor:default"><svg class="i"><use href="#steam"/></svg>Steam Workshop soon</span>`)
   +(two?`<button class="btn ghost" id="lbpair" type="button" aria-pressed="${paired}"><svg class="i"><use href="#star"/></svg><span>${paired?"Setup saved":"Save both as a setup"}</span></button>`:"")
   +`<a class="btn ghost" href="https://daynejer.itch.io/anime-live-wallpapers"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S2 9.7 2 8zm0 9.6c.9.3 2 .3 3-.2 1 .6 2.4.7 3.5.2 1 .5 2.5.5 3.5 0 1.1.5 2.5.4 3.5-.2 1 .5 2.1.5 3 .2V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm6 2.4v4h4v-4z"/></svg>Also on itch.io</a>`
   +`<button class="btn ghost" id="lbsv" type="button" data-sv="${e(M.id)}" aria-pressed="${saved.has(M.id)}"><svg class="i"><use href="#star"/></svg><span>${saved.has(M.id)?"Saved":two?`Save the ${SIDE[sel]} one`:"Save for later"}</span></button><small>Free for personal use</small>`;
  $("lbsv").onclick=()=>{toggleSave(M.id);render()};
- if(two){$("lbpair").onclick=()=>{savePair(S.L.id,S.R.id);render()};$("dlboth").onclick=()=>[S.L,S.R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${x.id}.mp4`;a.download=x.id+".mp4";document.body.appendChild(a);a.click();a.remove()},i*700))}
+ if(two){$("lbpair").onclick=()=>{savePair(S.L.id,S.R.id);render()};$("dlboth")&&($("dlboth").onclick=()=>[S.L,S.R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${x.id}.mp4`;a.download=x.id+".mp4";document.body.appendChild(a);a.click();a.remove()},i*700)))}
  stepBtn($("lbp"),qNb(M,-1),`Previous in ${Qlab}`);stepBtn($("lbn"),qNb(M,1),`Next in ${Qlab}`);
  const A=anc[sel].length?anc[sel]:[M,...similar(M)],onS=new Set(dualOn?[shown("L"),shown("R")]:[M]),DL=A.filter(o=>!onS.has(o)).slice(0,5);
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
@@ -993,7 +999,7 @@ function trText(t){const D=TR[LANG];if(!D)return t;const k=t.trim();if(!k)return
   .replace(/(\S+) likes/g,(_,n)=>`${D._likes} ${n}`).replace(/(\S+) saves/g,(_,n)=>`${D._saves} ${n}`).replace(/^(Left|Right) screen: /,(_,s)=>D[s+" screen"]+"：");
  return pre+o+post}
 const ATTRS=["placeholder","title","aria-label","data-tip"];
-function trNode(root){if(LANG==="en")return;
+function trNode(root){if(!root||LANG==="en")return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest("script,style,.notr")?1:2});
  for(let n;(n=w.nextNode());){if(n.__tr===n.nodeValue)continue;if(n.__en==null||n.nodeValue!==n.__tr)n.__en=n.nodeValue;const v=trText(n.__en);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v}
  const els=root.querySelectorAll?[root,...root.querySelectorAll("*")]:[];
@@ -1016,6 +1022,50 @@ trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attr
  if(!l){const nl=(navigator.languages||[navigator.language||"en"]).map(x=>x.toLowerCase());for(const x of nl){if(x.startsWith("ja")){l="ja";break}if(/^zh-(tw|hk|mo|hant)/.test(x)){l="zh-Hant";break}if(x.startsWith("zh")){l="zh-Hans";break}if(x.startsWith("en")){l="en";break}}}
  setLang(l||"en",false)}
 
+
+Object.assign(TR.ja,{"Set as wallpaper": "壁紙に設定", "Set both as wallpaper": "2 枚とも壁紙に設定", "Set on all screens": "すべての画面に設定", "✓ On your desktop": "✓ デスクトップに設定済み", "✓ On all screens": "✓ すべての画面に設定済み", "Left screen only": "左の画面だけ", "Right screen only": "右の画面だけ", "Middle screen only": "中央の画面だけ", "✓ Left screen": "✓ 左の画面", "✓ Right screen": "✓ 右の画面", "✓ Middle screen": "✓ 中央の画面", "Setting it up": "設定中", "Couldn't set it. Check your internet and try again.": "設定できませんでした。インターネット接続を確認して、もう一度お試しください。", "This PC has one screen, so this sets the one you're changing.": "この PC は画面が 1 つなので、変更中の壁紙を設定します。", "Pause wallpapers": "壁紙を一時停止", "Resume wallpapers": "壁紙を再生", "Settings": "設定", "Start with Windows": "Windows の起動時に開始", "Pause when a window covers the screen": "ウィンドウで画面が隠れたら一時停止", "Pause on battery": "バッテリー駆動中は一時停止", "Match the normal Windows wallpaper": "通常の Windows 壁紙もそろえる", "Turn off all wallpapers": "すべての壁紙をオフにする", "On your desktop": "デスクトップに設定中"});Object.assign(TR["zh-Hans"],{"Set as wallpaper": "设为壁纸", "Set both as wallpaper": "两张都设为壁纸", "Set on all screens": "设到所有屏幕", "✓ On your desktop": "✓ 已设为桌面壁纸", "✓ On all screens": "✓ 已设到所有屏幕", "Left screen only": "仅左屏", "Right screen only": "仅右屏", "Middle screen only": "仅中间屏", "✓ Left screen": "✓ 左屏", "✓ Right screen": "✓ 右屏", "✓ Middle screen": "✓ 中间屏", "Setting it up": "正在设置", "Couldn't set it. Check your internet and try again.": "设置失败，请检查网络后重试。", "This PC has one screen, so this sets the one you're changing.": "这台电脑只有一个屏幕，所以只会设置你正在更换的这张。", "Pause wallpapers": "暂停壁纸", "Resume wallpapers": "继续播放壁纸", "Settings": "设置", "Start with Windows": "开机时自动启动", "Pause when a window covers the screen": "窗口遮住屏幕时暂停", "Pause on battery": "使用电池时暂停", "Match the normal Windows wallpaper": "同步设置普通 Windows 壁纸", "Turn off all wallpapers": "关闭所有壁纸", "On your desktop": "桌面使用中"});Object.assign(TR["zh-Hant"],{"Set as wallpaper": "設為桌布", "Set both as wallpaper": "兩張都設為桌布", "Set on all screens": "設到所有螢幕", "✓ On your desktop": "✓ 已設為桌面桌布", "✓ On all screens": "✓ 已設到所有螢幕", "Left screen only": "僅左螢幕", "Right screen only": "僅右螢幕", "Middle screen only": "僅中間螢幕", "✓ Left screen": "✓ 左螢幕", "✓ Right screen": "✓ 右螢幕", "✓ Middle screen": "✓ 中間螢幕", "Setting it up": "正在設定", "Couldn't set it. Check your internet and try again.": "設定失敗，請檢查網路後重試。", "This PC has one screen, so this sets the one you're changing.": "這台電腦只有一個螢幕，所以只會設定你正在更換的這張。", "Pause wallpapers": "暫停桌布", "Resume wallpapers": "繼續播放桌布", "Settings": "設定", "Start with Windows": "開機時自動啟動", "Pause when a window covers the screen": "視窗遮住螢幕時暫停", "Pause on battery": "使用電池時暫停", "Match the normal Windows wallpaper": "同步設定一般 Windows 桌布", "Turn off all wallpapers": "關閉所有桌布", "On your desktop": "桌面使用中"});
+/* ---------- app mode (inside the DayneJer Wallpapers Windows app) ---------- */
+function appMonLabel(m,n){return n===2?(m.order?"Right screen":"Left screen"):n===3?["Left screen","Middle screen","Right screen"][m.order]:"Screen "+(m.order+1)}
+function appBtn(map,label,ghost){const n=Object.keys(map).length;return `<button class="btn${ghost?" ghost":""}" type="button" data-set="${e(JSON.stringify(map))}"><svg class="i"><use href="#${n>1?"desk2":"desk"}"/></svg>${label}</button>`}
+function appButtons(M,two){const ms=AS.monitors,n=ms.length;let h="";
+ if(ABUSY)h=`<span class="btn appbusy"><span>Setting it up</span>&nbsp;<span class="notr" id="apppct">${Math.round(ABUSY.p*100)}%</span></span>`;
+ else if(two&&n>=2){const on=ms[0].id===S.L.id&&ms[1].id===S.R.id;h=appBtn({0:S.L.id,1:S.R.id},on?"✓ On your desktop":"Set both as wallpaper",on)}
+ else if(n<=1)h=appBtn({0:M.id},ms[0]&&ms[0].id===M.id?"✓ On your desktop":"Set as wallpaper",ms[0]&&ms[0].id===M.id);
+ else{const all={};ms.forEach(m=>all[m.order]=M.id);const allOn=ms.every(m=>m.id===M.id);
+  h=appBtn(all,allOn?"✓ On all screens":"Set on all screens",allOn);
+  if(!allOn)h+=ms.map(m=>appBtn({[m.order]:M.id},m.id===M.id?"✓ "+appMonLabel(m,n):appMonLabel(m,n)+(n>3?"":" only"),1)).join("")}
+ if(two&&n<2&&!ABUSY)h+=`<small class="appnote">This PC has one screen, so this sets the one you're changing.</small>`;
+ const paired=two&&pairs.some(p=>p[0]===S.L.id&&p[1]===S.R.id);
+ if(two)h+=`<button class="btn ghost" id="lbpair" type="button" aria-pressed="${paired}"><svg class="i"><use href="#star"/></svg><span>${paired?"Setup saved":"Save both as a setup"}</span></button>`;
+ h+=`<button class="btn ghost" id="lbsv" type="button" data-sv="${e(M.id)}" aria-pressed="${saved.has(M.id)}"><svg class="i"><use href="#star"/></svg><span>${saved.has(M.id)?"Saved":two?`Save the ${SIDE[sel]} one`:"Save for later"}</span></button>`;
+ if(AERR)h+=`<small class="apperr">${AERR}</small>`;
+ return h}
+function appPost(o){try{chrome.webview.postMessage(o)}catch(_){}}
+function appApply(map){if(ABUSY)return;AERR="";ABUSY={p:0};appPost({cmd:"apply",screens:map});gc("app/set/"+Object.values(map).join("+"));appRefresh()}
+function appRefresh(){if(lb.classList.contains("open"))render();
+ const p=AS.paused;$("appPauseT").textContent=p?"Resume wallpapers":"Pause wallpapers";$("appPauseP").setAttribute("d",p?"M8 5v14l11-7z":"M7 5h4v14H7zm6 0h4v14h-4z");
+ const on=[...new Set(AS.monitors.map(m=>m.id).filter(Boolean))];
+ $("appcss").textContent=on.map(id=>`.card[data-id="${CSS.escape(id)}"] .m::after`).join(",")+(on.length?`{content:${JSON.stringify(trText("On your desktop"))};position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4)}`:"");
+ appMenu()}
+function appMenu(){const s=AS.settings||{},T=[["startup","Start with Windows"],["covered","Pause when a window covers the screen"],["battery","Pause on battery"],["still","Match the normal Windows wallpaper"]];
+ $("appm").innerHTML=T.map(([k,l])=>`<button type="button" role="menuitemcheckbox" data-k="${k}" aria-checked="${!!s[k]}"><span>${l}</span><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></button>`).join("")+`<hr><button type="button" role="menuitem" class="danger" data-off="1"><span>Turn off all wallpapers</span></button>`}
+if(APP){
+ const st=document.createElement("style");st.id="appcss";document.head.appendChild(st);
+ const hd=$("heroDl");hd.innerHTML=`<svg class="i"><use href="#desk"/></svg>Set as wallpaper`;hd.removeAttribute("download");
+ hd.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();const w=H[hi];if(!w)return;const map={};(AS.monitors.length?AS.monitors:[{order:0}]).forEach(m=>map[m.order]=w.id);appApply(map)},true);
+ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-set]");if(!b)return;ev.preventDefault();try{appApply(JSON.parse(b.dataset.set))}catch(_){}});
+ $("appPause").onclick=()=>{appPost({cmd:"pause",on:!AS.paused});AS.paused=!AS.paused;appRefresh()};
+ $("appGear").onclick=ev=>{ev.stopPropagation();const m=$("appm"),o=m.hidden;$("langm").hidden=true;m.hidden=!o;$("appGear").setAttribute("aria-expanded",o)};
+ $("appm").addEventListener("click",ev=>{ev.stopPropagation();const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.off){appPost({cmd:"clearAll"});$("appm").hidden=true;return}
+  const k=b.dataset.k,v=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",v);AS.settings[k]=v;appPost({cmd:"setting",key:k,on:v})});
+ document.addEventListener("click",()=>{$("appm").hidden=true;$("appGear").setAttribute("aria-expanded",false)});
+ chrome.webview.addEventListener("message",ev=>{const d=ev.data||{};
+  if(d.type==="state"){AS=d;appRefresh()}
+  else if(d.type==="progress"){if(ABUSY){ABUSY.p=d.v;const x=$("apppct");if(x)x.textContent=Math.round(d.v*100)+"%"}}
+  else if(d.type==="applied"){ABUSY=null;AERR=d.ok?"":"Couldn't set it. Check your internet and try again.";appRefresh()}});
+ appMenu();appPost({cmd:"hello"});
+}
 addEventListener("claude:export",ev=>ev.detail.setRows("#grid",W.map(w=>({Wallpaper:w.t,Series:w.s,Artist:w.a,"Artist link":"https://x.com/"+w.h,Resolution:w.r+"p",Likes:w.lk,Edits:w.edit}))));
 }
 </script>
