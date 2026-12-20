@@ -804,13 +804,18 @@ function layoutRoom(){
  Object.assign(img.style,{width:v.w*k+"px",height:v.h*k+"px",left:ox+"px",top:oy+"px",maskImage:mk,webkitMaskImage:mk,maskComposite:fx&&fy?"intersect":"",webkitMaskComposite:fx&&fy?"source-in":""});
  ["L","R"].forEach((side,i)=>{const q=v.s[i],el=SCR[side];if(!q){el.style.cssText="";return}
   Object.assign(el.style,{left:ox+q[0]*k+"px",top:oy+q[1]*k+"px",width:q[2]*k+"px",height:q[3]*k+"px"})})}
-new ResizeObserver(()=>{layoutRoom();zClamp();zApply()}).observe(room);
+new ResizeObserver(()=>{layoutRoom();if(lb.classList.contains("open"))zLoad()}).observe(room);
 /* zoom + drag on the preview picture (wheel / pinch to zoom, drag to move, Reset) */
 const rz=$("rz");let Z={z:1,x:0,y:0},zDrag=null,zMoved=false;const ZMAX=5,zPts=new Map();
 function zClamp(){const W=room.clientWidth,H=room.clientHeight;Z.z=Math.min(ZMAX,Math.max(1,Z.z));Z.x=Math.min(0,Math.max(W-W*Z.z,Z.x));Z.y=Math.min(0,Math.max(H-H*Z.z,Z.y))}
-function zApply(){rz.style.transform=Z.z===1?"":`translate(${Z.x}px,${Z.y}px) scale(${Z.z})`;const on=Z.z>1.001;room.classList.toggle("zoomed",on);$("zoomr").hidden=!on;$("zoomp").textContent=Math.round(Z.z*100)+"%";$("zoomm").disabled=!on;$("zoomP").disabled=Z.z>=ZMAX-.001}
+function zApply(){zMem();clearTimeout(zApply.t);zApply.t=setTimeout(()=>{try{localStorage.setItem("dj-zoom",JSON.stringify(ZS))}catch(_){}},250);rz.style.transform=Z.z===1?"":`translate(${Z.x}px,${Z.y}px) scale(${Z.z})`;const on=Z.z>1.001;room.classList.toggle("zoomed",on);$("zoomr").hidden=!on;$("zoomp").textContent=Math.round(Z.z*100)+"%";$("zoomm").disabled=!on;$("zoomP").disabled=Z.z>=ZMAX-.001}
 function zoomAt(f,cx,cy){const z0=Z.z,z1=Math.min(ZMAX,Math.max(1,z0*f));if(z1===z0)return false;Z.x=cx-(cx-Z.x)*z1/z0;Z.y=cy-(cy-Z.y)*z1/z0;Z.z=z1;zClamp();zApply();return true}
-function zReset(){Z={z:1,x:0,y:0};zApply()}
+function zReset(){Z={z:1,x:0,y:0};zApply();zSave()}
+let ZS={};try{ZS=JSON.parse(localStorage.getItem("dj-zoom")||"{}")||{}}catch(_){}
+function zKey(){return dualOn?"dual":"single"}
+function zMem(){const W=room.clientWidth,H=room.clientHeight;if(!W||!H||!lb.classList.contains("open"))return;ZS[zKey()]=Z.z>1.001?{z:+Z.z.toFixed(3),cx:+((W/2-Z.x)/(W*Z.z)).toFixed(6),cy:+((H/2-Z.y)/(H*Z.z)).toFixed(6)}:null}
+function zSave(){zMem();try{localStorage.setItem("dj-zoom",JSON.stringify(ZS))}catch(_){}}
+function zLoad(){const W=room.clientWidth,H=room.clientHeight,q=ZS[zKey()];if(!q||!W||!H){Z={z:1,x:0,y:0}}else{Z={z:q.z,x:W/2-q.cx*W*q.z,y:H/2-q.cy*H*q.z};zClamp()}zApply()}
 function zStep(d,cx,cy){const t=Math.min(ZMAX,Math.max(1,Math.round(Z.z*10+d)/10));if(cx==null){cx=room.clientWidth/2;cy=room.clientHeight/2}return zoomAt(t/Z.z,cx,cy)}
 room.classList.add("zoomable");
 room.addEventListener("wheel",ev=>{if(ev.target.closest(".roomw,.zoomi"))return;
@@ -831,17 +836,15 @@ addEventListener("pointermove",ev=>{if(!zDrag||!zPts.has(ev.pointerId))return;zP
 function zUp(ev){if(!zPts.delete(ev.pointerId))return;if(zPts.size===0){zDrag=null;room.classList.remove("dragging");if(zMoved&&!room.contains(ev.target))zMoved=false}else if(zPts.size===1){const [a]=[...zPts.values()];zDrag={x:a.x,y:a.y,ox:Z.x,oy:Z.y}}}
 addEventListener("pointerup",zUp);addEventListener("pointercancel",zUp);
 room.addEventListener("click",ev=>{if(zMoved&&!ev.target.closest(".roomw,.zoomi")){ev.stopPropagation();ev.preventDefault();zMoved=false}},true);
-room.addEventListener("dblclick",ev=>{if(ev.target.closest(".roomw,.zoomi"))return;const r=room.getBoundingClientRect();if(Z.z>1.001)zReset();else zoomAt(2,ev.clientX-r.left,ev.clientY-r.top)});
 $("zoomr").addEventListener("click",ev=>{ev.stopPropagation();zReset()});
 $("zoomP").addEventListener("click",ev=>{ev.stopPropagation();zStep(1)});$("zoomm").addEventListener("click",ev=>{ev.stopPropagation();zStep(-1)});
-$("zoomi").addEventListener("dblclick",ev=>ev.stopPropagation());
 room.addEventListener("dragstart",ev=>ev.preventDefault());
 
 function roomMenu(){$("roomm").innerHTML=[`<button type="button" role="menuitemradio" data-r="off" aria-checked="${roomId==="off"}"><i></i><span>No room</span><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></button>`]
  .concat(ROOMS.map(r=>`<button type="button" role="menuitemradio" data-r="${r.id}" aria-checked="${roomId===r.id}"><i style="background-image:url(${((dualOn?r.dual:r.single)||r.dual||r.single).f})"></i><span>${r.name}</span><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></button>`)).join("")}
 $("roomb").addEventListener("click",ev=>{ev.stopPropagation();const m=$("roomm"),o=m.hidden;roomMenu();m.hidden=!o;$("roomb").setAttribute("aria-expanded",o)});
 $("roomm").addEventListener("click",ev=>{ev.stopPropagation();const b=ev.target.closest("[data-r]");if(!b)return;roomId=b.dataset.r;try{localStorage.setItem("dj-room",roomId)}catch(_){}
- gc("room/"+roomId);zReset();$("roomm").hidden=true;$("roomb").setAttribute("aria-expanded",false);layoutRoom()});
+ gc("room/"+roomId);$("roomm").hidden=true;$("roomb").setAttribute("aria-expanded",false);layoutRoom()});
 document.addEventListener("click",()=>{$("roomm").hidden=true;$("roomb").setAttribute("aria-expanded",false)});
 const V={L:$("vL"),R:$("vR")},C={L:$("cL"),R:$("cR")},O={L:$("oL"),R:$("oR")};
 let last=null,icons=true,dualOn=false,mainSide="L",same=false,sel="L",S={L:null,R:null},Q=[],Qlab="",anc={L:[],R:[]},pq="",miniHid=false,miniOn=false;
@@ -925,7 +928,7 @@ function miniSync(){const on=miniOn&&lb.classList.contains("open")&&!fsv.classLi
 new IntersectionObserver(([x])=>{miniOn=!x.isIntersecting;miniSync()},{root:lb,rootMargin:"-64px 0px 0px 0px",threshold:0}).observe(document.querySelector(".monrow"));
 /* one handler for every control in the view (main row, Dual row, compare bar) */
 lb.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;
- if(a==="mode"){if(dualOn!==(v==="2"))zReset();dualOn=v==="2";if(dualOn&&(!S[oth(sel)]||S[oth(sel)]===cur())){const o=oth(sel);S[o]=nextDiff(cur());anc[o]=[S[o],...similar(S[o])]}}
+ if(a==="mode"){if(dualOn!==(v==="2"))zSave();dualOn=v==="2";requestAnimationFrame(()=>requestAnimationFrame(zLoad));if(dualOn&&(!S[oth(sel)]||S[oth(sel)]===cur())){const o=oth(sel);S[o]=nextDiff(cur());anc[o]=[S[o],...similar(S[o])]}}
  else if(a==="sel"){if(!dualOn||same||sel===v){if(b.closest(".mini"))lb.scrollTo({top:0,behavior:"smooth"});return}sel=v}
  else if(a==="swap"){[S.L,S.R]=[S.R,S.L];[anc.L,anc.R]=[anc.R,anc.L]}
  else if(a==="same"){same=!same}
@@ -940,9 +943,9 @@ function openLb(id,o={}){last=document.activeElement;gc("open/"+id+(o.dual?"/dua
  Q=o.q||gQ();Qlab=o.ql||gLab();
  sel="L";same=false;S.L=o.L||w;S.R=o.R&&o.R!==S.L?o.R:nextDiff(S.L);if(o.dual)dualOn=true;anc={L:[S.L,...similar(S.L)],R:[S.R,...similar(S.R)]};
  [V.L,V.R,rbg].forEach(v=>v.dataset.id="");miniHid=false;ppage=0;
- backPause();render();lb.classList.add("open");document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus();setHash(S.L.id)}
+ backPause();render();lb.classList.add("open");requestAnimationFrame(()=>requestAnimationFrame(zLoad));document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus();setHash(S.L.id)}
 function setHash(id){try{history.replaceState(null,"",id?"#"+id:location.pathname+location.search)}catch(_){}}
-function closeLb(){zReset();setHash("");lb.classList.remove("open");miniOn=false;miniSync();mirror(V.L,C.R,false);mirror(V.R,C.L,false);[V.L,V.R,rbg].forEach(stop);document.body.style.overflow="";last&&last.focus();backResume()}
+function closeLb(){zSave();setHash("");lb.classList.remove("open");miniOn=false;miniSync();mirror(V.L,C.R,false);mirror(V.R,C.L,false);[V.L,V.R,rbg].forEach(stop);document.body.style.overflow="";last&&last.focus();backResume()}
 $("lbx").onclick=closeLb;
 const more=$("more");
 more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){toggleSave(s.dataset.sv);renderPick();return}const b=ev.target.closest(".card");if(b)pickCur(byId[b.dataset.id])});
