@@ -40,11 +40,12 @@ nav .wrap{position:relative;display:flex;align-items:center;gap:10px;height:66px
 .logo small{font-weight:700;color:var(--pink);font-size:13px}
 .pill{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.16)}
 .pill:hover{background:rgba(255,111,156,.25);border-color:var(--pink)}
+.pill[aria-pressed=true]{background:rgba(255,210,74,.2);border-color:#ffd24a;color:#ffd24a}
 @media(max-width:620px){.pill.h{display:none}.logo small{display:none}}
 </style>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="https://x.com/DayneJer" title="DayneJer on X / Twitter">DayneJer <small lang="ja" title="Live wallpapers">ライブ壁紙</small></a>
-  <a class="pill h" href="#gallery">Wallpapers</a><a class="pill h" href="#how">How to use</a><button class="pill" id="navSaved" type="button" style="cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#star"/></svg>Saved <b id="svn2">0</b></button>
+  <a class="pill h" href="#gallery" id="navAll">Wallpapers</a><a class="pill h" href="#how">How to use</a><button class="pill" id="navSaved" type="button" style="cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#star"/></svg>Saved <b id="svn2">0</b></button>
   <a class="pill" href="https://x.com/DayneJer" aria-label="DayneJer on X (Twitter)"><svg class="i" style="width:15px;height:15px"><use href="#x"/></svg>X / Twitter</a>
 </div></nav>
 
@@ -115,6 +116,8 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
 @media(max-width:560px){.fg>span{width:100%}}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.svbar{display:none;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;padding:14px 16px;border-radius:14px;background:rgba(255,210,74,.08);border:1px solid rgba(255,210,74,.35)}
+.svbar.on{display:flex}.svbar b{color:#ffd24a;font-size:17px}.svbar span{color:var(--mute);font-size:14px;flex:1}
 .res{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--mute);font-size:14px}
 .res button{background:none;border:0;color:var(--pink);cursor:pointer;font-weight:700;min-height:40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:26px;margin-top:10px}
@@ -156,6 +159,7 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
     <div class="fg" id="fRes"><span>Resolution</span></div>
     <div class="fg"><span>Saved</span><button class="chip" id="fSaved" type="button" aria-pressed="false">★ My saved wallpapers (<b id="svn">0</b>)</button><small style="color:var(--mute)">Saved in this browser, no account needed.</small></div>
   </div>
+  <div class="svbar" id="svbar"><b>★ Your saved wallpapers</b><span>Saved in this browser, no account needed.</span><button class="btn ghost" id="svback" type="button">Back to all wallpapers</button></div>
   <div class="res"><span id="rc"></span><button id="clr" type="button">Clear filters</button></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -280,6 +284,16 @@ footer a{color:var(--ink)}
 .psearch input{width:100%;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 14px 0 36px;font-size:15px}
 .psearch svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);fill:none;stroke:var(--mute);stroke-width:2}
 .plab{font-size:12px;color:var(--mute);font-weight:700;margin:14px 0 6px}
+.ptools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 8px}.ptools .sp{flex:1}
+.pfw{position:relative}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:6;width:min(420px,86vw);padding:14px;border-radius:14px;background:#111a3a;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.55);display:grid;gap:10px}
+.pop[hidden]{display:none}
+.pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pg>span{width:100%;font-size:12px;color:var(--mute);font-weight:700}
+#pick{flex-wrap:wrap;overflow:visible;align-items:flex-start;min-height:0}
+#pick.large{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+#pick.large button{width:100%!important;border-radius:12px}
+#pick.large button span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;font-weight:700;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));border-radius:0 0 10px 10px}
+#pick:not(.large) button span{display:none}
 .prow{display:flex;gap:8px;align-items:flex-end;min-height:104px;overflow-x:auto;padding:2px}
 .prow button{position:relative;flex:none;width:104px;aspect-ratio:16/9;border-radius:8px;border:2px solid transparent;background:#000 center/cover;cursor:pointer;padding:0;transition:width .25s cubic-bezier(.2,.8,.2,1)}
 .prow button.h{width:176px}.prow button.n{width:132px}
@@ -335,10 +349,16 @@ footer a{color:var(--ink)}
         <h4>Second monitor</h4>
         <div class="seg" id="segM"><button data-m="L" aria-pressed="true" type="button">Main on the left</button><button data-m="R" aria-pressed="false" type="button">Main on the right</button></div>
         <span class="sp"></span>
+        <button class="tg2" id="swapW" type="button"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M7 7h11l-3-3 1.4-1.4L22 8l-5.6 5.4L15 12l3-3H7zm10 10H6l3 3-1.4 1.4L2 16l5.6-5.4L9 12l-3 3h11z"/></svg>Swap wallpapers</button>
         <button class="tg2" id="same" type="button" aria-pressed="false"><i></i>Same as main</button>
       </div>
       <div id="pickS"></div>
-      <div class="plab" style="display:flex;align-items:center;gap:12px;justify-content:space-between"><span>All wallpapers</span><label class="psearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" type="search" placeholder="Search" aria-label="Search wallpapers for the second monitor"></label></div>
+      <div class="ptools"><span class="plab" style="margin:0">All wallpapers</span><span class="sp"></span>
+        <label class="psearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" type="search" placeholder="Search" aria-label="Search wallpapers for the second monitor"></label>
+        <div class="pfw"><button class="tg2" id="pfb" type="button" aria-expanded="false"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filters <b id="pfn"></b></button>
+          <div class="pop" id="pop" hidden><div class="pg" id="pfS"><span>Scene</span></div><div class="pg" id="pfC"><span>Characters</span></div><div class="pg" id="pfR"><span>Resolution</span></div><button class="chip" id="pfx" type="button">Clear</button></div></div>
+        <div class="seg" id="pview"><button data-v="s" aria-pressed="true" type="button">Small</button><button data-v="l" aria-pressed="false" type="button">Large</button></div>
+      </div>
       <div class="prow" id="pick"></div>
     </div>
     <div class="info">
@@ -368,6 +388,11 @@ footer a{color:var(--ink)}
 .fbar button:hover{background:rgba(255,255,255,.2)}
 .fbar button.tg{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.fbar button.tg[aria-pressed=true]{background:var(--pink);color:#1d0812;box-shadow:none}
 .fbar .cl{background:var(--pink);color:#1d0812}
+.fview{display:none;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08)}
+.fsv.dual .fview{display:inline-flex}
+.fview button{min-height:34px}.fview button[aria-pressed=true]{background:#fff;color:#070b1a}
+.fsv[data-f=m] .two .s,.fsv[data-f=s] .two .m{display:none}
+.fsv[data-f=m] .two .scr,.fsv[data-f=s] .two .scr{width:min(100vw,calc(100vh * 16 / 9))}
 </style>
 <div class="fsv" id="fsv" role="dialog" aria-label="Full screen wallpaper preview">
   <div class="one"><video id="fv" muted loop playsinline></video><img class="ov" src="desktop.png" alt=""></div>
@@ -376,6 +401,7 @@ footer a{color:var(--ink)}
     <button id="fp" type="button" aria-label="Previous wallpaper on the main monitor"><svg class="i"><use href="#lt"/></svg></button>
     <b id="ft"></b>
     <button id="fn" type="button" aria-label="Next wallpaper on the main monitor"><svg class="i"><use href="#rt"/></svg></button>
+    <span class="fview" id="fview"><button data-f="both" aria-pressed="true" type="button">Both</button><button data-f="m" aria-pressed="false" type="button">Main only</button><button data-f="s" aria-pressed="false" type="button">Second only</button></span>
     <button id="fi" class="tg" type="button" aria-pressed="true"><svg class="i"><use href="#desk"/></svg>Icons and taskbar</button>
     <button class="cl" id="fc" type="button"><svg class="i"><use href="#close"/></svg>Exit full screen</button>
   </div>
@@ -400,7 +426,7 @@ const CH=[["anime","Anime characters"],["game","Game characters"],["original","O
 const RS=[[1080,"1080p"],[720,"720p"]];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
-const K=n=>n>=1000?(Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,"")+"K":String(n);
+const K=n=>n>=1000?(Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,"")+"K+":n>=100?Math.floor(n/100)*100+"+":n>=10?Math.floor(n/10)*10+"+":"";
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const byId=Object.fromEntries(W.map(w=>[w.id,w]));
 $("count").textContent=W.length;$("tl").textContent=K(W.reduce((a,w)=>a+w.lk,0));
@@ -415,7 +441,7 @@ const rb=[...$("reel").children];
 function show(i){hi=(i+H.length)%H.length;const w=H[hi];
  hv.forEach((v,j)=>{if(j===hi){v.preload="auto";v.currentTime=0;v.play().catch(()=>{});v.classList.add("on")}else{v.classList.remove("on");setTimeout(()=>{if(!v.classList.contains("on"))v.pause()},1300)}});
  rb.forEach((b,j)=>{b.classList.toggle("on",j===hi);b.setAttribute("aria-selected",j===hi)});
- $("np").innerHTML=`<button class="ht" type="button" data-id="${e(w.id)}">${e(w.t)}</button> · ${e(w.s)} · art by <a href="https://x.com/${e(w.h)}">${e(w.a)}</a> · ${K(w.lk)} likes`;
+ $("np").innerHTML=`<button class="ht" type="button" data-id="${e(w.id)}">${e(w.t)}</button> · ${e(w.s)} · art by <a href="https://x.com/${e(w.h)}">${e(w.a)}</a>${w.lk>=10?` · ${K(w.lk)} likes`:""}`;
  const dl=$("heroDl");dl.href=`${w.id}.mp4`;dl.setAttribute("download",w.id+".mp4");
  clearTimeout(ht);if(!RM&&!fsv.classList.contains("open"))ht=setTimeout(()=>show(hi+1),10000);
  hv[(hi+1)%H.length].preload="auto";}
@@ -442,7 +468,7 @@ const chips=(el,arr,key)=>{el.insertAdjacentHTML("beforeend",arr.map(([k,l])=>`<
 chips($("fScene"),SC,"sc");chips($("fChar"),CH,"ch");chips($("fRes"),RS,"rs");
 $("q").addEventListener("input",ev=>{st.q=ev.target.value.trim().toLowerCase();draw()});
 $("sort").addEventListener("change",ev=>{st.sort=ev.target.value;draw()});
-$("clr").addEventListener("click",()=>{st.sv=false;$("fSaved").setAttribute("aria-pressed","false");st.q="";$("q").value="";["sc","ch","rs"].forEach(k=>st[k].clear());document.querySelectorAll(".fg .chip").forEach(b=>b.setAttribute("aria-pressed","false"));draw()});
+$("clr").addEventListener("click",()=>{st.sv=false;$("fSaved").setAttribute("aria-pressed","false");$("navSaved").setAttribute("aria-pressed","false");$("svbar").classList.remove("on");st.q="";$("q").value="";["sc","ch","rs"].forEach(k=>st[k].clear());document.querySelectorAll(".fg .chip").forEach(b=>b.setAttribute("aria-pressed","false"));draw()});
 function list(){let L=W.filter(w=>(!st.q||[w.t,w.s,w.a,w.h].join(" ").toLowerCase().includes(st.q))&&(!st.sc.size||[...st.sc].every(k=>w.sc.includes(k)))&&(!st.ch.size||st.ch.has(w.ch))&&(!st.rs.size||st.rs.has(w.r))&&(!st.sv||saved.has(w.id)));
  const f={pop:(a,b)=>b.lk-a.lk,new:(a,b)=>b.n-a.n||b.lk-a.lk,az:(a,b)=>a.t.localeCompare(b.t),res:(a,b)=>b.r-a.r||b.lk-a.lk}[st.sort];return [...L].sort(f)}
 const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.getAttribute("src"))v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})}else v.pause()}),{rootMargin:"300px 0px"});
@@ -451,13 +477,16 @@ function draw(){const L=list();
  $("rc").textContent=`${L.length} of ${W.length} wallpapers`;
  $("grid").innerHTML=L.length?L.map(w=>`<div class="card" role="button" tabindex="0" data-id="${e(w.id)}" aria-label="Preview ${e(w.t)}">
 <div class="m" style="background-image:url(${e(w.id)}.jpg)"><video muted loop playsinline autoplay preload="metadata" data-src="${e(w.id)}-preview.mp4"></video><div class="tagz">${w.n===newest?'<span class="badge new">New</span>':''}<span class="badge ${w.r===1080?"hd":""}">${w.r}p</span></div><span class="see">Preview on desktop</span></div>
-<div class="t"><div><h3>${e(w.t)}</h3><p>${e(w.s)} · <b>${e(w.a)}</b> · <span class="likes"><svg><use href="#heart"/></svg>${K(w.lk)}</span></p></div>${star(w)}</div></div>`).join(""):`<p class="empty">${st.sv&&!saved.size?"Nothing saved yet. Tap the star on any wallpaper to keep it here.":"Nothing matches that yet. Try fewer filters."}</p>`;
+<div class="t"><div><h3>${e(w.t)}</h3><p>${e(w.s)} · <b>${e(w.a)}</b> ${w.lk>=10?`· <span class="likes"><svg><use href="#heart"/></svg>${K(w.lk)}</span>`:""}</p></div>${star(w)}</div></div>`).join(""):`<p class="empty">${st.sv&&!saved.size?"Nothing saved yet. Tap the ☆ next to any wallpaper's title to keep it here.":"Nothing matches that yet. Try fewer filters."}<br><button class="btn ghost" type="button" style="margin-top:14px" onclick="document.getElementById('${st.sv?"svback":"clr"}').click()">${st.sv?"Back to all wallpapers":"Clear filters"}</button></p>`;
  $("grid").querySelectorAll("video").forEach(v=>io.observe(v));}
 draw();
 $("grid").addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){ev.stopPropagation();toggleSave(s.dataset.sv);return}const b=ev.target.closest(".card");if(b)openLb(b.dataset.id)});
 $("grid").addEventListener("keydown",ev=>{const b=ev.target.closest(".card");if(b&&ev.target===b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();openLb(b.dataset.id)}});
-$("fSaved").onclick=ev=>{st.sv=!st.sv;ev.currentTarget.setAttribute("aria-pressed",st.sv);draw()};persist();
-$("navSaved").onclick=()=>{st.sv=true;$("fSaved").setAttribute("aria-pressed","true");draw();$("gallery").scrollIntoView()};
+$("fSaved").onclick=()=>setSaved(!st.sv);persist();
+function setSaved(on){st.sv=on;$("fSaved").setAttribute("aria-pressed",on);$("navSaved").setAttribute("aria-pressed",on);$("svbar").classList.toggle("on",on);draw()}
+$("navSaved").onclick=()=>{setSaved(!st.sv);$("gallery").scrollIntoView()};
+$("svback").onclick=()=>setSaved(false);$("navAll").addEventListener("click",()=>setSaved(false));
+document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.addEventListener("click",()=>{if(st.sv)setSaved(false)}));
 
 /* artists */
 const A={};W.forEach(w=>{(A[w.h]=A[w.h]||{a:w.a,h:w.h,n:0}).n++});
@@ -494,7 +523,7 @@ function render(){const M=mainW(),Sw=secOf();
  $("labM").textContent=M.t;$("labS").textContent=Sw.t;
  $("lbt2").textContent=dualOn&&Sw!==M?`${M.t}  ·  ${Sw.t}`:M.t;
  $("lbt").textContent=M.t;
- $("lbby").innerHTML=`${e(M.s)} · art by <a href="https://x.com/${e(M.h)}">${e(M.a)} (@${e(M.h)})</a> · ${K(M.lk)} likes on X / Twitter`;
+ $("lbby").innerHTML=`${e(M.s)} · art by <a href="https://x.com/${e(M.h)}">${e(M.a)} (@${e(M.h)})</a>${M.lk>=10?` · ${K(M.lk)} likes on X / Twitter`:""}`;
  $("lbd").textContent=`${M.d} ${M.edit} Seamless 10-second loop, ${M.r}p, no sound.`;
  const two=dualOn&&Sw!==M;
  $("sec2").innerHTML=two?`Second monitor: <b>${e(Sw.t)}</b> · art by <a href="https://x.com/${e(Sw.h)}" style="color:var(--pink)">${e(Sw.a)}</a> · ${Sw.r}p`:"";
@@ -504,15 +533,18 @@ function render(){const M=mainW(),Sw=secOf();
  $("lbsv").onclick=()=>{toggleSave(M.id);render()};
  if(two)$("dlboth").onclick=()=>[M,Sw].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${x.id}.mp4`;a.download=x.id+".mp4";document.body.appendChild(a);a.click();a.remove()},i*700));
  const n=mseq.length;stepBtn($("lbp"),mseq[(mi-1+n)%n],mi===1?"Back to":"Previous");stepBtn($("lbn"),mseq[(mi+1)%n],"Next similar");
- $("more").innerHTML=similar(M).slice(0,4).map(o=>`<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz"><span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p><span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · ${e(o.a)}</p></div>${star(o)}</div></div></div>`).join("");
- $("same").setAttribute("aria-pressed",same);
+ $("more").innerHTML=similar(M).slice(0,4).map(o=>`<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz"><span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`).join("");
+ $("same").setAttribute("aria-pressed",same);$("swapW").disabled=same;$("swapW").style.opacity=same?.45:1;$("swapW").title=same?"Both screens show the same wallpaper":"Put the second monitor's wallpaper on the main monitor and the other way round";
  [...$("segM").children].forEach(x=>x.setAttribute("aria-pressed",(x.dataset.m==="R")===swap));
  [...$("segN").children].forEach(x=>x.setAttribute("aria-pressed",(x.dataset.n==="2")===dualOn));
  renderPick()}
-function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${!same&&secW===o}" aria-label="Put ${e(o.t)} on the second monitor" title="${e(o.t)}" style="background-image:url(${e(o.id)}.jpg)">${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</button>`}
-function renderPick(){if(!dualOn)return;const sv=W.filter(o=>saved.has(o.id));
+function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${!same&&secW===o}" aria-label="Put ${e(o.t)} on the second monitor" title="${e(o.t)}" style="background-image:url(${e(o.id)}.jpg)">${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}<span>${e(o.t)}</span></button>`}
+const pf={sc:new Set(),ch:new Set(),rs:new Set()};
+function pfChips(el,arr,key){el.insertAdjacentHTML("beforeend",arr.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${e(l)}</button>`).join(""));
+ el.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;const k=key==="rs"?+b.dataset.k:b.dataset.k;pf[key].has(k)?pf[key].delete(k):pf[key].add(k);b.setAttribute("aria-pressed",pf[key].has(k));renderPick()})}
+function renderPick(){if(!dualOn)return;const nf=pf.sc.size+pf.ch.size+pf.rs.size;$("pfn").textContent=nf?`(${nf})`:"";const sv=W.filter(o=>saved.has(o.id));
  $("pickS").innerHTML=`<div class="plab">★ Your saved wallpapers</div>`+(sv.length?`<div class="prow">${sv.map(tile).join("")}</div>`:`<p class="pnone">Nothing saved yet. Star a wallpaper and it shows up here.</p>`);
- const L=[...W].sort((a,b)=>b.lk-a.lk).filter(o=>!pq||[o.t,o.s,o.a,o.h].join(" ").toLowerCase().includes(pq));
+ const L=[...W].sort((a,b)=>b.lk-a.lk).filter(o=>(!pq||[o.t,o.s,o.a,o.h].join(" ").toLowerCase().includes(pq))&&(!pf.sc.size||[...pf.sc].every(k=>o.sc.includes(k)))&&(!pf.ch.size||pf.ch.has(o.ch))&&(!pf.rs.size||pf.rs.has(o.r)));
  $("pick").innerHTML=L.length?L.map(tile).join(""):`<p class="pnone">No match.</p>`}
 function setMain(w,anchor){if(anchor){mseq=[w,...similar(w)];mi=0}else{const j=mseq.indexOf(w);if(j>-1)mi=j;else{mseq.splice(mi+1,0,w);mi++}}render()}
 function openLb(id){last=document.activeElement;const w=byId[id];mseq=[w,...similar(w)];mi=0;same=true;secW=null;[lv,lv2,rbg].forEach(v=>v.dataset.id="");render();lb.classList.add("open");document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus()}
@@ -525,10 +557,17 @@ more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){
 more.addEventListener("keydown",ev=>{const b=ev.target.closest(".card");if(b&&ev.target===b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();setMain(byId[b.dataset.id])}});
 function magnify(row,sel){row.addEventListener("pointerover",ev=>{const d=ev.target.closest(sel);if(!d||!row.contains(d))return;row.querySelectorAll(".h,.n").forEach(x=>x.classList.remove("h","n"));d.classList.add("h");d.previousElementSibling?.classList.add("n");d.nextElementSibling?.classList.add("n")});
  row.addEventListener("pointerleave",()=>row.querySelectorAll(".h,.n").forEach(x=>x.classList.remove("h","n")))}
-magnify(more,"#more>div");magnify($("pick"),"button");magnify($("pickS"),"button");
+magnify(more,"#more>div");magnify($("pick"),"#pick:not(.large) button");magnify($("pickS"),"button");
 function pickSec(ev){const b=ev.target.closest("button[data-id]");if(!b)return;secW=byId[b.dataset.id];same=false;render()}
 $("pick").addEventListener("click",pickSec);$("pickS").addEventListener("click",pickSec);
+pfChips($("pfS"),SC,"sc");pfChips($("pfC"),CH,"ch");pfChips($("pfR"),RS,"rs");
+$("pfb").onclick=ev=>{ev.stopPropagation();const p=$("pop");p.hidden=!p.hidden;$("pfb").setAttribute("aria-expanded",!p.hidden)};
+$("pop").addEventListener("click",ev=>ev.stopPropagation());
+document.addEventListener("click",()=>{if(!$("pop").hidden){$("pop").hidden=true;$("pfb").setAttribute("aria-expanded",false)}});
+$("pfx").onclick=()=>{["sc","ch","rs"].forEach(k=>pf[k].clear());$("pop").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));renderPick()};
+$("pview").addEventListener("click",ev=>{const b=ev.target.closest("[data-v]");if(!b)return;$("pick").classList.toggle("large",b.dataset.v==="l");[...$("pview").children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
 $("pq").addEventListener("input",ev=>{pq=ev.target.value.trim().toLowerCase();renderPick()});
+$("swapW").onclick=()=>{if(same)return;const M=mainW(),Sw=secW;secW=M;setMain(Sw,true)};
 $("same").onclick=()=>{same=!same;if(!same&&!secW)secW=similar(mainW())[0];render()};
 $("segM").addEventListener("click",ev=>{const b=ev.target.closest("[data-m]");if(b){swap=b.dataset.m==="R";render()}});
 $("segN").addEventListener("click",ev=>{const b=ev.target.closest("[data-n]");if(b){dualOn=b.dataset.n==="2";render()}});
@@ -542,7 +581,9 @@ function fRender(){const M=fseq[fi_];
  fsv.classList.toggle("dual",fDual);fsv.classList.toggle("swap",fDual&&swap);
  if(fDual){const Sw=same?M:secW;setVid(fvm,M);if(Sw===M){stop(fvs);mirror(fvm,$("fmir"),true)}else{mirror(fvm,$("fmir"),false);setVid(fvs,Sw)}$("ft").textContent=Sw===M?M.t:`${M.t}  ·  ${Sw.t}`}
  else{setVid(fv,M);$("ft").textContent=M.t}}
-function openFs(list,i,dualMode,ctx){fFrom=document.activeElement;fseq=list;fi_=i;fDual=dualMode;fCtx=ctx;[fv,fvm,fvs].forEach(v=>v.dataset.id="");fRender();fsv.classList.add("open");document.body.style.overflow="hidden";clearTimeout(ht);[...hv,lv,lv2,rbg].forEach(v=>v.pause());mirror(lv,$("mir"),false);
+function setFview(v){fsv.dataset.f=v;[...$("fview").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===v))}
+$("fview").addEventListener("click",ev=>{const b=ev.target.closest("[data-f]");if(b){setFview(b.dataset.f);wake()}});
+function openFs(list,i,dualMode,ctx){setFview("both");fFrom=document.activeElement;fseq=list;fi_=i;fDual=dualMode;fCtx=ctx;[fv,fvm,fvs].forEach(v=>v.dataset.id="");fRender();fsv.classList.add("open");document.body.style.overflow="hidden";clearTimeout(ht);[...hv,lv,lv2,rbg].forEach(v=>v.pause());mirror(lv,$("mir"),false);
  if(fsv.requestFullscreen)fsv.requestFullscreen().catch(()=>{});wake();$("fc").focus()}
 function closeFs(){if(!fsv.classList.contains("open"))return;fsv.classList.remove("open");mirror(fvm,$("fmir"),false);[fv,fvm,fvs].forEach(stop);
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
