@@ -152,6 +152,7 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding:0;background:none;border:0}
 .tools .search{flex:1 1 280px}.tools .search input,.tools select{border-radius:999px}
 .t46{min-height:46px}
+#fDual[aria-pressed=true]{border-color:var(--pink);color:var(--pink);background:rgba(255,111,156,.1)}
 #fSaved[aria-pressed=true]{border-color:#ffd24a;color:#ffd24a;background:rgba(255,210,74,.1)}
 #gfb[aria-expanded=true],#pfb[aria-expanded=true]{border-color:var(--ink)}
 .res{margin-top:14px}
@@ -213,6 +214,7 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
       <div class="pop" id="gpop" hidden><div class="pg" id="fScene"><span>Scene</span></div><div class="pg" id="fChar"><span>Characters</span></div><div class="pg" id="fRes"><span>Resolution</span></div><button class="chip" id="gfx" type="button">Clear</button></div></div>
     <select id="sort" aria-label="Sort wallpapers"><option value="pop">Most liked</option><option value="sv">Most saved</option><option value="new">Newest first</option><option value="az">A to Z</option><option value="res">Highest resolution</option></select>
     <button class="tg2 t46" id="fSaved" type="button" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#star"/></svg>Saved <b id="svn">0</b></button>
+    <button class="tg2 t46" id="fDual" type="button" aria-pressed="false" title="Show or hide the dual setup bar"><svg class="i" style="width:16px;height:16px"><use href="#desk2"/></svg>Dual setup</button>
   </div>
   <div class="svbar" id="svbar"><b>★ Your saved wallpapers</b><span>Kept in this browser, no account needed.</span><button class="btn ghost" id="svdual" type="button" hidden><svg class="i"><use href="#desk2"/></svg>Try two side by side</button><button class="btn ghost" id="svback" type="button">Back to all wallpapers</button></div>
   <div id="pairs"></div>
@@ -605,7 +607,7 @@ const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?
 const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 let saved=new Set(LS("dj-saved",[]).filter(i=>byId[i]));
 let pairs=LS("dj-pairs",[]).filter(p=>Array.isArray(p)&&byId[p[0]]&&byId[p[1]]);
-const T=Object.assign({L:null,R:null,sel:"L",hid:false},LS("dj-tray",{}));if(!byId[T.L])T.L=null;if(!byId[T.R])T.R=null;
+const T=Object.assign({L:null,R:null,sel:"L",show:false},LS("dj-tray",{}));delete T.hid;if(!byId[T.L])T.L=null;if(!byId[T.R])T.R=null;
 function persist(){SS("dj-saved",[...saved]);SS("dj-pairs",pairs);$("svn").textContent=saved.size;$("svn2").textContent=saved.size}
 const saves=w=>(w.bm||0)+(saved.has(w.id)?1:0);
 const SV=n=>n<=0?"":n<10?String(n):K(n);
@@ -653,21 +655,21 @@ $("navSaved").onclick=()=>{setSaved(!st.sv);$("gallery").scrollIntoView()};
 $("svback").onclick=()=>setSaved(false);$("navAll").addEventListener("click",()=>setSaved(false));
 document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.addEventListener("click",()=>{if(st.sv)setSaved(false)}));
 function svDualBtn(){$("svdual").hidden=saved.size<2}
-$("svdual").onclick=()=>{const S=[...saved].map(i=>byId[i]).filter(Boolean);if(S.length<2)return;T.L=S[0].id;T.R=S[1].id;T.sel="L";T.hid=false;renderTray()};
+$("svdual").onclick=()=>{const S=[...saved].map(i=>byId[i]).filter(Boolean);if(S.length<2)return;T.L=S[0].id;T.R=S[1].id;T.sel="L";T.show=true;renderTray()};
 function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(${e(a.id)}.jpg)"><video src="${e(a.id)}-preview.mp4" muted loop playsinline autoplay></video></i><i style="background-image:url(${e(b.id)}.jpg)"><video src="${e(b.id)}-preview.mp4" muted loop playsinline autoplay></video></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
 $("pairs").addEventListener("click",ev=>{const x=ev.target.closest("[data-px]");if(x){pairs.splice(+x.dataset.px,1);persist();renderPairs();renderTray();return}const p=ev.target.closest("[data-pi]");if(p){const [a,b]=pairs[+p.dataset.pi];openLb(a,{L:byId[a],R:byId[b],dual:true})}});
 /* dual setup bar: two slots, Left and Right */
-function trayToggle(id){const s=trayS(id);if(s){T[s]=null;T.sel=s}else{const tgt=!T[T.sel]?T.sel:!T.L?"L":!T.R?"R":T.sel;T[tgt]=id;T.sel=tgt==="L"?"R":"L"}T.hid=false;renderTray()}
-function renderTray(){const has=!!(T.L||T.R);$("tray").hidden=!has||T.hid;$("tpill").hidden=!(has&&T.hid);$("tpn").textContent=`(${[T.L,T.R].filter(Boolean).length})`;
+function trayToggle(id){const s=trayS(id);if(s){T[s]=null;T.sel=s}else{const tgt=!T[T.sel]?T.sel:!T.L?"L":!T.R?"R":T.sel;T[tgt]=id;T.sel=tgt==="L"?"R":"L"}T.show=true;renderTray()}
+function renderTray(){const has=!!(T.L||T.R);$("tray").hidden=!T.show;$("tpill").hidden=T.show||!has;$("fDual").setAttribute("aria-pressed",T.show);$("tpn").textContent=`(${[T.L,T.R].filter(Boolean).length})`;
  ["L","R"].forEach(s=>{const el=document.querySelector(`.tslot[data-tside=${s}]`),id=T[s];el.classList.toggle("on",T.sel===s);el.classList.toggle("full",!!id);
-  if(el.dataset.id!==(id||"")){el.dataset.id=id||"";el.innerHTML=id?`<span class="tv" style="background-image:url(${e(id)}.jpg)"><video src="${e(id)}-preview.mp4" muted loop playsinline autoplay></video></span><span class="tx"><small></small><b>${e(byId[id].t)}</b></span><span class="trm" data-rm="${s}" role="button" aria-label="Remove">✕</span>`:`<span class="tv">+</span><span class="tx"><small></small><b class="dim">Press <svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#desk2"/></svg> on a wallpaper</b></span>`}
+  if(el.dataset.id!==(id||"")){el.dataset.id=id||"";el.innerHTML=id?`<span class="tv" style="background-image:url(${e(id)}.jpg)"><video src="${e(id)}-preview.mp4" muted loop playsinline autoplay></video></span><span class="tx"><small></small><b>${e(byId[id].t)}</b></span><span class="trm" data-rm="${s}" role="button" aria-label="Remove">✕</span>`:`<span class="tv">+</span><span class="tx"><small></small><b class="dim">Empty</b></span>`}
   el.querySelector("small").textContent=(s==="L"?"Left screen":"Right screen")+(T.sel===s?" · next pick":"")});
  $("topen").disabled=!has;$("tsave").disabled=!(T.L&&T.R);$("tswp").disabled=!has;$("tsave").querySelector("span").textContent=T.L&&T.R&&pairs.some(p=>p[0]===T.L&&p[1]===T.R)?"Setup saved":"Save setup";
  SS("dj-tray",T);document.querySelectorAll("[data-dz]").forEach(b=>{const s=trayS(b.dataset.dz);b.setAttribute("aria-pressed",!!s);b.querySelector("em").textContent=s;b.dataset.tip=dzTip(s)})}
 document.querySelectorAll(".tslot").forEach(el=>el.addEventListener("click",ev=>{const r=ev.target.closest("[data-rm]");if(r){T[r.dataset.rm]=null}T.sel=el.dataset.tside;renderTray()}));
 $("tswp").onclick=()=>{[T.L,T.R]=[T.R,T.L];renderTray()};
 $("tclr").onclick=()=>{T.L=T.R=null;T.sel="L";renderTray()};
-$("thide").onclick=()=>{T.hid=true;renderTray()};$("tpill").onclick=()=>{T.hid=false;renderTray()};
+$("thide").onclick=()=>{T.show=false;renderTray()};$("tpill").onclick=()=>{T.show=true;renderTray()};$("fDual").onclick=()=>{T.show=!T.show;renderTray()};
 $("tsave").onclick=()=>{savePair(T.L,T.R);renderTray()};
 $("topen").onclick=()=>{const a=T.L||T.R;if(a)openLb(a,{L:byId[a],R:T.L&&T.R?byId[T.R]:null,dual:true})};
 persist();svDualBtn();totals();renderTray();
@@ -734,10 +736,9 @@ function render(){const M=cur();
  $("lbsv").onclick=()=>{toggleSave(M.id);render()};
  if(two){$("lbpair").onclick=()=>{savePair(S.L.id,S.R.id);render()};$("dlboth").onclick=()=>[S.L,S.R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${x.id}.mp4`;a.download=x.id+".mp4";document.body.appendChild(a);a.click();a.remove()},i*700))}
  stepBtn($("lbp"),qNb(M,-1),`Previous in ${Qlab}`);stepBtn($("lbn"),qNb(M,1),`Next in ${Qlab}`);
- const A=anc[sel].length?anc[sel]:[M,...similar(M)],DL=A.slice(0,5);if(!DL.includes(M))DL[4]=M;
- const onTag=o=>{if(!dualOn)return o===M?"On screen":"";const on=["L","R"].filter(s=>shown(s)===o);return on.length===2?"On both screens":on.length?`On ${SIDE[on[0]]} screen`:""};
+ const A=anc[sel].length?anc[sel]:[M,...similar(M)],onS=new Set(dualOn?[shown("L"),shown("R")]:[M]),DL=A.filter(o=>!onS.has(o)).slice(0,5);
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
- $("more").innerHTML=DL.map(o=>{const tg=onTag(o);return `<div class="${o===M?"cur":""}"><div class="card" role="button" tabindex="0" data-id="${e(o.id)}" aria-current="${o===M}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${tg?`<span class="badge now">${tg}</span>`:o===A[0]?'<span class="badge">You started with</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
+ $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
  sync();renderPick();miniSync()}
 function setCur(w){if(!w)return;S[sel]=w;render()}
 /* a pick from More like this or the picker slots in right after the current one, so Previous takes you back */
