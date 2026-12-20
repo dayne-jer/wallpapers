@@ -356,7 +356,8 @@ footer a{color:var(--ink)}
 
 .monrow{display:flex;justify-content:center;align-items:flex-end;gap:0}
 .mon{flex:0 1 min(860px,calc((100svh - 280px) * 1.62));min-width:0;display:flex;flex-direction:column;transition:flex-basis .35s}
-.room.dual .mon{flex-basis:min(540px,calc((100svh - 300px) * 1.62))}
+.room.dual .mon{flex-basis:min(860px,calc((100svh - 280px) * 1.62))}
+.room.dual .rz>.lbw{max-width:none}
 .mon.sec{display:none}.room.dual .mon.sec{display:flex}
 .room.swap .mon.main{order:2}
 .monb{border-radius:12px;padding:10px;background:linear-gradient(#22283d,#10131f);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
@@ -675,7 +676,7 @@ $("vids").innerHTML=H.map((w,i)=>`<video src="${e(w.id)}.mp4" poster="${e(w.id)}
 const hv=[...$("vids").children];
 $("reel").innerHTML=H.map((w,i)=>`<button role="tab" aria-label="${e(w.t)}" style="background-image:url(${e(w.id)}.jpg)" data-i="${i}"><span></span></button>`).join("");
 const rb=[...$("reel").children];
-function show(i){hi=(i+H.length)%H.length;const w=H[hi];
+function show(i){hi=(i+H.length)%H.length;const w=H[hi];window._heroT=performance.now();
  hv.forEach((v,j)=>{if(j===hi){v.preload="auto";v.currentTime=0;v.play().catch(()=>{});v.classList.add("on")}else{v.classList.remove("on");setTimeout(()=>{if(!v.classList.contains("on"))v.pause()},1300)}});
  rb.forEach((b,j)=>{b.classList.toggle("on",j===hi);b.setAttribute("aria-selected",j===hi)});
  show_np(w);
@@ -813,7 +814,10 @@ function zReset(){Z={z:1,x:0,y:0};zApply()}
 room.classList.add("zoomable");
 room.addEventListener("wheel",ev=>{if(ev.target.closest(".roomw,.zoomi"))return;
  if(ev.deltaY>0&&Z.z<=1.001)return; /* at normal size, scrolling down still scrolls the page */
- ev.preventDefault();const r=room.getBoundingClientRect();zoomAt(Math.exp(-ev.deltaY*(ev.deltaMode===1?.05:.0015)),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+ ev.preventDefault();const r=room.getBoundingClientRect();
+ const notch=ev.deltaMode!==0||(Math.abs(ev.deltaY)>=40&&Number.isInteger(ev.deltaY)&&ev.deltaX===0); /* a mouse wheel click, not a trackpad */
+ const now=performance.now();if(notch&&now-(room._wt||0)<45)return;room._wt=now; /* some wheels send one click as several events */
+ zoomAt(notch?(ev.deltaY<0?1.1:1/1.1):Math.exp(-ev.deltaY*.002),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
 room.addEventListener("pointerdown",ev=>{zMoved=false;if(ev.target.closest(".roomw,.zoomi"))return;if(ev.pointerType==="mouse"&&ev.button!==0)return;
  if(ev.pointerType==="mouse")ev.preventDefault();zPts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
  if(zPts.size===1)zDrag={x:ev.clientX,y:ev.clientY,ox:Z.x,oy:Z.y};
@@ -1142,7 +1146,12 @@ function wanted(){if(document.hidden||RM)return[];
  if(fsv.classList.contains("open"))return[];
  if(lb.classList.contains("open")){const a=dualOn?(same?[V[sel]]:[V.L,V.R]):[V.L];return [...a,rbg]}
  const a=[...gridVis].filter(v=>v.isConnected);if(heroVis&&hv[hi])a.push(hv[hi]);return a}
-setInterval(()=>{for(const v of wanted()){if(!v.getAttribute("src"))continue;
+function frameWatch(v){if(v._fw||!v.requestVideoFrameCallback)return;v._fw=1;const f=()=>{v._lastFrame=performance.now();v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}
+setInterval(()=>{const now=performance.now();
+ if(!busyView()&&heroVis&&!RM&&!document.hidden&&hv[hi]&&now-(window._heroT||now)>16000)show(hi+1); /* rotation stalled: move on */
+ for(const v of wanted()){if(!v.getAttribute("src"))continue;frameWatch(v);
+  const vr=v.getBoundingClientRect(),seen=vr.width>20&&vr.bottom>0&&vr.top<innerHeight&&!(v===rbg&&room.classList.contains("rm"));
+  if(seen&&!v.paused&&v.readyState>=2&&v._lastFrame&&now-v._lastFrame>3500&&now-(v._kick||0)>6000){v._kick=now;const t=v.currentTime;v.load();try{v.currentTime=t}catch(_){}v.play().catch(()=>{});continue}
   if(v.paused){v.play().catch(()=>{});v._st=0;continue}
   if(v.currentTime===v._lt&&!v.seeking){v._st=(v._st||0)+1;
    if(v._st===2)v.play().catch(()=>{});
