@@ -47,7 +47,7 @@ nav .wrap{position:relative;display:flex;align-items:center;gap:10px;height:66px
 <nav id="nav"><div class="wrap">
   <a class="logo" href="https://x.com/DayneJer" title="DayneJer on X / Twitter">DayneJer <small lang="ja" title="Live wallpapers">ライブ壁紙</small></a>
   <a class="pill h" href="#gallery" id="navAll">Wallpapers</a><a class="pill h" href="#how">How to use</a><button class="pill" id="navSaved" type="button" style="cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#star"/></svg>Saved <b id="svn2">0</b></button>
-  <a class="pill" href="https://x.com/DayneJer" aria-label="DayneJer on X (Twitter)"><svg class="i" style="width:15px;height:15px"><use href="#x"/></svg>X / Twitter</a>
+  <a class="pill" href="https://x.com/DayneJer" aria-label="DayneJer on X (Twitter)"><svg class="i" style="width:15px;height:15px"><use href="#x"/></svg><span class="xt">X / Twitter</span></a>
 </div></nav>
 
 <style>
@@ -178,7 +178,9 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
 .tswp{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}.tswp:disabled{opacity:.35;cursor:default}
 .tact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:nowrap}.tact .btn{min-height:40px;padding:0 16px}
 .tact button:disabled{opacity:.4;cursor:default}
-.tpw{position:sticky;top:78px;height:0;z-index:16}
+.tstrip{position:sticky;top:66px;z-index:15;background:rgba(7,11,26,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tsw{display:flex;justify-content:center;align-items:center;gap:10px;padding-block:7px}
+.tclose{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font-weight:700;font-size:13px;cursor:pointer}.tclose:hover{color:#fff;border-color:#fff}
 .tpill{position:absolute;right:max(4vw,16px);top:0;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--pink);background:rgba(7,11,26,.92);backdrop-filter:blur(10px);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .tpill[hidden]{display:none}
 @media(max-width:980px){.trw{grid-template-columns:1fr}.tslots{justify-content:center}.tact{justify-content:center}.tt1{display:none}.tslot{width:min(290px,42vw)}}
@@ -195,7 +197,6 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
 .prx{position:absolute;bottom:8px;right:8px;width:24px;height:24px;border-radius:50%;border:0;background:none;color:var(--mute);cursor:pointer}.prx:hover{background:rgba(255,255,255,.12);color:#fff}
 </style>
 <section id="gallery">
-  <div class="tpw"><button class="tpill" id="tpill" type="button" hidden><svg class="i"><use href="#desk2"/></svg>Dual setup <b id="tpn"></b></button></div>
   <div class="tray" id="tray" hidden><div class="wrap trw">
     <div class="tt1"><b>Dual setup</b><small>Two wallpapers, side by side</small></div>
     <div class="tslots">
@@ -203,8 +204,9 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
       <button class="tswp" id="tswp" type="button" title="Swap left and right" aria-label="Swap left and right"><svg class="i" viewBox="0 0 24 24"><path d="M7 7h11l-3-3 1.4-1.4L22 8l-5.6 5.4L15 12l3-3H7zm10 10H6l3 3-1.4 1.4L2 16l5.6-5.4L9 12l-3 3h11z"/></svg></button>
       <div class="tslot" data-tside="R" role="button" tabindex="0" aria-label="Right screen"></div>
     </div>
-    <div class="tact"><button class="btn" id="topen" type="button"><svg class="i"><use href="#desk2"/></svg>Open on desktop</button><button class="tg2" id="tsave" type="button"><svg class="i" style="width:16px;height:16px"><use href="#star"/></svg><span>Save setup</span></button><button class="tg2" id="tclr" type="button" title="Empty both screens">Clear</button><button class="tg2" id="thide" type="button" title="Hide this bar (your picks stay)" aria-label="Hide this bar">Hide <svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="m12 8 6 6-1.4 1.4L12 10.8l-4.6 4.6L6 14z"/></svg></button></div>
+    <div class="tact"><button class="btn" id="topen" type="button"><svg class="i"><use href="#desk2"/></svg>Open<span class="lg"> on desktop</span></button><button class="tg2" id="tsave" type="button"><svg class="i" style="width:16px;height:16px"><use href="#star"/></svg><span>Save setup</span></button><button class="tg2" id="tclr" type="button" title="Empty both screens">Clear</button><button class="tg2" id="thide" type="button" title="Shrink this bar (your picks stay)" aria-label="Hide this bar">Hide <svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="m12 8 6 6-1.4 1.4L12 10.8l-4.6 4.6L6 14z"/></svg></button></div>
   </div></div>
+  <div class="tstrip" id="tstrip" hidden><div class="wrap tsw"><button class="mpill" id="tshow" type="button"><svg class="i" style="width:15px;height:15px"><use href="#desk2"/></svg>Show dual setup <b id="tpn"></b></button><button class="tclose" id="tclose" type="button" title="Close the dual setup (empties it)" aria-label="Close the dual setup">✕ Close</button></div></div>
   <div class="wrap">
   <h2>Pick your scene</h2>
   <p class="sub">Every preview is live. Click one to see it on a desktop, or press <svg class="i" style="width:16px;height:16px;vertical-align:-3px"><use href="#desk2"/></svg> on two of them to try a dual-monitor setup.</p>
@@ -214,7 +216,6 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
       <div class="pop" id="gpop" hidden><div class="pg" id="fScene"><span>Scene</span></div><div class="pg" id="fChar"><span>Characters</span></div><div class="pg" id="fRes"><span>Resolution</span></div><button class="chip" id="gfx" type="button">Clear</button></div></div>
     <select id="sort" aria-label="Sort wallpapers"><option value="pop">Most liked</option><option value="sv">Most saved</option><option value="new">Newest first</option><option value="az">A to Z</option><option value="res">Highest resolution</option></select>
     <button class="tg2 t46" id="fSaved" type="button" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#star"/></svg>Saved <b id="svn">0</b></button>
-    <button class="tg2 t46" id="fDual" type="button" aria-pressed="false" title="Show or hide the dual setup bar"><svg class="i" style="width:16px;height:16px"><use href="#desk2"/></svg>Dual setup</button>
   </div>
   <div class="svbar" id="svbar"><b>★ Your saved wallpapers</b><span>Kept in this browser, no account needed.</span><button class="btn ghost" id="svdual" type="button" hidden><svg class="i"><use href="#desk2"/></svg>Try two side by side</button><button class="btn ghost" id="svback" type="button">Back to all wallpapers</button></div>
   <div id="pairs"></div>
@@ -396,6 +397,28 @@ footer a{color:var(--ink)}
 .dock>div.cur .m{outline:2px solid var(--pink);outline-offset:2px}.dock>div.cur .card{cursor:default}
 .badge.now{background:var(--pink);color:#fff}
 @media(max-width:620px){.dock{flex-wrap:wrap}.dock>div{flex:1 1 45%}}
+
+/* small screens */
+.card h3{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){
+ .xt{display:none}
+ .trw{grid-template-columns:1fr;gap:8px;padding-block:8px}
+ .tslot{flex-direction:column;align-items:stretch;gap:4px;padding:5px;max-width:none}
+ .tv{width:100%}
+ .tx b{font-size:12px}.tx small{font-size:11px}
+ .trm{top:8px;right:8px;transform:none;background:rgba(0,0,0,.6);color:#fff}
+ .tact{justify-content:center;gap:6px}.tact .btn,.tact .tg2{min-height:36px;padding:0 12px;font-size:13px}
+ .lg{display:none}
+ .lbh b#lbt2,.me span{display:none}
+ .lab b{display:none}
+ .lab{flex:1 1 0;font-size:11px;overflow:hidden;gap:4px;padding:2px}.lab em{font-size:10px;padding:1px 6px}
+ .lbh .lbw{grid-template-columns:1fr auto}
+ .tact button{white-space:nowrap}
+ .mrow .mside:not(.r){display:none}
+ .mrow{padding:8px 10px;gap:6px}
+ .ptools .psearch{max-width:none;flex-basis:100%}
+}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Wallpaper preview">
   <header class="lbh"><div class="lbw">
@@ -607,7 +630,7 @@ const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?
 const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 let saved=new Set(LS("dj-saved",[]).filter(i=>byId[i]));
 let pairs=LS("dj-pairs",[]).filter(p=>Array.isArray(p)&&byId[p[0]]&&byId[p[1]]);
-const T=Object.assign({L:null,R:null,sel:"L",show:false},LS("dj-tray",{}));delete T.hid;if(!byId[T.L])T.L=null;if(!byId[T.R])T.R=null;
+const T=Object.assign({L:null,R:null,sel:"L",mode:"off"},LS("dj-tray",{}));delete T.hid;delete T.show;if(!["off","open","mini"].includes(T.mode))T.mode="off";if(!byId[T.L])T.L=null;if(!byId[T.R])T.R=null;
 function persist(){SS("dj-saved",[...saved]);SS("dj-pairs",pairs);$("svn").textContent=saved.size;$("svn2").textContent=saved.size}
 const saves=w=>(w.bm||0)+(saved.has(w.id)?1:0);
 const SV=n=>n<=0?"":n<10?String(n):K(n);
@@ -655,12 +678,12 @@ $("navSaved").onclick=()=>{setSaved(!st.sv);$("gallery").scrollIntoView()};
 $("svback").onclick=()=>setSaved(false);$("navAll").addEventListener("click",()=>setSaved(false));
 document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.addEventListener("click",()=>{if(st.sv)setSaved(false)}));
 function svDualBtn(){$("svdual").hidden=saved.size<2}
-$("svdual").onclick=()=>{const S=[...saved].map(i=>byId[i]).filter(Boolean);if(S.length<2)return;T.L=S[0].id;T.R=S[1].id;T.sel="L";T.show=true;renderTray()};
+$("svdual").onclick=()=>{const S=[...saved].map(i=>byId[i]).filter(Boolean);if(S.length<2)return;T.L=S[0].id;T.R=S[1].id;T.sel="L";T.mode="open";renderTray();$("tray").scrollIntoView({block:"nearest"})};
 function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(${e(a.id)}.jpg)"><video src="${e(a.id)}-preview.mp4" muted loop playsinline autoplay></video></i><i style="background-image:url(${e(b.id)}.jpg)"><video src="${e(b.id)}-preview.mp4" muted loop playsinline autoplay></video></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
 $("pairs").addEventListener("click",ev=>{const x=ev.target.closest("[data-px]");if(x){pairs.splice(+x.dataset.px,1);persist();renderPairs();renderTray();return}const p=ev.target.closest("[data-pi]");if(p){const [a,b]=pairs[+p.dataset.pi];openLb(a,{L:byId[a],R:byId[b],dual:true})}});
 /* dual setup bar: two slots, Left and Right */
-function trayToggle(id){const s=trayS(id);if(s){T[s]=null;T.sel=s}else{const tgt=!T[T.sel]?T.sel:!T.L?"L":!T.R?"R":T.sel;T[tgt]=id;T.sel=tgt==="L"?"R":"L"}T.show=true;renderTray()}
-function renderTray(){const has=!!(T.L||T.R);$("tray").hidden=!T.show;$("tpill").hidden=T.show||!has;$("fDual").setAttribute("aria-pressed",T.show);$("tpn").textContent=`(${[T.L,T.R].filter(Boolean).length})`;
+function trayToggle(id){const s=trayS(id);if(s){T[s]=null;T.sel=s}else{const tgt=!T[T.sel]?T.sel:!T.L?"L":!T.R?"R":T.sel;T[tgt]=id;T.sel=tgt==="L"?"R":"L"}T.mode="open";renderTray()}
+function renderTray(){const has=!!(T.L||T.R),n=[T.L,T.R].filter(Boolean).length;$("tray").hidden=T.mode!=="open";$("tstrip").hidden=T.mode!=="mini";$("tpn").textContent=n?`(${n})`:"";
  ["L","R"].forEach(s=>{const el=document.querySelector(`.tslot[data-tside=${s}]`),id=T[s];el.classList.toggle("on",T.sel===s);el.classList.toggle("full",!!id);
   if(el.dataset.id!==(id||"")){el.dataset.id=id||"";el.innerHTML=id?`<span class="tv" style="background-image:url(${e(id)}.jpg)"><video src="${e(id)}-preview.mp4" muted loop playsinline autoplay></video></span><span class="tx"><small></small><b>${e(byId[id].t)}</b></span><span class="trm" data-rm="${s}" role="button" aria-label="Remove">✕</span>`:`<span class="tv">+</span><span class="tx"><small></small><b class="dim">Empty</b></span>`}
   el.querySelector("small").textContent=(s==="L"?"Left screen":"Right screen")+(T.sel===s?" · next pick":"")});
@@ -669,7 +692,7 @@ function renderTray(){const has=!!(T.L||T.R);$("tray").hidden=!T.show;$("tpill")
 document.querySelectorAll(".tslot").forEach(el=>el.addEventListener("click",ev=>{const r=ev.target.closest("[data-rm]");if(r){T[r.dataset.rm]=null}T.sel=el.dataset.tside;renderTray()}));
 $("tswp").onclick=()=>{[T.L,T.R]=[T.R,T.L];renderTray()};
 $("tclr").onclick=()=>{T.L=T.R=null;T.sel="L";renderTray()};
-$("thide").onclick=()=>{T.show=false;renderTray()};$("tpill").onclick=()=>{T.show=true;renderTray()};$("fDual").onclick=()=>{T.show=!T.show;renderTray()};
+$("thide").onclick=()=>{T.mode="mini";renderTray()};$("tshow").onclick=()=>{T.mode="open";renderTray()};$("tclose").onclick=()=>{T.L=T.R=null;T.sel="L";T.mode="off";renderTray()};
 $("tsave").onclick=()=>{savePair(T.L,T.R);renderTray()};
 $("topen").onclick=()=>{const a=T.L||T.R;if(a)openLb(a,{L:byId[a],R:T.L&&T.R?byId[T.R]:null,dual:true})};
 persist();svDualBtn();totals();renderTray();
@@ -719,7 +742,7 @@ function render(){const M=cur();
   if(same){const o=oth(sel);stop(V[o]);mirror(V[sel],C[o],true)}
   O.L.className=mainSide==="L"?"ov":"tb";O.R.className=mainSide==="R"?"ov":"tb"}
  if(rbg.dataset.id!==M.id){rbg.dataset.id=M.id;rbg.src=`${M.id}-bg.mp4`;rbg.play().catch(()=>{})}
- $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;$("lnL").textContent="Left screen"+(mainSide==="L"?" (main)":"");$("lnR").textContent="Right screen"+(mainSide==="R"?" (main)":"");
+ $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;$("lnL").innerHTML=`Left<span class="lg"> screen</span>${mainSide==="L"?" (main)":""}`;$("lnR").innerHTML=`Right<span class="lg"> screen</span>${mainSide==="R"?" (main)":""}`;
  lb.querySelectorAll(".lab").forEach(l=>l.querySelector("em").textContent=l.dataset.v===sel?"Changing":"Click to change");
  $("lbt2").textContent=dualOn&&!same?`${S.L.t}  ·  ${S.R.t}`:M.t;
  $("eyb").textContent=dualOn?(same?"Both screens":`${Cap(SIDE[sel])} screen`):"";
