@@ -15,6 +15,10 @@
 :root{color-scheme:dark;--bg:#070b1a;--bg2:#0e1530;--bg3:#16204a;--ink:#f2f4fc;--mute:#a7b0d4;--pink:#ff6f9c;--ice:#8fd3ff;--line:rgba(255,255,255,.1);--glass:rgba(7,11,26,.66)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html:lang(zh-Hans) body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+html:lang(zh-Hant) body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+html:lang(ja) .card p,html:lang(ja) .sub{line-break:strict}
+html:lang(ja) h1,html:lang(ja) h2,html:lang(ja) h3,html:lang(ja) .btn,html:lang(ja) button{word-break:keep-all;overflow-wrap:anywhere}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -27,6 +31,7 @@ svg.i{width:18px;height:18px;fill:currentColor;flex:none}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script data-goatcounter="https://daynejer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="x" viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.3H4.3z"/></symbol><symbol id="dl" viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></symbol><symbol id="fs" viewBox="0 0 24 24"><path d="M4 4.5h5.5v1.6H5.6v3.9H4zm10.5 0H20V10h-1.6V6.1h-3.9zM4 14h1.6v3.9h3.9v1.6H4zm14.4 0H20v5.5h-5.5v-1.6h3.9z"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.8 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.9 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></symbol><symbol id="close" viewBox="0 0 24 24"><path d="M5.6 4.2 12 10.6l6.4-6.4 1.4 1.4-6.4 6.4 6.4 6.4-1.4 1.4-6.4-6.4-6.4 6.4-1.4-1.4 6.4-6.4-6.4-6.4z"/></symbol><symbol id="lt" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4-1.4 1.4L5.2 12 14 3.2z"/></symbol><symbol id="rt" viewBox="0 0 24 24"><path d="M8.6 19.4 16 12 8.6 4.6 10 3.2l8.8 8.8-8.8 8.8z"/></symbol><symbol id="desk2" viewBox="0 0 24 24"><path d="M1 5h10.2v9H1zm1.6 1.6v5.8h7V6.6zM12.8 5H23v9H12.8zm1.6 1.6v5.8h7V6.6zM4.6 15.6h3v1.6h-3zm11.8 0h3v1.6h-3zM3 18.2h7v1.6H3zm11 0h7v1.6h-7z"/></symbol><symbol id="desk" viewBox="0 0 24 24"><path d="M3 4h18v13H3zm2 2v9h14V6zM3 19h18v2H3zM6 7h2v2H6zm0 3h2v2H6z"/></symbol><symbol id="steam" viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-11 10.1l5.9 2.4a3.1 3.1 0 0 1 1.8-.5l2.6-3.8v-.1a4.2 4.2 0 1 1 4.2 4.2h-.1l-3.7 2.7a3.1 3.1 0 0 1-6.2.4L1.3 14.9A11 11 0 1 0 12 1zM7.9 17.7l-1.3-.5a2.3 2.3 0 1 0 1.3-3.1l1.4.6a1.7 1.7 0 1 1-1.4 3zm7.6-5.5a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zm0-4.9a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z"/></symbol></svg>
@@ -43,10 +48,17 @@ nav .wrap{position:relative;display:flex;align-items:center;gap:10px;height:66px
 .pill:hover{background:rgba(255,111,156,.25);border-color:var(--pink)}
 .pill[aria-pressed=true]{background:rgba(255,210,74,.2);border-color:#ffd24a;color:#ffd24a}
 @media(max-width:620px){.pill.h{display:none}.logo small{display:none}}
+.langw{position:relative}
+#langb .chev{width:14px;height:14px;opacity:.7;transition:transform .2s}#langb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.langm{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;padding:6px;border-radius:14px;background:rgba(14,21,48,.97);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55);display:grid;gap:2px;z-index:30}
+.langm button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;text-align:left}
+.langm button:hover{background:rgba(255,255,255,.07)}
+.langm button svg{width:18px;height:18px;fill:var(--pink);opacity:0}.langm button[aria-checked=true] svg{opacity:1}.langm button[aria-checked=true]{color:var(--pink)}
+@media(max-width:620px){#langb b{display:none}#langb{padding:0 12px}}
 </style>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="https://x.com/DayneJer" title="DayneJer on X / Twitter">DayneJer <small lang="ja" title="Live wallpapers">ライブ壁紙</small></a>
-  <a class="pill h" href="#gallery" id="navAll">Wallpapers</a><a class="pill h" href="#how">How to use</a><button class="pill" id="navSaved" type="button" style="cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#star"/></svg>Saved <b id="svn2">0</b></button>
+  <a class="pill h" href="#gallery" id="navAll">Wallpapers</a><a class="pill h" href="#how">How to use</a><div class="langw notr"><button class="pill" id="langb" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><b>English</b><svg class="i chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></svg></button><div class="langm" id="langm" role="menu" hidden></div></div><button class="pill" id="navSaved" type="button" style="cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#star"/></svg>Saved <b id="svn2">0</b></button>
   <a class="pill" href="https://x.com/DayneJer" aria-label="DayneJer on X (Twitter)"><svg class="i" style="width:15px;height:15px"><use href="#x"/></svg><span class="xt">X / Twitter</span></a>
 </div></nav>
 
@@ -179,6 +191,7 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
 .tact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:nowrap}.tact .btn{min-height:40px;padding:0 16px}
 .tact button:disabled{opacity:.4;cursor:default}
 .tstrip{position:sticky;top:66px;z-index:15;background:rgba(7,11,26,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.lgs{display:none}@media(max-width:620px){.lgf{display:none}.lgs{display:inline}}
 .tsw{display:flex;justify-content:center;align-items:center;gap:10px;padding-block:7px}
 .tclose{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font-weight:700;font-size:13px;cursor:pointer}.tclose:hover{color:#fff;border-color:#fff}
 .tpill{position:absolute;right:max(4vw,16px);top:0;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--pink);background:rgba(7,11,26,.92);backdrop-filter:blur(10px);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
@@ -242,9 +255,11 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
     <div class="step"><span class="n">3</span><h3>Mac</h3><p>Wallpaper Engine doesn't run on Mac, but live wallpaper apps such as Backdrop or iWallpaper play these MP4s on your desktop, and some on the lock screen too.</p><small>Desktop, and lock screen with some apps.</small></div>
     <div class="step"><span class="n">4</span><h3>iPhone and Android</h3><p>iPhone: turn the MP4 into a Live Photo with a free converter app and set it as your lock screen; it plays a few seconds when you wake the phone. Android: use the Wallpaper Engine companion app or your phone's video wallpaper setting.</p><small>Phones show the centre of the scene.</small></div>
   </div>
+  <div class="geton"><span>Also on</span><a class="btn ghost" href="https://daynejer.itch.io/anime-live-wallpapers"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S2 9.7 2 8zm0 9.6c.9.3 2 .3 3-.2 1 .6 2.4.7 3.5.2 1 .5 2.5.5 3.5 0 1.1.5 2.5.4 3.5-.2 1 .5 2.1.5 3 .2V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm6 2.4v4h4v-4z"/></svg>itch.io</a></div>
 </div></section>
 
 <style>
+.geton{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.geton span{color:var(--mute);font-weight:700}
 .artists{padding-block:clamp(48px,7vw,96px)}
 .alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:26px}
 .alist a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-radius:12px;background:var(--bg2);text-decoration:none;border:1px solid var(--line);transition:border-color .2s}
@@ -742,7 +757,7 @@ function render(){const M=cur();
   if(same){const o=oth(sel);stop(V[o]);mirror(V[sel],C[o],true)}
   O.L.className=mainSide==="L"?"ov":"tb";O.R.className=mainSide==="R"?"ov":"tb"}
  if(rbg.dataset.id!==M.id){rbg.dataset.id=M.id;rbg.src=`${M.id}-bg.mp4`;rbg.play().catch(()=>{})}
- $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;$("lnL").innerHTML=`Left<span class="lg"> screen</span>${mainSide==="L"?" (main)":""}`;$("lnR").innerHTML=`Right<span class="lg"> screen</span>${mainSide==="R"?" (main)":""}`;
+ $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;const lnl=(n,m)=>`<span class="lgf">${n} screen${m?" (main)":""}</span><span class="lgs">${n}${m?" (main)":""}</span>`;$("lnL").innerHTML=lnl("Left",mainSide==="L");$("lnR").innerHTML=lnl("Right",mainSide==="R");
  lb.querySelectorAll(".lab").forEach(l=>l.querySelector("em").textContent=l.dataset.v===sel?"Changing":"Click to change");
  $("lbt2").textContent=dualOn&&!same?`${S.L.t}  ·  ${S.R.t}`:M.t;
  $("eyb").textContent=dualOn?(same?"Both screens":`${Cap(SIDE[sel])} screen`):"";
@@ -755,6 +770,7 @@ function render(){const M=cur();
  $("lba").innerHTML=(two?dlA(S.L,"Download left")+dlA(S.R,"Download right",1)+`<button class="btn ghost" id="dlboth" type="button"><svg class="i"><use href="#dl"/></svg>Download both</button>`:dlA(M,`Download ${M.r}p MP4`))
   +(M.ws?`<a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${e(M.ws)}"><svg class="i"><use href="#steam"/></svg>Get it on Steam Workshop</a>`:`<span class="btn ghost" style="opacity:.55;cursor:default"><svg class="i"><use href="#steam"/></svg>Steam Workshop soon</span>`)
   +(two?`<button class="btn ghost" id="lbpair" type="button" aria-pressed="${paired}"><svg class="i"><use href="#star"/></svg><span>${paired?"Setup saved":"Save both as a setup"}</span></button>`:"")
+  +`<a class="btn ghost" href="https://daynejer.itch.io/anime-live-wallpapers"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S2 9.7 2 8zm0 9.6c.9.3 2 .3 3-.2 1 .6 2.4.7 3.5.2 1 .5 2.5.5 3.5 0 1.1.5 2.5.4 3.5-.2 1 .5 2.1.5 3 .2V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm6 2.4v4h4v-4z"/></svg>Also on itch.io</a>`
   +`<button class="btn ghost" id="lbsv" type="button" data-sv="${e(M.id)}" aria-pressed="${saved.has(M.id)}"><svg class="i"><use href="#star"/></svg><span>${saved.has(M.id)?"Saved":two?`Save the ${SIDE[sel]} one`:"Save for later"}</span></button><small>Free for personal use</small>`;
  $("lbsv").onclick=()=>{toggleSave(M.id);render()};
  if(two){$("lbpair").onclick=()=>{savePair(S.L.id,S.R.id);render()};$("dlboth").onclick=()=>[S.L,S.R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${x.id}.mp4`;a.download=x.id+".mp4";document.body.appendChild(a);a.click();a.remove()},i*700))}
@@ -763,7 +779,7 @@ function render(){const M=cur();
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
  $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
  sync();renderPick();miniSync()}
-function setCur(w){if(!w)return;S[sel]=w;render()}
+function setCur(w){if(!w)return;S[sel]=w;render();if(!dualOn)setHash(w.id)}
 /* a pick from More like this or the picker slots in right after the current one, so Previous takes you back */
 function pickCur(w){if(!w||w===cur())return;const i=Q.indexOf(w);if(i>-1)Q.splice(i,1);const j=Q.indexOf(cur());Q.splice(j<0?0:j+1,0,w);setCur(w)}
 /* picker for the selected screen */
@@ -803,12 +819,13 @@ lb.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b||
  else if(a==="hide"||a==="unhide"){miniHid=a==="hide";miniSync();return}
  render()});
 lb.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches(".mm[data-act]")){ev.preventDefault();ev.target.click()}});
-function openLb(id,o={}){last=document.activeElement;const w=byId[id];
+function openLb(id,o={}){last=document.activeElement;gc("open/"+id+(o.dual?"/dual":""));const w=byId[id];
  Q=o.q||gQ();Qlab=o.ql||gLab();
  sel="L";same=false;S.L=o.L||w;S.R=o.R&&o.R!==S.L?o.R:nextDiff(S.L);if(o.dual)dualOn=true;anc={L:[S.L,...similar(S.L)],R:[S.R,...similar(S.R)]};
  [V.L,V.R,rbg].forEach(v=>v.dataset.id="");miniHid=false;ppage=0;
- render();lb.classList.add("open");document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus()}
-function closeLb(){lb.classList.remove("open");miniOn=false;miniSync();mirror(V.L,C.R,false);mirror(V.R,C.L,false);[V.L,V.R,rbg].forEach(stop);document.body.style.overflow="";last&&last.focus()}
+ render();lb.classList.add("open");document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus();setHash(S.L.id)}
+function setHash(id){try{history.replaceState(null,"",id?"#"+id:location.pathname+location.search)}catch(_){}}
+function closeLb(){setHash("");lb.classList.remove("open");miniOn=false;miniSync();mirror(V.L,C.R,false);mirror(V.R,C.L,false);[V.L,V.R,rbg].forEach(stop);document.body.style.overflow="";last&&last.focus()}
 $("lbx").onclick=closeLb;
 const more=$("more");
 more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){toggleSave(s.dataset.sv);renderPick();return}const b=ev.target.closest(".card");if(b)pickCur(byId[b.dataset.id])});
@@ -843,7 +860,7 @@ function fRender(){const dual=fCtx==="lb"&&dualOn;fsv.classList.toggle("dual",du
 function setFview(v){fsv.dataset.f=v;if(v!=="both"&&!same)sel=v;fRender();wake()}
 $("fview").addEventListener("click",ev=>{const b=ev.target.closest("[data-f]");if(b)setFview(b.dataset.f)});
 $("fsel").addEventListener("click",ev=>{const b=ev.target.closest("[data-s]");if(b){sel=b.dataset.s;fRender();wake()}});
-function openFs(list,i,ctx){fFrom=document.activeElement;fCtx=ctx;if(ctx==="hero"){fseq=list;fi_=i}fsv.dataset.f="both";[fv,FV.L,FV.R].forEach(v=>v.dataset.id="");
+function openFs(list,i,ctx){gc("fullscreen/"+(ctx==="lb"&&dualOn?"dual":"single"));fFrom=document.activeElement;fCtx=ctx;if(ctx==="hero"){fseq=list;fi_=i}fsv.dataset.f="both";[fv,FV.L,FV.R].forEach(v=>v.dataset.id="");
  fsv.classList.add("open");fRender();document.body.style.overflow="hidden";clearTimeout(ht);[...hv,V.L,V.R,rbg].forEach(v=>v.pause());[C.L,C.R].forEach(c=>mirror(V.L,c,false));miniSync();
  if(fsv.requestFullscreen)fsv.requestFullscreen().catch(()=>{});wake();$("fc").focus()}
 function closeFs(){if(!fsv.classList.contains("open"))return;fsv.classList.remove("open");mirror(FV.L,FC.R,false);mirror(FV.R,FC.L,false);[fv,FV.L,FV.R].forEach(stop);
@@ -860,9 +877,143 @@ addEventListener("keydown",ev=>{
  if(fsv.classList.contains("open")){if(ev.key==="Escape")closeFs();if(ev.key==="ArrowLeft")fstep(-1);if(ev.key==="ArrowRight")fstep(1);if(ev.key.toLowerCase()==="i")$("fi").click();return}
  if(!lb.classList.contains("open")||ev.target.matches("input"))return;if(ev.key==="Escape")closeLb();if(ev.key==="ArrowLeft")setCur(qNb(cur(),-1));if(ev.key==="ArrowRight")setCur(qNb(cur(),1))});
 show(0);
+/* a link like .../wallpapers/#roxy-potion-shop opens that wallpaper straight away */
+function openFromHash(){const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&!(lb.classList.contains("open")&&cur()===byId[id]))openLb(id,{q:[...W].sort((a,b)=>b.lk-a.lk),ql:"most liked"})}
+openFromHash();addEventListener("hashchange",openFromHash);
 
 /* live numbers: stats.json is refreshed weekly from the X / Twitter posts */
 fetch("stats.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;W.forEach(w=>{const x=j[w.id];if(x){if(x.lk!=null)w.lk=x.lk;if(x.bm!=null)w.bm=x.bm}});draw();totals();const w=H[hi];if(w)show_np(w)}).catch(()=>{});
+
+/* visit counts (GoatCounter): page views are counted automatically; these add what people open and download */
+function gc(path){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:path,event:true})}catch(_){}}
+document.addEventListener("click",ev=>{const a=ev.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");if(a.hasAttribute("download"))gc("download/"+h.replace(/^.*\//,"").replace(".mp4",""));else if(/itch\.io/.test(h))gc("out/itch");else if(/steamcommunity/.test(h))gc("out/steam");else if(/x\.com/.test(h))gc("out/x")},true);
+/* LANGUAGES: English is written into the page; this swaps every piece of text (and button tips / placeholders)
+   as the page draws it, so new text that appears later is translated too. Exact phrases first, then known
+   pieces inside longer lines (titles, series, likes, counts). */
+/* LANGUAGES: English is written into the page; this swaps every piece of text (and button tips / placeholders)
+   as the page draws it, so new text that appears later is translated too. Exact phrases first, then known
+   pieces inside longer lines (titles, series, likes, counts). */
+const LANGS=[["en","English"],["ja","日本語"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"]];
+const TR={
+ja:{
+"Every preview is live. Click one to see it on a desktop, or press":"プレビューはすべて動きます。クリックでデスクトップ表示、2 つの壁紙で","on two of them to try a dual-monitor setup.":"を押すとデュアルモニターを試せます。",
+"The left wallpaper moves to the right screen and the right one to the left":"左の壁紙が右へ、右の壁紙が左へ移動します","Both screens show the same wallpaper":"両方の画面が同じ壁紙です","Saves on X / Twitter and on this site":"X（Twitter）とこのサイトでの保存数","Shrink this bar (your picks stay)":"バーを小さくする（選んだ壁紙は残ります）","Empty both screens":"両方の画面を空にする","Swap left and right":"左右を入れ替え","Hide this bar":"このバーを隠す","Close the dual setup (empties it)":"デュアル設定を閉じる（中身は消えます）","Back to the big preview":"大きなプレビューに戻る","Previous wallpaper":"前の壁紙","Next wallpaper":"次の壁紙","Search wallpapers":"壁紙を検索","Sort wallpapers":"並び替え","Remove":"削除","Remove this setup":"この組み合わせを削除","Live wallpapers":"ライブ壁紙","DayneJer on X / Twitter":"X（Twitter）の DayneJer","Most liked wallpapers":"人気の壁紙","Wallpaper preview":"壁紙プレビュー","Full screen wallpaper preview":"全画面プレビュー",
+"Wallpapers":"壁紙","How to use":"使い方","Saved":"保存済み","X / Twitter":"X（Twitter）",
+"Anime live wallpapers, free":"無料のアニメ ライブ壁紙","Download":"ダウンロード","Try full screen":"全画面で見る","Browse all":"すべて見る",
+"wallpapers":"壁紙","seamless loops":"シームレスループ","likes on X / Twitter":"X（Twitter）のいいね","saves on X and here":"X とこのサイトの保存数",
+"Dual setup":"デュアル設定","Two wallpapers, side by side":"2 枚の壁紙を並べて","Open":"開く","on desktop":"（デスクトップ）","Save setup":"組み合わせを保存","Setup saved":"保存しました","Clear":"クリア","Hide":"隠す","Show dual setup":"デュアル設定を表示","✕ Close":"✕ 閉じる",
+"Pick your scene":"シーンを選ぶ","Filters":"絞り込み","Scene":"シーン","Characters":"キャラクター","Resolution":"解像度",
+"Snow":"雪","Night":"夜","Daytime":"昼","Indoors":"室内","Outdoors":"屋外","Close-ups":"アップ","Anime characters":"アニメキャラ","Game characters":"ゲームキャラ","Original characters":"オリジナルキャラ",
+"Most liked":"いいねが多い順","Most saved":"保存が多い順","Newest first":"新しい順","A to Z":"A〜Z 順","Highest resolution":"高解像度順",
+"★ Your saved wallpapers":"★ 保存した壁紙","Kept in this browser, no account needed.":"このブラウザに保存されます。アカウントは不要です。","Try two side by side":"2 枚を並べて試す","Back to all wallpapers":"すべての壁紙に戻る","Clear filters":"絞り込みを解除",
+"Set one up in a minute":"1 分で設定","Every file is a silent MP4 that loops cleanly, so it works almost anywhere.":"どのファイルも音なしの MP4 で、継ぎ目なくループします。ほとんどの環境で使えます。",
+"Windows: Wallpaper Engine":"Windows：Wallpaper Engine","Open a wallpaper and press Steam Workshop, then Subscribe. Or drag the downloaded MP4 into Wallpaper Engine's editor.":"壁紙を開いて Steam ワークショップを押し、「サブスクライブ」。またはダウンロードした MP4 を Wallpaper Engine のエディターにドラッグします。","Desktop only. Windows doesn't allow moving lock screens.":"デスクトップのみ。Windows のロック画面は動画にできません。",
+"Windows: Lively (free)":"Windows：Lively（無料）","Get Lively Wallpaper from the Microsoft Store, press the plus button, choose the MP4 and pick a monitor.":"Microsoft Store で Lively Wallpaper を入手し、＋ボタンから MP4 を選んでモニターを指定します。","Desktop only.":"デスクトップのみ。",
+"Mac":"Mac","Wallpaper Engine doesn't run on Mac, but live wallpaper apps such as Backdrop or iWallpaper play these MP4s on your desktop, and some on the lock screen too.":"Wallpaper Engine は Mac では動きませんが、Backdrop や iWallpaper などのライブ壁紙アプリでこの MP4 をデスクトップに設定できます。ロック画面に対応したアプリもあります。","Desktop, and lock screen with some apps.":"デスクトップ（アプリによってはロック画面も）。",
+"iPhone and Android":"iPhone と Android","iPhone: turn the MP4 into a Live Photo with a free converter app and set it as your lock screen; it plays a few seconds when you wake the phone. Android: use the Wallpaper Engine companion app or your phone's video wallpaper setting.":"iPhone：無料の変換アプリで MP4 を Live Photo にしてロック画面に設定すると、画面をつけたときに数秒再生されます。Android：Wallpaper Engine のコンパニオンアプリか、端末の動画壁紙機能を使います。","Phones show the centre of the scene.":"スマホではシーンの中央が表示されます。",
+"Also on":"こちらでも配布中","The artists behind them":"元のイラストを描いた方々","Every scene starts as someone else's illustration. Go follow them.":"どのシーンも、誰かのイラストから生まれています。ぜひフォローしてください。",
+"The artwork belongs to the artists credited on each wallpaper. I animate it into loops, and where I widen a picture to 16:9 or remove text from it, the wallpaper says so. Like counts are from the wallpaper's post on X / Twitter.":"イラストの権利は各壁紙に記載の作者に帰属します。私はそれをループ動画にしており、16:9 への拡張や文字の除去をした場合は各壁紙に記載しています。いいね数は X（Twitter）の投稿のものです。",
+"If you're one of the artists and want something changed or taken down, message":"作者の方で、変更や削除をご希望の場合は","@DayneJer on X / Twitter":"X（Twitter）の @DayneJer","and I'll sort it quickly.":"までご連絡ください。すぐに対応します。","Free for personal use. Please don't resell.":"個人利用は無料です。再販はご遠慮ください。","New wallpapers post first on":"新作はまず","All 10 are also on":"全 10 点は次でも配布中：",
+"Close":"閉じる","Single":"シングル","Dual":"デュアル","Swap sides":"左右を入れ替え","Same on both":"両方同じ","Left":"左","Right":"右","Full screen":"全画面","Show preview":"プレビューを表示","Preview":"プレビュー",
+"Left screen":"左の画面","Right screen":"右の画面","Left screen (main)":"左の画面（メイン）","Right screen (main)":"右の画面（メイン）","Left (main)":"左（メイン）","Right (main)":"右（メイン）","Icons":"アイコン","Main screen (icons and taskbar)":"メイン画面（アイコンとタスクバー）",
+"All wallpapers":"すべての壁紙","Everything else":"その他の壁紙","Small":"小","Large":"大","More like this":"似ている壁紙","Both screens":"両方の画面","Left only":"左のみ","Right only":"右のみ","Arrows change":"矢印で変更","Icons and taskbar":"アイコンとタスクバー","Exit full screen":"全画面を終了",
+"Changing":"変更中","Click to change":"クリックで変更","Left screen · next pick":"左の画面 · 次はここ","Right screen · next pick":"右の画面 · 次はここ","Empty":"空き",
+"Search by character, series or artist":"キャラ・作品・作者で検索","Search":"検索","Save for later":"あとで見る","Removed":"削除しました","Try on two monitors":"2 画面で試す","On the left screen":"左の画面に配置中","On the right screen":"右の画面に配置中",
+"Preview on desktop":"デスクトップで見る","New":"新着","You started with":"最初の壁紙","Steam Workshop soon":"Steam ワークショップ近日公開","Also on itch.io":"itch.io でも配布中","Free for personal use":"個人利用は無料",
+"Download left":"左をダウンロード","Download right":"右をダウンロード","Download both":"両方ダウンロード","Save both as a setup":"2 枚を組み合わせで保存","Save the left one":"左を保存","Save the right one":"右を保存",
+"Your dual setups":"保存した組み合わせ","Your saved wallpapers":"保存した壁紙","Nothing saved yet. Star a wallpaper and it shows up here.":"まだ保存がありません。☆ を押すとここに表示されます。","No match.":"該当なし。",
+"Nothing saved yet. Tap the ☆ next to any wallpaper's title to keep it here.":"まだ保存がありません。壁紙のタイトル横の ☆ を押すとここに残ります。","Nothing matches that yet. Try fewer filters.":"該当する壁紙がありません。条件を減らしてみてください。",
+"Pick a wallpaper for the left screen":"左の画面の壁紙を選ぶ","Pick a wallpaper for the right screen":"右の画面の壁紙を選ぶ","Pick a wallpaper for both screens":"両方の画面の壁紙を選ぶ",
+"To change the right screen, click it above.":"右の画面を変えるには、上の画面をクリック。","To change the left screen, click it above.":"左の画面を変えるには、上の画面をクリック。","Turn off “Same on both” to give each screen its own.":"画面ごとに変えるには「両方同じ」をオフにします。",
+"The same wallpaper is on both screens.":"両方の画面に同じ壁紙を表示中です。","Language":"言語",
+/* wallpapers */
+"Galbrena at the vending machine":"自販機の前のガルブレーナ","Aoko on a snowy balcony":"雪のバルコニーの蒼崎青子","Rose dress in the silver palace":"白銀の宮殿とバラのドレス","Eunhwa, tactical":"ウンファ（タクティカル）","Roxy in the potion shop":"薬屋のロキシー","Seaside at dusk":"夕暮れの海辺","Yukino on the platform":"ホームの雪乃","Snowy veranda in a kimono":"雪の縁側と着物","Four seasons window":"四季の窓","Under the cherry blossoms":"桜の下で",
+"Wuthering Waves":"鳴潮","Witch on the Holy Night (Mahoyo)":"魔法使いの夜","Original character":"オリジナル","Goddess of Victory: NIKKE":"勝利の女神：NIKKE","Mushoku Tensei":"無職転生","Oregairu":"俺ガイル",
+"Snow falls on a night platform while steam curls from her can and the vending machine hums.":"夜のホームに雪が降り、缶から湯気がのぼり、自販機が静かに光ります。","Fine snow drifts past a lit mansion as her hair moves in the wind.":"明かりのともる洋館の前を細かな雪が舞い、髪が風に揺れます。","A girl in a black and red rose dress turns through a pale, sunlit palace hall.":"黒と赤のバラのドレスの少女が、光の差す白い宮殿の広間で振り返ります。","A close portrait with feathers drifting through the frame.":"羽根が舞うアップの肖像。","Afternoon light through the shop window, bottles glinting on the sill.":"午後の光が店の窓から差し込み、窓辺の瓶がきらめきます。","Wind off the water, a ship on the horizon, the sky going pink.":"海からの風、水平線の船、桃色に染まる空。","A train idles at the platform while she waits with her headphones on.":"ヘッドホンをつけて待つ彼女の横で、電車がホームに停まっています。","Snow glitters over a stone lantern while tea steams beside her.":"石灯籠に雪がきらめき、そばのお茶から湯気が立ちます。","One window, four seasons: blossom, summer bamboo, autumn sunset and winter pines.":"ひとつの窓に四季：桜、夏の竹、秋の夕焼け、冬の松。","Petals drift past her face on a bright spring morning.":"明るい春の朝、花びらが彼女の顔の前を舞います。",
+"Widened to 16:9.":"16:9 に拡張。","Reframed to 16:9.":"16:9 に構図を調整。","No edits.":"編集なし。","Only the TACTICAL text removed.":"「TACTICAL」の文字のみ除去。","Hair and coat adjusted, widened to 16:9.":"髪とコートを調整し、16:9 に拡張。","Text removed, widened to 16:9.":"文字を除去し、16:9 に拡張。",
+"_art":" · イラスト：","_likes":"いいね","_saves":"保存","_of":(a,b)=>`${b} 点中 ${a} 点`,"_wall":n=>`${n} 点`,"_loop":r=>`10 秒のシームレスループ、${r}p、音なし。`,"_prev":l=>`前へ（${l}）`,"_next":l=>`次へ（${l}）`,"_dl":r=>`${r}p MP4 をダウンロード`,
+"_list":{"most liked":"いいね順","most saved":"保存順","newest":"新しい順","A to Z":"A〜Z 順","highest resolution":"高解像度順","your saved":"保存済み","featured":"おすすめ"," (filtered)":"・絞り込み中"},
+"_moreOn":s=>`似ている壁紙 · ${s}に配置`,"_side":{"left":"左の画面","right":"右の画面"},"_sideShort":{"Left":"左","Right":"右"}},
+"zh-Hans":{
+"Every preview is live. Click one to see it on a desktop, or press":"所有预览都是动态的。点击即可在桌面上预览，或在两张壁纸上点","on two of them to try a dual-monitor setup.":"来试试双屏效果。",
+"The left wallpaper moves to the right screen and the right one to the left":"左屏壁纸移到右屏，右屏壁纸移到左屏","Both screens show the same wallpaper":"两个屏幕显示同一张壁纸","Saves on X / Twitter and on this site":"X（推特）与本站的收藏数","Shrink this bar (your picks stay)":"收起此栏（已选壁纸会保留）","Empty both screens":"清空两个屏幕","Swap left and right":"左右互换","Hide this bar":"隐藏此栏","Close the dual setup (empties it)":"关闭双屏组合（会清空）","Back to the big preview":"返回大预览","Previous wallpaper":"上一张壁纸","Next wallpaper":"下一张壁纸","Search wallpapers":"搜索壁纸","Sort wallpapers":"排序","Remove":"移除","Remove this setup":"删除此组合","Live wallpapers":"动态壁纸","DayneJer on X / Twitter":"X（推特）上的 DayneJer","Most liked wallpapers":"热门壁纸","Wallpaper preview":"壁纸预览","Full screen wallpaper preview":"全屏预览",
+"Wallpapers":"壁纸","How to use":"使用方法","Saved":"已收藏","X / Twitter":"X（推特）",
+"Anime live wallpapers, free":"免费动漫动态壁纸","Download":"下载","Try full screen":"全屏试看","Browse all":"浏览全部",
+"wallpapers":"款壁纸","seamless loops":"无缝循环","likes on X / Twitter":"X（推特）点赞","saves on X and here":"X 与本站收藏",
+"Dual setup":"双屏组合","Two wallpapers, side by side":"两张壁纸并排","Open":"打开","on desktop":"到桌面预览","Save setup":"保存组合","Setup saved":"已保存","Clear":"清空","Hide":"隐藏","Show dual setup":"显示双屏组合","✕ Close":"✕ 关闭",
+"Pick your scene":"挑选你的场景","Filters":"筛选","Scene":"场景","Characters":"角色","Resolution":"分辨率",
+"Snow":"雪景","Night":"夜晚","Daytime":"白天","Indoors":"室内","Outdoors":"户外","Close-ups":"特写","Anime characters":"动漫角色","Game characters":"游戏角色","Original characters":"原创角色",
+"Most liked":"点赞最多","Most saved":"收藏最多","Newest first":"最新","A to Z":"A–Z","Highest resolution":"分辨率最高",
+"★ Your saved wallpapers":"★ 你收藏的壁纸","Kept in this browser, no account needed.":"保存在此浏览器中，无需注册账号。","Try two side by side":"并排试试两张","Back to all wallpapers":"返回全部壁纸","Clear filters":"清除筛选",
+"Set one up in a minute":"一分钟设置好","Every file is a silent MP4 that loops cleanly, so it works almost anywhere.":"每个文件都是无声 MP4，可无缝循环，几乎在任何设备上都能用。",
+"Windows: Wallpaper Engine":"Windows：Wallpaper Engine","Open a wallpaper and press Steam Workshop, then Subscribe. Or drag the downloaded MP4 into Wallpaper Engine's editor.":"打开壁纸，点击 Steam 创意工坊后订阅。也可以把下载的 MP4 拖进 Wallpaper Engine 编辑器。","Desktop only. Windows doesn't allow moving lock screens.":"仅限桌面。Windows 锁屏不支持动态壁纸。",
+"Windows: Lively (free)":"Windows：Lively（免费）","Get Lively Wallpaper from the Microsoft Store, press the plus button, choose the MP4 and pick a monitor.":"在 Microsoft Store 获取 Lively Wallpaper，点击加号，选择 MP4 并指定显示器。","Desktop only.":"仅限桌面。",
+"Mac":"Mac","Wallpaper Engine doesn't run on Mac, but live wallpaper apps such as Backdrop or iWallpaper play these MP4s on your desktop, and some on the lock screen too.":"Wallpaper Engine 不支持 Mac，但 Backdrop、iWallpaper 等动态壁纸应用可以在桌面播放这些 MP4，部分应用也支持锁屏。","Desktop, and lock screen with some apps.":"桌面（部分应用支持锁屏）。",
+"iPhone and Android":"iPhone 与安卓","iPhone: turn the MP4 into a Live Photo with a free converter app and set it as your lock screen; it plays a few seconds when you wake the phone. Android: use the Wallpaper Engine companion app or your phone's video wallpaper setting.":"iPhone：用免费转换应用把 MP4 转成实况照片并设为锁屏，亮屏时会播放几秒。安卓：使用 Wallpaper Engine 配套应用或手机自带的视频壁纸功能。","Phones show the centre of the scene.":"手机上显示画面中央部分。",
+"Also on":"也可以在这里获取","The artists behind them":"原画作者","Every scene starts as someone else's illustration. Go follow them.":"每个场景都源自其他画师的插画，快去关注他们吧。",
+"The artwork belongs to the artists credited on each wallpaper. I animate it into loops, and where I widen a picture to 16:9 or remove text from it, the wallpaper says so. Like counts are from the wallpaper's post on X / Twitter.":"插画版权归各壁纸注明的作者所有。我把它们制作成循环动画；如有扩展为 16:9 或去除文字，壁纸页面都会注明。点赞数来自 X（推特）上的帖子。",
+"If you're one of the artists and want something changed or taken down, message":"如果你是作者，希望修改或下架，请联系","@DayneJer on X / Twitter":"X（推特）上的 @DayneJer","and I'll sort it quickly.":"，我会尽快处理。","Free for personal use. Please don't resell.":"个人使用免费，请勿转售。","New wallpapers post first on":"新壁纸会先发布在","All 10 are also on":"全部 10 款也可在此获取：",
+"Close":"关闭","Single":"单屏","Dual":"双屏","Swap sides":"左右互换","Same on both":"两屏相同","Left":"左","Right":"右","Full screen":"全屏","Show preview":"显示预览","Preview":"预览",
+"Left screen":"左屏","Right screen":"右屏","Left screen (main)":"左屏（主屏）","Right screen (main)":"右屏（主屏）","Left (main)":"左（主屏）","Right (main)":"右（主屏）","Icons":"图标","Main screen (icons and taskbar)":"主屏（图标和任务栏）",
+"All wallpapers":"全部壁纸","Everything else":"其他壁纸","Small":"小","Large":"大","More like this":"相似壁纸","Both screens":"两个屏幕","Left only":"仅左屏","Right only":"仅右屏","Arrows change":"方向键切换","Icons and taskbar":"图标和任务栏","Exit full screen":"退出全屏",
+"Changing":"正在更换","Click to change":"点击更换","Left screen · next pick":"左屏 · 下一张放这里","Right screen · next pick":"右屏 · 下一张放这里","Empty":"空",
+"Search by character, series or artist":"按角色、作品或画师搜索","Search":"搜索","Save for later":"收藏","Removed":"已取消","Try on two monitors":"双屏试看","On the left screen":"在左屏","On the right screen":"在右屏",
+"Preview on desktop":"桌面预览","New":"新","You started with":"起始壁纸","Steam Workshop soon":"Steam 创意工坊即将上线","Also on itch.io":"也在 itch.io 上","Free for personal use":"个人使用免费",
+"Download left":"下载左屏","Download right":"下载右屏","Download both":"两张都下载","Save both as a setup":"保存为双屏组合","Save the left one":"收藏左屏这张","Save the right one":"收藏右屏这张",
+"Your dual setups":"你的双屏组合","Your saved wallpapers":"你收藏的壁纸","Nothing saved yet. Star a wallpaper and it shows up here.":"还没有收藏。点 ☆ 收藏后会显示在这里。","No match.":"没有结果。",
+"Nothing saved yet. Tap the ☆ next to any wallpaper's title to keep it here.":"还没有收藏。点壁纸标题旁的 ☆ 即可收藏到这里。","Nothing matches that yet. Try fewer filters.":"没有符合条件的壁纸，试试减少筛选。",
+"Pick a wallpaper for the left screen":"为左屏选择壁纸","Pick a wallpaper for the right screen":"为右屏选择壁纸","Pick a wallpaper for both screens":"为两个屏幕选择壁纸",
+"To change the right screen, click it above.":"要更换右屏，请点击上方的右屏。","To change the left screen, click it above.":"要更换左屏，请点击上方的左屏。","Turn off “Same on both” to give each screen its own.":"关闭「两屏相同」即可为每个屏幕设置不同壁纸。",
+"The same wallpaper is on both screens.":"两个屏幕显示同一张壁纸。","Language":"语言",
+"Galbrena at the vending machine":"自动售货机前的 Galbrena","Aoko on a snowy balcony":"雪夜阳台上的苍崎青子","Rose dress in the silver palace":"银白宫殿与玫瑰长裙","Eunhwa, tactical":"Eunhwa（战术）","Roxy in the potion shop":"药水店里的洛琪希","Seaside at dusk":"黄昏海边","Yukino on the platform":"站台上的雪乃","Snowy veranda in a kimono":"雪中檐廊与和服","Four seasons window":"四季之窗","Under the cherry blossoms":"樱花树下",
+"Wuthering Waves":"鸣潮","Witch on the Holy Night (Mahoyo)":"魔法使之夜","Original character":"原创角色","Goddess of Victory: NIKKE":"胜利女神：NIKKE","Mushoku Tensei":"无职转生","Oregairu":"春物",
+"Snow falls on a night platform while steam curls from her can and the vending machine hums.":"夜晚的站台飘着雪，罐子冒着热气，自动售货机静静亮着。","Fine snow drifts past a lit mansion as her hair moves in the wind.":"细雪飘过灯火通明的宅邸，她的头发随风飘动。","A girl in a black and red rose dress turns through a pale, sunlit palace hall.":"身穿黑红玫瑰长裙的少女，在洒满阳光的白色宫殿大厅中回身。","A close portrait with feathers drifting through the frame.":"羽毛在画面中飘落的近景肖像。","Afternoon light through the shop window, bottles glinting on the sill.":"午后阳光透过店窗，窗台上的瓶子闪闪发光。","Wind off the water, a ship on the horizon, the sky going pink.":"海风吹拂，远处有船，天空渐渐染成粉色。","A train idles at the platform while she waits with her headphones on.":"她戴着耳机等候，列车停靠在站台旁。","Snow glitters over a stone lantern while tea steams beside her.":"雪在石灯笼上闪烁，身旁的茶冒着热气。","One window, four seasons: blossom, summer bamboo, autumn sunset and winter pines.":"一扇窗，四个季节：樱花、夏竹、秋日夕阳与冬松。","Petals drift past her face on a bright spring morning.":"明媚的春日早晨，花瓣从她脸旁飘过。",
+"Widened to 16:9.":"已扩展为 16:9。","Reframed to 16:9.":"已重新构图为 16:9。","No edits.":"未做修改。","Only the TACTICAL text removed.":"仅去除了 TACTICAL 字样。","Hair and coat adjusted, widened to 16:9.":"调整了头发和外套，并扩展为 16:9。","Text removed, widened to 16:9.":"去除了文字，并扩展为 16:9。",
+"_art":" · 画师：","_likes":"赞","_saves":"收藏","_of":(a,b)=>`共 ${b} 款，显示 ${a} 款`,"_wall":n=>`${n} 款`,"_loop":r=>`10 秒无缝循环，${r}p，无声。`,"_prev":l=>`上一张（${l}）`,"_next":l=>`下一张（${l}）`,"_dl":r=>`下载 ${r}p MP4`,
+"_list":{"most liked":"按点赞","most saved":"按收藏","newest":"按最新","A to Z":"按 A–Z","highest resolution":"按分辨率","your saved":"我的收藏","featured":"精选"," (filtered)":"·已筛选"},
+"_moreOn":s=>`相似壁纸 · 放到${s}`,"_side":{"left":"左屏","right":"右屏"},"_sideShort":{"Left":"左","Right":"右"}}
+};
+TR["zh-Hant"]=Object.assign({"Every preview is live. Click one to see it on a desktop, or press": "所有預覽都是動態的。點選即可在桌面上預覽，或在兩張桌布上點", "on two of them to try a dual-monitor setup.": "來試試雙螢幕效果。", "The left wallpaper moves to the right screen and the right one to the left": "左螢幕桌布移到右螢幕，右螢幕桌布移到左螢幕", "Both screens show the same wallpaper": "兩個螢幕顯示同一張桌布", "Saves on X / Twitter and on this site": "X（推特）與本站的收藏數", "Shrink this bar (your picks stay)": "收起此欄（已選桌布會保留）", "Empty both screens": "清空兩個螢幕", "Swap left and right": "左右互換", "Hide this bar": "隱藏此欄", "Close the dual setup (empties it)": "關閉雙螢幕組合（會清空）", "Back to the big preview": "返回大預覽", "Previous wallpaper": "上一張桌布", "Next wallpaper": "下一張桌布", "Search wallpapers": "搜尋桌布", "Sort wallpapers": "排序", "Remove": "移除", "Remove this setup": "刪除此組合", "Live wallpapers": "動態桌布", "DayneJer on X / Twitter": "X（推特）上的 DayneJer", "Most liked wallpapers": "熱門桌布", "Wallpaper preview": "桌布預覽", "Full screen wallpaper preview": "全螢幕預覽", "Wallpapers": "桌布", "How to use": "使用方法", "Saved": "已收藏", "X / Twitter": "X（推特）", "Anime live wallpapers, free": "免費動漫動態桌布", "Download": "下載", "Try full screen": "全螢幕試看", "Browse all": "瀏覽全部", "wallpapers": "款桌布", "seamless loops": "無縫迴圈", "likes on X / Twitter": "X（推特）按讚", "saves on X and here": "X 與本站收藏", "Dual setup": "雙螢幕組合", "Two wallpapers, side by side": "兩張桌布並排", "Open": "開啟", "on desktop": "到桌面預覽", "Save setup": "儲存組合", "Setup saved": "已儲存", "Clear": "清空", "Hide": "隱藏", "Show dual setup": "顯示雙螢幕組合", "✕ Close": "✕ 關閉", "Pick your scene": "挑選你的場景", "Filters": "篩選", "Scene": "場景", "Characters": "角色", "Resolution": "解析度", "Snow": "雪景", "Night": "夜晚", "Daytime": "白天", "Indoors": "室內", "Outdoors": "戶外", "Close-ups": "特寫", "Anime characters": "動漫角色", "Game characters": "遊戲角色", "Original characters": "原創角色", "Most liked": "按讚最多", "Most saved": "收藏最多", "Newest first": "最新", "A to Z": "A–Z", "Highest resolution": "解析度最高", "★ Your saved wallpapers": "★ 你收藏的桌布", "Kept in this browser, no account needed.": "儲存在此瀏覽器中，無需註冊帳號。", "Try two side by side": "並排試試兩張", "Back to all wallpapers": "返回全部桌布", "Clear filters": "清除篩選", "Set one up in a minute": "一分鐘設定好", "Every file is a silent MP4 that loops cleanly, so it works almost anywhere.": "每個檔案都是無聲 MP4，可無縫迴圈，幾乎在任何裝置上都能用。", "Windows: Wallpaper Engine": "Windows：Wallpaper Engine", "Open a wallpaper and press Steam Workshop, then Subscribe. Or drag the downloaded MP4 into Wallpaper Engine's editor.": "開啟桌布，點選 Steam 工作坊後訂閱。也可以把下載的 MP4 拖進 Wallpaper Engine 編輯器。", "Desktop only. Windows doesn't allow moving lock screens.": "僅限桌面。Windows 鎖定畫面不支援動態桌布。", "Windows: Lively (free)": "Windows：Lively（免費）", "Get Lively Wallpaper from the Microsoft Store, press the plus button, choose the MP4 and pick a monitor.": "在 Microsoft Store 獲取 Lively Wallpaper，點選加號，選擇 MP4 並指定顯示器。", "Desktop only.": "僅限桌面。", "Mac": "Mac", "Wallpaper Engine doesn't run on Mac, but live wallpaper apps such as Backdrop or iWallpaper play these MP4s on your desktop, and some on the lock screen too.": "Wallpaper Engine 不支援 Mac，但 Backdrop、iWallpaper 等動態桌布應用可以在桌面播放這些 MP4，部分應用也支援鎖定畫面。", "Desktop, and lock screen with some apps.": "桌面（部分應用支援鎖定畫面）。", "iPhone and Android": "iPhone 與 Android", "iPhone: turn the MP4 into a Live Photo with a free converter app and set it as your lock screen; it plays a few seconds when you wake the phone. Android: use the Wallpaper Engine companion app or your phone's video wallpaper setting.": "iPhone：用免費轉換應用把 MP4 轉成原況照片並設為鎖定畫面，亮螢幕時會播放幾秒。Android：使用 Wallpaper Engine 配套應用或手機內建的影片桌布功能。", "Phones show the centre of the scene.": "手機上顯示畫面中央部分。", "Also on": "也可以在這裡獲取", "The artists behind them": "原畫作者", "Every scene starts as someone else's illustration. Go follow them.": "每個場景都源自其他畫師的插畫，快去關注他們吧。", "The artwork belongs to the artists credited on each wallpaper. I animate it into loops, and where I widen a picture to 16:9 or remove text from it, the wallpaper says so. Like counts are from the wallpaper's post on X / Twitter.": "插畫版權歸各桌布註明的作者所有。我把它們製作成迴圈動畫；如有擴充套件為 16:9 或去除文字，桌布頁面都會註明。按讚數來自 X（推特）上的帖子。", "If you're one of the artists and want something changed or taken down, message": "如果你是作者，希望修改或下架，請聯絡", "@DayneJer on X / Twitter": "X（推特）上的 @DayneJer", "and I'll sort it quickly.": "，我會盡快處理。", "Free for personal use. Please don't resell.": "個人使用免費，請勿轉售。", "New wallpapers post first on": "新桌布會先發布在", "All 10 are also on": "全部 10 款也可在此獲取：", "Close": "關閉", "Single": "單螢幕", "Dual": "雙螢幕", "Swap sides": "左右互換", "Same on both": "兩螢幕相同", "Left": "左", "Right": "右", "Full screen": "全螢幕", "Show preview": "顯示預覽", "Preview": "預覽", "Left screen": "左螢幕", "Right screen": "右螢幕", "Left screen (main)": "左螢幕（主螢幕）", "Right screen (main)": "右螢幕（主螢幕）", "Left (main)": "左（主螢幕）", "Right (main)": "右（主螢幕）", "Icons": "圖示", "Main screen (icons and taskbar)": "主螢幕（圖示和工作列）", "All wallpapers": "全部桌布", "Everything else": "其他桌布", "Small": "小", "Large": "大", "More like this": "相似桌布", "Both screens": "兩個螢幕", "Left only": "僅左螢幕", "Right only": "僅右螢幕", "Arrows change": "方向鍵切換", "Icons and taskbar": "圖示和工作列", "Exit full screen": "退出全螢幕", "Changing": "正在更換", "Click to change": "點選更換", "Left screen · next pick": "左螢幕 · 下一張放這裡", "Right screen · next pick": "右螢幕 · 下一張放這裡", "Empty": "空", "Search by character, series or artist": "按角色、作品或畫師搜尋", "Search": "搜尋", "Save for later": "收藏", "Removed": "已取消", "Try on two monitors": "雙螢幕試看", "On the left screen": "在左螢幕", "On the right screen": "在右螢幕", "Preview on desktop": "桌面預覽", "New": "新", "You started with": "起始桌布", "Steam Workshop soon": "Steam 工作坊即將上線", "Also on itch.io": "也在 itch.io 上", "Free for personal use": "個人使用免費", "Download left": "下載左螢幕", "Download right": "下載右螢幕", "Download both": "兩張都下載", "Save both as a setup": "儲存為雙螢幕組合", "Save the left one": "收藏左螢幕這張", "Save the right one": "收藏右螢幕這張", "Your dual setups": "你的雙螢幕組合", "Your saved wallpapers": "你收藏的桌布", "Nothing saved yet. Star a wallpaper and it shows up here.": "還沒有收藏。點 ☆ 收藏後會顯示在這裡。", "No match.": "沒有結果。", "Nothing saved yet. Tap the ☆ next to any wallpaper's title to keep it here.": "還沒有收藏。點桌布標題旁的 ☆ 即可收藏到這裡。", "Nothing matches that yet. Try fewer filters.": "沒有符合條件的桌布，試試減少篩選。", "Pick a wallpaper for the left screen": "為左螢幕選擇桌布", "Pick a wallpaper for the right screen": "為右螢幕選擇桌布", "Pick a wallpaper for both screens": "為兩個螢幕選擇桌布", "To change the right screen, click it above.": "要更換右螢幕，請點選上方的右螢幕。", "To change the left screen, click it above.": "要更換左螢幕，請點選上方的左螢幕。", "Turn off “Same on both” to give each screen its own.": "關閉「兩螢幕相同」即可為每個螢幕設定不同桌布。", "The same wallpaper is on both screens.": "兩個螢幕顯示同一張桌布。", "Language": "語言", "Galbrena at the vending machine": "自動售貨機前的 Galbrena", "Aoko on a snowy balcony": "雪夜陽臺上的蒼崎青子", "Rose dress in the silver palace": "銀白宮殿與玫瑰長裙", "Eunhwa, tactical": "Eunhwa（戰術）", "Roxy in the potion shop": "藥水店裡的洛琪希", "Seaside at dusk": "黃昏海邊", "Yukino on the platform": "月台上的雪乃", "Snowy veranda in a kimono": "雪中簷廊與和服", "Four seasons window": "四季之窗", "Under the cherry blossoms": "櫻花樹下", "Wuthering Waves": "鳴潮", "Witch on the Holy Night (Mahoyo)": "魔法使之夜", "Original character": "原創角色", "Goddess of Victory: NIKKE": "勝利女神：妮姬", "Mushoku Tensei": "無職轉生", "Oregairu": "果然我的青春戀愛喜劇搞錯了", "Snow falls on a night platform while steam curls from her can and the vending machine hums.": "夜晚的月台飄著雪，罐子冒著熱氣，自動售貨機靜靜亮著。", "Fine snow drifts past a lit mansion as her hair moves in the wind.": "細雪飄過燈火通明的宅邸，她的頭髮隨風飄動。", "A girl in a black and red rose dress turns through a pale, sunlit palace hall.": "身穿黑紅玫瑰長裙的少女，在灑滿陽光的白色宮殿大廳中回身。", "A close portrait with feathers drifting through the frame.": "羽毛在畫面中飄落的近景肖像。", "Afternoon light through the shop window, bottles glinting on the sill.": "午後陽光透過店窗，窗臺上的瓶子閃閃發光。", "Wind off the water, a ship on the horizon, the sky going pink.": "海風吹拂，遠處有船，天空漸漸染成粉色。", "A train idles at the platform while she waits with her headphones on.": "她戴著耳機等候，列車停靠在月台旁。", "Snow glitters over a stone lantern while tea steams beside her.": "雪在石燈籠上閃爍，身旁的茶冒著熱氣。", "One window, four seasons: blossom, summer bamboo, autumn sunset and winter pines.": "一扇窗，四個季節：櫻花、夏竹、秋日夕陽與冬松。", "Petals drift past her face on a bright spring morning.": "明媚的春日早晨，花瓣從她臉旁飄過。", "Widened to 16:9.": "已擴充套件為 16:9。", "Reframed to 16:9.": "已重新構圖為 16:9。", "No edits.": "未做修改。", "Only the TACTICAL text removed.": "僅去除了 TACTICAL 字樣。", "Hair and coat adjusted, widened to 16:9.": "調整了頭髮和外套，並擴充套件為 16:9。", "Text removed, widened to 16:9.": "去除了文字，並擴充套件為 16:9。", "_art": " · 畫師：", "_likes": "讚", "_saves": "收藏", "_list": {"most liked": "按按讚", "most saved": "按收藏", "newest": "按最新", "A to Z": "按 A–Z", "highest resolution": "按解析度", "your saved": "我的收藏", "featured": "精選", " (filtered)": "·已篩選"}, "_side": {"left": "左螢幕", "right": "右螢幕"}, "_sideShort": {"Left": "左", "Right": "右"}},{"_of":(a,b)=>`共 ${b} 款，顯示 ${a} 款`,"_wall":n=>`${n} 款`,"_loop":r=>`10 秒無縫循環，${r}p，無聲。`,"_prev":l=>`上一張（${l}）`,"_next":l=>`下一張（${l}）`,"_dl":r=>`下載 ${r}p MP4`,"_moreOn":s=>`相似桌布 · 放到${s}`});
+let LANG="en";
+function trText(t){const D=TR[LANG];if(!D)return t;const k=t.trim();if(!k)return t;
+ const pre=t.slice(0,t.indexOf(k)),post=t.slice(t.indexOf(k)+k.length);
+ if(typeof D[k]==="string")return pre+D[k]+post;
+ let m,o=k;
+ if((m=o.match(/^(\d+) of (\d+) wallpapers(?: · (.+))?$/)))return pre+D._of(m[1],m[2])+(m[3]?" · "+m[3].split(", ").map(x=>D[x]||x).join("、"):"")+post;
+ if((m=o.match(/^(\d+) wallpapers?$/)))return pre+D._wall(m[1])+post;
+ if((m=o.match(/^(Previous|Next) in (.+)$/))){let l=m[2];for(const a in D._list)l=l.replace(a,D._list[a]);return pre+(m[1]==="Next"?D._next(l):D._prev(l))+post}
+ if((m=o.match(/^Download (\d+)p MP4$/)))return pre+D._dl(m[1])+post;
+ if((m=o.match(/^More like this · goes on the (left|right) screen$/)))return pre+D._moreOn(D._side[m[1]])+post;
+ if((m=o.match(/^(Left|Right): (.+)$/)))return pre+D._sideShort[m[1]]+"："+(D[m[2]]||m[2])+post;
+ /* pieces inside longer lines */
+ const frag=Object.keys(D).filter(x=>x[0]!=="_"&&x.length>5&&typeof D[x]==="string"&&o.includes(x)).sort((a,b)=>b.length-a.length);
+ for(const f of frag)o=o.split(f).join(D[f]);
+ o=o.replace(/Seamless 10-second loop, (\d+)p, no sound\./,(_,r)=>D._loop(r)).replace(/\s*·?\s*art by$/,D._art.trimEnd()).replace(/^art by /,D._art.replace(/^ · /,"")).replace(/ · art by /g,D._art)
+  .replace(/(\S+) likes/g,(_,n)=>`${D._likes} ${n}`).replace(/(\S+) saves/g,(_,n)=>`${D._saves} ${n}`).replace(/^(Left|Right) screen: /,(_,s)=>D[s+" screen"]+"：");
+ return pre+o+post}
+const ATTRS=["placeholder","title","aria-label","data-tip"];
+function trNode(root){if(LANG==="en")return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest("script,style,.notr")?1:2});
+ for(let n;(n=w.nextNode());){if(n.__tr===n.nodeValue)continue;if(n.__en==null||n.nodeValue!==n.__tr)n.__en=n.nodeValue;const v=trText(n.__en);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v}
+ const els=root.querySelectorAll?[root,...root.querySelectorAll("*")]:[];
+ for(const el of els){if(!el.getAttribute||el.closest(".notr"))continue;for(const a of ATTRS){const v=el.getAttribute(a);if(v==null)continue;const ek="__en_"+a,tk="__tr_"+a;if(el[tk]===v)continue;el[ek]=v;const t=trText(v);el[tk]=t;if(t!==v)el.setAttribute(a,t)}}}
+let trBusy=false;
+const trObs=new MutationObserver(ms=>{if(trBusy||LANG==="en")return;trBusy=true;for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>trNode(n.nodeType===3?n.parentNode:n));else if(m.type==="characterData")trNode(m.target.parentNode);else if(m.type==="attributes")trNode(m.target)}trBusy=false});
+function untranslate(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)if(n.__en!=null&&n.nodeValue===n.__tr){n.nodeValue=n.__en;n.__tr=null}
+ document.querySelectorAll("*").forEach(el=>ATTRS.forEach(a=>{if(el["__en_"+a]!=null&&el.getAttribute(a)===el["__tr_"+a]){el.setAttribute(a,el["__en_"+a]);el["__tr_"+a]=null}}))}
+const TITLE={en:"Dayne live wallpapers",ja:"Dayne ライブ壁紙（無料）","zh-Hans":"Dayne 动态壁纸（免费）","zh-Hant":"Dayne 動態桌布（免費）"};
+function setLang(l,save){if(!TR[l]&&l!=="en")l="en";trBusy=true;untranslate();LANG=l;document.documentElement.lang=l;document.title=TITLE[l];
+ if(l.startsWith("zh")&&!document.getElementById("zhfont")){const k=document.createElement("link");k.id="zhfont";k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap";document.head.appendChild(k)}
+ trNode(document.body);trBusy=false;if(save){try{localStorage.setItem("dj-lang",l)}catch(_){}}
+ $("langb").querySelector("b").textContent=LANGS.find(x=>x[0]===l)[1];$("langm").querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===l))}
+$("langm").innerHTML=LANGS.map(([k,n])=>`<button type="button" role="menuitemradio" data-l="${k}" lang="${k}" aria-checked="false"><span>${n}</span><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></button>`).join("");
+$("langb").onclick=ev=>{ev.stopPropagation();const m=$("langm"),o=m.hidden;closePops();m.hidden=!o;$("langb").setAttribute("aria-expanded",o)};
+$("langm").addEventListener("click",ev=>{ev.stopPropagation();const b=ev.target.closest("[data-l]");if(!b)return;setLang(b.dataset.l,true);$("langm").hidden=true;$("langb").setAttribute("aria-expanded",false);gc("lang/"+b.dataset.l)});
+document.addEventListener("click",()=>{$("langm").hidden=true;$("langb").setAttribute("aria-expanded",false)});
+trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+{let l="en";try{l=localStorage.getItem("dj-lang")||""}catch(_){}
+ if(!l){const nl=(navigator.languages||[navigator.language||"en"]).map(x=>x.toLowerCase());for(const x of nl){if(x.startsWith("ja")){l="ja";break}if(/^zh-(tw|hk|mo|hant)/.test(x)){l="zh-Hant";break}if(x.startsWith("zh")){l="zh-Hans";break}if(x.startsWith("en")){l="en";break}}}
+ setLang(l||"en",false)}
 
 addEventListener("claude:export",ev=>ev.detail.setRows("#grid",W.map(w=>({Wallpaper:w.t,Series:w.s,Artist:w.a,"Artist link":"https://x.com/"+w.h,Resolution:w.r+"p",Likes:w.lk,Edits:w.edit}))));
 }
