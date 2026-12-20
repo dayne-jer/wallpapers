@@ -220,8 +220,7 @@ footer a{color:var(--ink)}
 .lbx:hover{background:rgba(255,255,255,.16)}
 /* room */
 .room{position:relative;overflow:hidden;padding:clamp(20px,3.5vh,40px) 0 clamp(20px,3.5vh,36px);isolation:isolate;background:#05070f}
-.room .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
-.room::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 80% at 50% 45%,rgba(5,7,15,0),rgba(5,7,15,.55))}
+.room .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
 .monrow{display:flex;justify-content:center;align-items:flex-end;gap:0}
 .mon{flex:0 1 min(860px,calc((100svh - 290px) * 1.62));min-width:0;transition:flex-basis .35s}
 .room[data-n="2"] .mon{flex-basis:min(540px,calc((100svh - 330px) * 1.62))}
@@ -234,7 +233,13 @@ footer a{color:var(--ink)}
 .scr video,.scr img{position:absolute;inset:0;width:100%;height:100%}
 .scr video{object-fit:cover}
 .scr img{pointer-events:none}
-.scr .tb{clip-path:inset(92.6% 0 0 0)}
+.scr .tb{clip-path:inset(92.6% 0 0 0);display:none}
+.scr.side .ov{display:none}.scr.side .tb{display:block}
+.tag2{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:none;font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;background:rgba(7,11,26,.8);color:#fff;white-space:nowrap;pointer-events:none}
+.room[data-n="2"] .tag2{display:block}
+.room[data-n="2"] .scr{cursor:pointer}
+.room[data-n="2"] .scr.act{outline:3px solid var(--pink);outline-offset:-3px}
+.scr.act .tag2{background:var(--pink);color:#1d0812}
 .noicons .ov,.noicons .tb{display:none}
 .neck{width:14%;height:clamp(22px,3.4vw,40px);margin:0 auto;background:linear-gradient(90deg,#1a1f30,#2b3250,#1a1f30)}
 .foot{width:36%;height:10px;margin:0 auto;border-radius:6px 6px 0 0;background:#262c44}
@@ -243,12 +248,18 @@ footer a{color:var(--ink)}
 .ctl .step2{width:100%;max-width:290px}.ctl .step2.r{justify-self:end}
 .cbar{display:flex;justify-content:center;gap:8px}
 @media(max-width:820px){.ctl{grid-template-columns:1fr 1fr}.cbar{grid-column:1/-1;grid-row:1;flex-wrap:wrap}}
-.pick{display:none;margin-top:14px;align-items:center;gap:10px}
-.room[data-n="2"]~.lbw .pick{display:flex}
-.pick>span{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
-.pick .row{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:4px;flex:1;min-width:0}
-.pick button{flex:none;width:96px;aspect-ratio:16/9;border-radius:8px;border:2px solid transparent;background:#000 center/cover;cursor:pointer;padding:0}
-.pick button[aria-pressed=true]{border-color:var(--pink)}
+.pick{display:none;margin-top:16px;padding:14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.room[data-n="2"]~.lbw .pick{display:block}
+.phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.phead b{font-size:15px}.phead b em{font-style:normal;color:var(--pink)}
+.phead .sp{flex:1}
+.prow{display:flex;gap:8px;align-items:flex-end;min-height:104px;overflow-x:auto;padding:2px}
+.prow button{position:relative;flex:none;width:104px;aspect-ratio:16/9;border-radius:8px;border:2px solid transparent;background:#000 center/cover;cursor:pointer;padding:0;transition:width .25s cubic-bezier(.2,.8,.2,1)}
+.prow button.h{width:176px}.prow button.n{width:132px}
+.prow button[aria-pressed=true]{border-color:var(--pink)}
+.prow button .st{position:absolute;top:4px;right:4px;width:18px;height:18px;fill:#ffd24a;filter:drop-shadow(0 1px 2px #000)}
+.plab{font-size:12px;color:var(--mute);font-weight:700;margin:12px 0 6px}
+
 .seg{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
 .seg>span{font-size:12px;color:var(--mute);font-weight:700;padding:0 8px 0 10px}
 .seg button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-weight:700;font-size:14px;color:var(--mute)}
@@ -292,8 +303,8 @@ footer a{color:var(--ink)}
   <div class="room" id="room" data-n="1">
     <video class="bg" id="rbg" muted loop playsinline aria-hidden="true"></video>
     <div class="lbw"><div class="monrow">
-      <div class="mon"><div class="monb"><div class="scr" id="scr"><video id="lbv" muted loop playsinline></video><img class="ov" src="desktop.png" alt=""></div></div><div class="neck"></div><div class="foot"></div></div>
-      <div class="mon two"><div class="monb"><div class="scr" id="scr2"><video id="lbv2" muted loop playsinline></video><img class="tb" src="desktop.png" alt=""></div></div><div class="neck"></div><div class="foot"></div></div>
+      <div class="mon"><div class="monb"><div class="scr act" id="scr" data-s="L"><video id="lbv" muted loop playsinline></video><img class="ov" src="desktop.png" alt=""><img class="tb" src="desktop.png" alt=""><span class="tag2" id="tagL"></span></div></div><div class="neck"></div><div class="foot"></div></div>
+      <div class="mon two"><div class="monb"><div class="scr side" id="scr2" data-s="R"><video id="lbv2" muted loop playsinline></video><img class="ov" src="desktop.png" alt=""><img class="tb" src="desktop.png" alt=""><span class="tag2" id="tagR"></span></div></div><div class="neck"></div><div class="foot"></div></div>
     </div></div>
   </div>
   <div class="lbw">
@@ -306,7 +317,13 @@ footer a{color:var(--ink)}
       </div>
       <button class="step2 r" id="lbn" type="button"></button>
     </div>
-    <div class="pick"><span>Right screen</span><div class="row" id="pick"></div></div>
+    <div class="pick">
+      <div class="phead"><b>Choosing for the <em id="pwhich">left</em> screen</b><span style="color:var(--mute);font-size:13px">Click a screen above to switch.</span><span class="sp"></span>
+        <div class="seg" id="segM"><button data-m="L" aria-pressed="true" type="button">Main screen: Left</button><button data-m="R" aria-pressed="false" type="button">Right</button></div>
+        <div class="seg one"><button id="same" type="button">Same on both</button></div></div>
+      <div id="pickS"></div>
+      <div class="plab">All wallpapers</div><div class="prow" id="pick"></div>
+    </div>
     <div class="info">
       <div><h3 id="lbt"></h3><p class="by" id="lbby"></p><p class="d" id="lbd"></p></div>
       <div class="acts" id="lba"></div>
@@ -327,7 +344,7 @@ footer a{color:var(--ink)}
 .fbar b{padding:0 10px;font-size:14px;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .fbar button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.1);cursor:pointer;font-weight:700;font-size:14px;color:#fff}
 .fbar button:hover{background:rgba(255,255,255,.2)}
-.fbar button[aria-pressed=true]{background:rgba(255,111,156,.25);color:#ffd0de}
+.fbar button.tg{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.fbar button.tg[aria-pressed=true]{background:var(--pink);color:#1d0812;box-shadow:none}
 .fbar .cl{background:var(--pink);color:#1d0812}
 </style>
 <div class="fsv" id="fsv" role="dialog" aria-label="Full screen wallpaper preview">
@@ -336,7 +353,7 @@ footer a{color:var(--ink)}
     <button id="fp" type="button" aria-label="Previous wallpaper"><svg class="i"><use href="#lt"/></svg></button>
     <b id="ft"></b>
     <button id="fn" type="button" aria-label="Next wallpaper"><svg class="i"><use href="#rt"/></svg></button>
-    <button id="fi" type="button" aria-pressed="true"><svg class="i"><use href="#desk"/></svg>Icons and taskbar</button>
+    <button id="fi" class="tg" type="button" aria-pressed="true"><svg class="i"><use href="#desk"/></svg>Icons and taskbar</button>
     <button class="cl" id="fc" type="button"><svg class="i"><use href="#close"/></svg>Exit full screen</button>
   </div>
 </div>
@@ -379,6 +396,8 @@ function show(i){hi=(i+H.length)%H.length;const w=H[hi];
  const dl=$("heroDl");dl.href=`${w.id}.mp4`;dl.setAttribute("download",w.id+".mp4");
  clearTimeout(ht);if(!RM&&!fsv.classList.contains("open"))ht=setTimeout(()=>show(hi+1),10000);
  hv[(hi+1)%H.length].preload="auto";}
+const heroIO=new IntersectionObserver(es=>es.forEach(x=>{const v=hv[hi];if(!v)return;if(x.isIntersecting){v.play().catch(()=>{});clearTimeout(ht);if(!RM)ht=setTimeout(()=>show(hi+1),10000)}else{v.pause();clearTimeout(ht)}}),{threshold:.15});heroIO.observe($("top"));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&scrollY<innerHeight&&!lb.classList.contains("open"))hv[hi]?.play().catch(()=>{})});
 $("np").addEventListener("click",ev=>{const b=ev.target.closest(".ht");if(b)openLb(b.dataset.id)});
 $("reel").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)show(+b.dataset.i)});
 
@@ -424,35 +443,58 @@ $("alist").innerHTML=Object.values(A).map(a=>`<a href="https://x.com/${e(a.h)}">
 /* similar wallpapers: shared scene tags + same character type */
 function similar(w){return W.filter(o=>o!==w).map(o=>({o,s:o.sc.filter(t=>w.sc.includes(t)).length*2+(o.ch===w.ch?1:0)+o.lk/100000})).sort((a,b)=>b.s-a.s).map(x=>x.o)}
 
-/* lightbox (desktop preview): prev/next walk a fixed list that starts with the one you clicked */
-const lb=$("lb"),lv=$("lbv"),lv2=$("lbv2"),room=$("room");let cur=null,seq=[],idx=0,last=null,icons=true;
+/* lightbox. Single: one screen. Dual: two screens; click a screen to make it the one you're changing.
+   Prev/Next, the picker and "More like this" change only the active screen. Each screen walks its own
+   list that starts with the wallpaper you put on it. */
+const lb=$("lb"),lv=$("lbv"),lv2=$("lbv2"),room=$("room");let last=null,icons=true,active="L",mainS="L";
+const S={L:{seq:[],i:0},R:{seq:[],i:0}};
+const cur$=k=>S[k].seq[S[k].i];let cur=null;
+const vid={L:lv,R:lv2},scrs={L:$("scr"),R:$("scr2")};
+const dual=()=>room.dataset.n==="2";
 function stepBtn(el,w,lab){el.innerHTML=`<i style="background-image:url(${e(w.id)}.jpg)"></i><span><small>${lab}</small><b>${e(w.t)}</b></span>`;el.setAttribute("aria-label",`${lab}: ${w.t}`)}
-function play(v,w){v.poster=`${w.id}.jpg`;v.src=`${w.id}.mp4`;v.play().catch(()=>{})}
-let right=null;
-function setRight(w){right=w;play(lv2,w);[...$("pick").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===w.id))}
-function fill(){const w=seq[idx];cur=w;
- play(lv,w);const rb=$("rbg");rb.src=`${w.id}-bg.mp4`;rb.play().catch(()=>{});
- $("pick").innerHTML=W.filter(o=>o!==w).map(o=>`<button type="button" data-id="${e(o.id)}" aria-label="${e(o.t)}" style="background-image:url(${e(o.id)}.jpg)"></button>`).join("");
- if(room.dataset.n==="2")setRight(!right||right===w?similar(w)[0]:right);
- $("lbt").textContent=w.t;$("lbt2").textContent=w.t;
- $("lbby").innerHTML=`${e(w.s)} · art by <a href="https://x.com/${e(w.h)}">${e(w.a)} (@${e(w.h)})</a> · ${K(w.lk)} likes on X / Twitter`;
+function play(v,w){if(v.dataset.id===w.id)return;v.dataset.id=w.id;v.poster=`${w.id}.jpg`;v.src=`${w.id}.mp4`;v.play().catch(()=>{})}
+function put(k,w,anchor){if(anchor||!S[k].seq.length){S[k].seq=[w,...similar(w)];S[k].i=0}else{const j=S[k].seq.indexOf(w);if(j>-1)S[k].i=j;else{S[k].seq.splice(S[k].i+1,0,w);S[k].i++}}render()}
+function dlBtn(w,lab){return `<a class="btn${lab?' ghost':''}" href="${e(w.id)}.mp4" download="${e(w.id)}.mp4"><svg class="i"><use href="#dl"/></svg>${lab||"Download "+w.r+"p MP4"}</a>`}
+function render(){const L=cur$("L"),R=cur$("R")||L;const w=cur$(active)||L;cur=w;
+ play(lv,L);if(dual())play(lv2,R);
+ const rb=$("rbg");if(rb.dataset.id!==L.id){rb.dataset.id=L.id;rb.src=`${L.id}-bg.mp4`;rb.play().catch(()=>{})}
+ ["L","R"].forEach(k=>{scrs[k].classList.toggle("act",dual()&&k===active);scrs[k].classList.toggle("side",dual()&&k!==mainS)});
+ $("tagL").textContent=(mainS==="L"?"Main · ":"")+"Left";$("tagR").textContent=(mainS==="R"?"Main · ":"")+"Right";
+ $("pwhich").textContent=active==="L"?"left":"right";
+ $("lbt").textContent=w.t;$("lbt2").textContent=dual()?`${L.t}  +  ${R.t}`:w.t;
+ $("lbby").innerHTML=`${dual()?`<b style="color:var(--ink)">${active==="L"?"Left":"Right"} screen · </b>`:""}${e(w.s)} · art by <a href="https://x.com/${e(w.h)}">${e(w.a)} (@${e(w.h)})</a> · ${K(w.lk)} likes on X / Twitter`;
  $("lbd").textContent=`${w.d} ${w.edit} Seamless 10-second loop, ${w.r}p, no sound.`;
- $("lba").innerHTML=`<a class="btn" href="${e(w.id)}.mp4" download="${e(w.id)}.mp4"><svg class="i"><use href="#dl"/></svg>Download ${w.r}p MP4</a>${w.ws?`<a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${e(w.ws)}"><svg class="i"><use href="#steam"/></svg>Get it on Steam Workshop</a>`:`<span class="btn ghost" style="opacity:.55;cursor:default"><svg class="i"><use href="#steam"/></svg>Steam Workshop soon</span>`}<button class="btn ghost" id="lbsv" type="button" data-sv="${e(w.id)}" aria-pressed="${saved.has(w.id)}"><svg class="i"><use href="#star"/></svg><span>${saved.has(w.id)?"Saved":"Save for later"}</span></button><small>Free for personal use</small>`;
- $("lbsv").onclick=()=>{toggleSave(w.id);$("lbsv").querySelector("span").textContent=saved.has(w.id)?"Saved":"Save for later"};
- const n=seq.length;stepBtn($("lbp"),seq[(idx-1+n)%n],idx===1?"Back to":"Previous");stepBtn($("lbn"),seq[(idx+1)%n],"Next similar");
+ const two=dual()&&L!==R;
+ $("lba").innerHTML=(two?`${dlBtn(L,"Download left")}${dlBtn(R,"Download right")}<button class="btn" id="dlboth" type="button"><svg class="i"><use href="#dl"/></svg>Download both</button>`:dlBtn(w))
+  +(w.ws?`<a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${e(w.ws)}"><svg class="i"><use href="#steam"/></svg>Get it on Steam Workshop</a>`:`<span class="btn ghost" style="opacity:.55;cursor:default"><svg class="i"><use href="#steam"/></svg>Steam Workshop soon</span>`)
+  +`<button class="btn ghost" id="lbsv" type="button" data-sv="${e(w.id)}" aria-pressed="${saved.has(w.id)}"><svg class="i"><use href="#star"/></svg><span>${saved.has(w.id)?"Saved":"Save for later"}</span></button><small>Free for personal use</small>`;
+ $("lbsv").onclick=()=>{toggleSave(w.id);renderPick();$("lbsv").querySelector("span").textContent=saved.has(w.id)?"Saved":"Save for later"};
+ if(two)$("dlboth").onclick=()=>[L,R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${x.id}.mp4`;a.download=x.id+".mp4";document.body.appendChild(a);a.click();a.remove()},i*600));
+ const q=S[active],n=q.seq.length;stepBtn($("lbp"),q.seq[(q.i-1+n)%n],q.i===1?"Back to":"Previous");stepBtn($("lbn"),q.seq[(q.i+1)%n],"Next similar");
  $("more").innerHTML=similar(w).slice(0,4).map(o=>`<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz"><span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p><span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · ${e(o.a)}</p></div>${star(o)}</div></div></div>`).join("");
- lb.scrollTop=0;}
-function openLb(id){last=document.activeElement;const w=byId[id];seq=[w,...similar(w)];idx=0;fill();lb.classList.add("open");document.body.style.overflow="hidden";$("lbx").focus()}
-function closeLb(){lb.classList.remove("open");[lv,lv2,$("rbg")].forEach(v=>{v.pause();v.removeAttribute("src");v.load()});document.body.style.overflow="";last&&last.focus()}
+ renderPick()}
+function tile(o){const on=cur$(active)===o;return `<button type="button" data-id="${e(o.id)}" aria-pressed="${on}" aria-label="${e(o.t)}" title="${e(o.t)}" style="background-image:url(${e(o.id)}.jpg)">${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</button>`}
+function renderPick(){if(!dual())return;const sv=W.filter(o=>saved.has(o.id));
+ $("pickS").innerHTML=sv.length?`<div class="plab" style="margin-top:0">★ Your saved wallpapers</div><div class="prow">${sv.map(tile).join("")}</div>`:"";
+ $("pick").innerHTML=[...W].sort((a,b)=>b.lk-a.lk).map(tile).join("")}
+function setActive(k){active=k;render()}
+function openLb(id){last=document.activeElement;const w=byId[id];S.L={seq:[w,...similar(w)],i:0};S.R={seq:[],i:0};active="L";lv.dataset.id="";lv2.dataset.id="";render();lb.classList.add("open");document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus()}
+function closeLb(){lb.classList.remove("open");[lv,lv2,$("rbg")].forEach(v=>{v.pause();v.removeAttribute("src");v.load();v.dataset.id=""});document.body.style.overflow="";last&&last.focus()}
 $("lbx").onclick=closeLb;
-$("lbp").onclick=()=>{idx=(idx-1+seq.length)%seq.length;fill()};
-$("lbn").onclick=()=>{idx=(idx+1)%seq.length;fill()};
+$("lbp").onclick=()=>{const q=S[active];q.i=(q.i-1+q.seq.length)%q.seq.length;render()};
+$("lbn").onclick=()=>{const q=S[active];q.i=(q.i+1)%q.seq.length;render()};
 const more=$("more");
-more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){toggleSave(s.dataset.sv);return}const b=ev.target.closest(".card");if(!b)return;const w=byId[b.dataset.id];const j=seq.indexOf(w);if(j>-1)seq.splice(j,1);if(j>-1&&j<=idx)idx--;seq.splice(idx+1,0,w);idx++;fill()});
-more.addEventListener("pointerover",ev=>{const d=ev.target.closest("#more>div");if(!d)return;[...more.children].forEach(x=>x.classList.remove("h","n"));d.classList.add("h");d.previousElementSibling?.classList.add("n");d.nextElementSibling?.classList.add("n")});
-more.addEventListener("pointerleave",()=>[...more.children].forEach(x=>x.classList.remove("h","n")));
-$("segN").addEventListener("click",ev=>{const b=ev.target.closest("[data-n]");if(!b)return;room.dataset.n=b.dataset.n;[...$("segN").querySelectorAll("button")].forEach(x=>x.setAttribute("aria-pressed",x===b));if(b.dataset.n==="2"){setRight(right&&right!==cur?right:similar(cur)[0])}else{lv2.pause()}});
-$("pick").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)setRight(byId[b.dataset.id])});
+more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){toggleSave(s.dataset.sv);renderPick();return}const b=ev.target.closest(".card");if(b)put(active,byId[b.dataset.id])});
+function magnify(row,sel){row.addEventListener("pointerover",ev=>{const d=ev.target.closest(sel);if(!d||!row.contains(d))return;[...d.parentElement.children].forEach(x=>x.classList.remove("h","n"));d.classList.add("h");d.previousElementSibling?.classList.add("n");d.nextElementSibling?.classList.add("n")});
+ row.addEventListener("pointerleave",()=>row.querySelectorAll(".h,.n").forEach(x=>x.classList.remove("h","n")))}
+magnify(more,"#more>div");magnify($("pick"),"button");magnify($("pickS"),"button");
+$("pick").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)put(active,byId[b.dataset.id],true)});
+$("pickS").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)put(active,byId[b.dataset.id],true)});
+["L","R"].forEach(k=>scrs[k].addEventListener("click",()=>{if(dual())setActive(k)}));
+$("same").onclick=()=>{const o=active==="L"?"R":"L";S[active]={seq:[...S[o].seq],i:S[o].i};render()};
+$("segM").addEventListener("click",ev=>{const b=ev.target.closest("[data-m]");if(!b)return;mainS=b.dataset.m;[...$("segM").children].forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("segN").addEventListener("click",ev=>{const b=ev.target.closest("[data-n]");if(!b)return;room.dataset.n=b.dataset.n;[...$("segN").querySelectorAll("button")].forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(b.dataset.n==="2"){if(!S.R.seq.length){const w=cur$("L");S.R={seq:[w,...similar(w)],i:0}}lv2.dataset.id="";active="R"}else{active="L";lv2.pause()}render()});
 function setIcons(on){icons=on;$("scr").classList.toggle("noicons",!on);$("scr2").classList.toggle("noicons",!on);fsv.classList.toggle("noicons",!on);$("tIcons").setAttribute("aria-pressed",on);$("fi").setAttribute("aria-pressed",on)}
 $("tIcons").onclick=()=>setIcons(!icons);
 
@@ -463,14 +505,14 @@ function openFs(w,list){fFrom=document.activeElement;fseq=list;fset(w);fsv.class
  if(fsv.requestFullscreen)fsv.requestFullscreen().catch(()=>{});wake();$("fc").focus()}
 function closeFs(){if(!fsv.classList.contains("open"))return;fsv.classList.remove("open");fv.pause();fv.removeAttribute("src");fv.load();
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- if(lb.classList.contains("open")){lv.play().catch(()=>{});$("rbg").play().catch(()=>{});if(room.dataset.n==="2")lv2.play().catch(()=>{})}else{document.body.style.overflow="";hv[hi].play().catch(()=>{});show(hi)}
+ if(lb.classList.contains("open")){lv.play().catch(()=>{});$("rbg").play().catch(()=>{});if(dual())lv2.play().catch(()=>{})}else{document.body.style.overflow="";hv[hi].play().catch(()=>{});show(hi)}
  fFrom&&fFrom.focus()}
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)closeFs()});
 function fstep(d){const i=fseq.indexOf(fw);fset(fseq[(i+d+fseq.length)%fseq.length]);wake()}
 $("fp").onclick=()=>fstep(-1);$("fn").onclick=()=>fstep(1);$("fi").onclick=()=>{setIcons(!icons);wake()};$("fc").onclick=closeFs;
 function wake(){fsv.classList.remove("idle");clearTimeout(fidle);fidle=setTimeout(()=>fsv.classList.add("idle"),2500)}
 fsv.addEventListener("pointermove",wake);fsv.addEventListener("click",ev=>{if(ev.target===fsv||ev.target===fv)wake()});
-$("tFs").onclick=()=>openFs(cur,seq.slice(idx).concat(seq.slice(0,idx)));
+$("tFs").onclick=()=>{if(dual()){const a=cur$(active),o=cur$(active==="L"?"R":"L");openFs(a,a===o?[a]:[a,o])}else{const q=S.L;openFs(cur$("L"),q.seq.slice(q.i).concat(q.seq.slice(0,q.i)))}};
 $("heroTry").onclick=()=>openFs(H[hi],H.slice(hi).concat(H.slice(0,hi)));
 addEventListener("keydown",ev=>{
  if(fsv.classList.contains("open")){if(ev.key==="Escape")closeFs();if(ev.key==="ArrowLeft")fstep(-1);if(ev.key==="ArrowRight")fstep(1);if(ev.key.toLowerCase()==="i")$("fi").click();return}
