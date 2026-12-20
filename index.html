@@ -184,12 +184,14 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
 /* saved setups */
 #pairs:empty{display:none}
 .plab2{font-weight:800;margin:20px 0 10px}
-.prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.pr{position:relative;display:flex;align-items:center;gap:10px;padding:8px 34px 8px 8px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);cursor:pointer}
+.prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.pr{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;z-index:0}
+.pr{transform-origin:left top}.pr:nth-child(3n){transform-origin:right top}
+.pr:hover{transform:scale(1.35);z-index:5;box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .pr:hover{border-color:var(--pink)}
-.prv{display:flex;gap:2px;flex:none}.prv i{width:64px;aspect-ratio:16/9;background:#000 center/cover;border-radius:4px}
-.prt{min-width:0}.prt b,.prt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.prt small{color:var(--mute)}
-.prx{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:none;color:var(--mute);cursor:pointer}.prx:hover{background:rgba(255,255,255,.12);color:#fff}
+.prv{display:flex;gap:3px}.prv i{flex:1;aspect-ratio:16/9;background:#000 center/cover;border-radius:5px;position:relative;overflow:hidden}.prv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prt{min-width:0;padding-right:28px}.prt b,.prt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.prt small{color:var(--mute)}
+.prx{position:absolute;bottom:8px;right:8px;width:24px;height:24px;border-radius:50%;border:0;background:none;color:var(--mute);cursor:pointer}.prx:hover{background:rgba(255,255,255,.12);color:#fff}
 </style>
 <section id="gallery">
   <div class="tpw"><button class="tpill" id="tpill" type="button" hidden><svg class="i"><use href="#desk2"/></svg>Dual setup <b id="tpn"></b></button></div>
@@ -409,11 +411,10 @@ footer a{color:var(--ink)}
       </div>
       <div class="mscr">
         <div class="mm" data-act="sel" data-v="L" role="button" tabindex="0"><div class="ms"><canvas id="mcL"></canvas></div><small><span id="mlL">Left</span> · <b id="mtL"></b></small></div>
-        <div class="mm" data-act="sel" data-v="R" role="button" tabindex="0"><div class="ms"><canvas id="mcR"></canvas></div><small><span>Right</span> · <b id="mtR"></b></small></div>
+        <div class="mm" data-act="sel" data-v="R" role="button" tabindex="0"><div class="ms"><canvas id="mcR"></canvas></div><small><span id="mlR">Right</span> · <b id="mtR"></b></small></div>
       </div>
       <div class="mside r">
-        <div class="seg sm dualonly"><span class="sl">Icons on</span><button data-act="main" data-v="L" type="button">Left</button><button data-act="main" data-v="R" type="button">Right</button></div>
-        <button class="tg2 sm" data-act="fs" type="button"><svg class="i" style="width:15px;height:15px"><use href="#fs"/></svg>Full screen</button>
+                <button class="tg2 sm" data-act="fs" type="button"><svg class="i" style="width:15px;height:15px"><use href="#fs"/></svg>Full screen</button>
         <button class="tg2 sm" data-act="hide" type="button" title="Hide this bar">Hide</button>
       </div>
     </div>
@@ -427,7 +428,7 @@ footer a{color:var(--ink)}
     </div></div>
   </div>
   <div class="lbw">
-    <div class="labs"><button class="lab" data-act="sel" data-v="L" type="button">Left screen · <b id="labL"></b><em></em></button><button class="lab" data-act="sel" data-v="R" type="button">Right screen · <b id="labR"></b><em></em></button></div>
+    <div class="labs"><button class="lab" data-act="sel" data-v="L" type="button"><span id="lnL">Left screen</span> · <b id="labL"></b><em></em></button><button class="lab" data-act="sel" data-v="R" type="button"><span id="lnR">Right screen</span> · <b id="labR"></b><em></em></button></div>
     <div class="ctl">
       <button class="step2" data-act="prev" id="lbp" type="button"></button>
       <div class="cbar">
@@ -440,12 +441,12 @@ footer a{color:var(--ink)}
     <div class="dbar dualonly">
       <button class="tg2" data-act="swap" type="button"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M7 7h11l-3-3 1.4-1.4L22 8l-5.6 5.4L15 12l3-3H7zm10 10H6l3 3-1.4 1.4L2 16l5.6-5.4L9 12l-3 3h11z"/></svg>Swap sides</button>
       <button class="tg2" data-act="same" type="button"><i></i>Same on both</button>
-      <div class="seg"><span class="sl">Icons and taskbar on</span><button data-act="main" data-v="L" type="button">Left</button><button data-act="main" data-v="R" type="button">Right</button></div>
+      <div class="seg"><span class="sl">Main screen (icons and taskbar)</span><button data-act="main" data-v="L" type="button">Left</button><button data-act="main" data-v="R" type="button">Right</button></div>
     </div>
     <div class="pane" id="pane">
       <div class="phead"><h4 id="ptitle"></h4><span class="sp"></span><small class="pnote" id="pnote"></small></div>
       <div id="pickS"></div>
-      <div class="ptools"><span class="plab" style="margin:0">All wallpapers</span><span class="sp"></span>
+      <div class="ptools"><span class="plab" style="margin:0" id="plabAll">All wallpapers</span><span class="sp"></span>
         <label class="psearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" type="search" placeholder="Search" aria-label="Search wallpapers"></label>
         <div class="pfw"><button class="tg2" id="pfb" data-pop="pop" type="button" aria-expanded="false"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filters <b id="pfn"></b></button>
           <div class="pop" id="pop" hidden><div class="pg" id="pfS"><span>Scene</span></div><div class="pg" id="pfC"><span>Characters</span></div><div class="pg" id="pfR"><span>Resolution</span></div><button class="chip" id="pfx" type="button">Clear</button></div></div>
@@ -491,7 +492,7 @@ footer a{color:var(--ink)}
 .room.dual .mon{cursor:pointer}
 .room.dual .mon[data-v=L] .monb{border-radius:10px 2px 2px 10px;padding:10px 3px 10px 10px}
 .room.dual .mon[data-v=R] .monb{border-radius:2px 10px 10px 2px;padding:10px 10px 10px 3px}
-.room.dual .mon.sel .scr{box-shadow:0 0 0 3px var(--pink)}
+
 .labs{display:flex;justify-content:center;gap:0;margin-top:12px}
 .lab{flex:0 1 min(540px,calc((100svh - 300px) * 1.62));display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;background:none;border:0;cursor:pointer;color:var(--mute);font-size:13px;white-space:nowrap;padding:2px 6px}
 .lab b{color:var(--ink);overflow:hidden;text-overflow:ellipsis}
@@ -651,8 +652,8 @@ $("svback").onclick=()=>setSaved(false);$("navAll").addEventListener("click",()=
 document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.addEventListener("click",()=>{if(st.sv)setSaved(false)}));
 function svDualBtn(){$("svdual").hidden=saved.size<2}
 $("svdual").onclick=()=>{const S=[...saved].map(i=>byId[i]).filter(Boolean);if(S.length<2)return;T.L=S[0].id;T.R=S[1].id;T.sel="L";T.hid=false;renderTray()};
-function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(${e(a.id)}.jpg)"></i><i style="background-image:url(${e(b.id)}.jpg)"></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
-$("pairs").addEventListener("click",ev=>{const x=ev.target.closest("[data-px]");if(x){pairs.splice(+x.dataset.px,1);persist();renderPairs();return}const p=ev.target.closest("[data-pi]");if(p){const [a,b]=pairs[+p.dataset.pi];openLb(a,{L:byId[a],R:byId[b],dual:true})}});
+function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(${e(a.id)}.jpg)"><video src="${e(a.id)}-preview.mp4" muted loop playsinline autoplay></video></i><i style="background-image:url(${e(b.id)}.jpg)"><video src="${e(b.id)}-preview.mp4" muted loop playsinline autoplay></video></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
+$("pairs").addEventListener("click",ev=>{const x=ev.target.closest("[data-px]");if(x){pairs.splice(+x.dataset.px,1);persist();renderPairs();renderTray();return}const p=ev.target.closest("[data-pi]");if(p){const [a,b]=pairs[+p.dataset.pi];openLb(a,{L:byId[a],R:byId[b],dual:true})}});
 /* dual setup bar: two slots, Left and Right */
 function trayToggle(id){const s=trayS(id);if(s){T[s]=null;T.sel=s}else{const tgt=!T[T.sel]?T.sel:!T.L?"L":!T.R?"R":T.sel;T[tgt]=id;T.sel=tgt==="L"?"R":"L"}T.hid=false;renderTray()}
 function renderTray(){const has=!!(T.L||T.R);$("tray").hidden=!has||T.hid;$("tpill").hidden=!(has&&T.hid);$("tpn").textContent=`(${[T.L,T.R].filter(Boolean).length})`;
@@ -684,7 +685,7 @@ function similar(w){return W.filter(o=>o!==w).map(o=>({o,s:o.sc.filter(t=>w.sc.i
    Previous / Next walk through the list you were browsing (saved, most liked, a search...), shown on the button. */
 const lb=$("lb"),room=$("room"),rbg=$("rbg"),mini=$("mini");
 const V={L:$("vL"),R:$("vR")},C={L:$("cL"),R:$("cR")},O={L:$("oL"),R:$("oR")};
-let last=null,icons=true,dualOn=false,mainSide="L",same=false,sel="L",S={L:null,R:null},Q=[],Qlab="",anc=[],pq="",miniHid=false,miniOn=false;
+let last=null,icons=true,dualOn=false,mainSide="L",same=false,sel="L",S={L:null,R:null},Q=[],Qlab="",anc={L:[],R:[]},pq="",miniHid=false,miniOn=false;
 const oth=s=>s==="L"?"R":"L",SIDE={L:"left",R:"right"},Cap=s=>s[0].toUpperCase()+s.slice(1);
 const cur=()=>S[sel];
 const shown=s=>!dualOn?cur():same?S[sel]:S[s];
@@ -714,7 +715,7 @@ function render(){const M=cur();
   if(same){const o=oth(sel);stop(V[o]);mirror(V[sel],C[o],true)}
   O.L.className=mainSide==="L"?"ov":"tb";O.R.className=mainSide==="R"?"ov":"tb"}
  if(rbg.dataset.id!==M.id){rbg.dataset.id=M.id;rbg.src=`${M.id}-bg.mp4`;rbg.play().catch(()=>{})}
- $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;
+ $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;$("lnL").textContent="Left screen"+(mainSide==="L"?" (main)":"");$("lnR").textContent="Right screen"+(mainSide==="R"?" (main)":"");
  lb.querySelectorAll(".lab").forEach(l=>l.querySelector("em").textContent=l.dataset.v===sel?"Changing":"Click to change");
  $("lbt2").textContent=dualOn&&!same?`${S.L.t}  ·  ${S.R.t}`:M.t;
  $("eyb").textContent=dualOn?(same?"Both screens":`${Cap(SIDE[sel])} screen`):"";
@@ -731,12 +732,14 @@ function render(){const M=cur();
  $("lbsv").onclick=()=>{toggleSave(M.id);render()};
  if(two){$("lbpair").onclick=()=>{savePair(S.L.id,S.R.id);render()};$("dlboth").onclick=()=>[S.L,S.R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${x.id}.mp4`;a.download=x.id+".mp4";document.body.appendChild(a);a.click();a.remove()},i*700))}
  stepBtn($("lbp"),qNb(M,-1),`Previous in ${Qlab}`);stepBtn($("lbn"),qNb(M,1),`Next in ${Qlab}`);
- const DL=anc.slice(0,5);if(!DL.includes(M))DL[4]=M;
+ const A=anc[sel].length?anc[sel]:[M,...similar(M)],DL=A.slice(0,5);if(!DL.includes(M))DL[4]=M;
  const onTag=o=>{if(!dualOn)return o===M?"On screen":"";const on=["L","R"].filter(s=>shown(s)===o);return on.length===2?"On both screens":on.length?`On ${SIDE[on[0]]} screen`:""};
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
- $("more").innerHTML=DL.map(o=>{const tg=onTag(o);return `<div class="${o===M?"cur":""}"><div class="card" role="button" tabindex="0" data-id="${e(o.id)}" aria-current="${o===M}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${tg?`<span class="badge now">${tg}</span>`:o===anc[0]?'<span class="badge">You opened</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
+ $("more").innerHTML=DL.map(o=>{const tg=onTag(o);return `<div class="${o===M?"cur":""}"><div class="card" role="button" tabindex="0" data-id="${e(o.id)}" aria-current="${o===M}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${tg?`<span class="badge now">${tg}</span>`:o===A[0]?'<span class="badge">You started with</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
  sync();renderPick();miniSync()}
 function setCur(w){if(!w)return;S[sel]=w;render()}
+/* a pick from More like this or the picker slots in right after the current one, so Previous takes you back */
+function pickCur(w){if(!w||w===cur())return;const i=Q.indexOf(w);if(i>-1)Q.splice(i,1);const j=Q.indexOf(cur());Q.splice(j<0?0:j+1,0,w);setCur(w)}
 /* picker for the selected screen */
 function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${o===S[sel]}" aria-label="Put ${e(o.t)} on the ${SIDE[sel]} screen"><span class="im" style="background-image:url(${e(o.id)}.jpg)"><video muted loop playsinline preload="none"></video>${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</span><span class="tt">${e(o.t)}<small>${e(o.a)}${o.lk>=10?" · ♥ "+K(o.lk):""}</small></span></button>`}
 let ppage=0;const pf={sc:new Set(),ch:new Set(),rs:new Set()};
@@ -747,7 +750,8 @@ function renderPick(){if(!dualOn)return;const n=pf.sc.size+pf.ch.size+pf.rs.size
  $("pnote").textContent=same?"Turn off “Same on both” to give each screen its own.":`To change the ${SIDE[oth(sel)]} screen, click it above.`;
  const sv=W.filter(o=>saved.has(o.id));
  $("pickS").innerHTML=`<div class="plab">★ Your saved wallpapers</div>`+(sv.length?`<div class="prow">${sv.map(tile).join("")}</div>`:`<p class="pnone">Nothing saved yet. Star a wallpaper and it shows up here.</p>`);
- const L=[...W].sort((a,b)=>b.lk-a.lk).filter(o=>(!pq||[o.t,o.s,o.a,o.h].join(" ").toLowerCase().includes(pq))&&(!pf.sc.size||[...pf.sc].every(k=>o.sc.includes(k)))&&(!pf.ch.size||pf.ch.has(o.ch))&&(!pf.rs.size||pf.rs.has(o.r)));
+ const L=[...W].sort((a,b)=>b.lk-a.lk).filter(o=>(pq||!saved.has(o.id))&&(!pq||[o.t,o.s,o.a,o.h].join(" ").toLowerCase().includes(pq))&&(!pf.sc.size||[...pf.sc].every(k=>o.sc.includes(k)))&&(!pf.ch.size||pf.ch.has(o.ch))&&(!pf.rs.size||pf.rs.has(o.r)));
+ $("plabAll").textContent=sv.length&&!pq?"Everything else":"All wallpapers";
  const big=$("pick").classList.contains("large"),per=9,np=big?Math.ceil(L.length/per):1;ppage=Math.min(ppage,Math.max(0,np-1));
  const Vv=big?L.slice(ppage*per,ppage*per+per):L;
  $("pick").innerHTML=Vv.length?Vv.map(tile).join(""):`<p class="pnone">No match.</p>`;
@@ -758,13 +762,13 @@ function miniSync(){const on=miniOn&&lb.classList.contains("open")&&!fsv.classLi
  if(!(on&&!miniHid)){mirror(V.L,$("mcL"),false);mirror(V.L,$("mcR"),false);return}
  const src=s=>!dualOn?V.L:same?V[sel]:V[s];
  mirror(src("L"),$("mcL"),true);if(dualOn)mirror(src("R"),$("mcR"),true);else mirror(V.L,$("mcR"),false);
- $("mlL").textContent=dualOn?"Left":"Preview";$("mtL").textContent=shown("L").t;$("mtR").textContent=shown("R").t}
+ $("mlL").textContent=dualOn?"Left"+(mainSide==="L"?" (main)":""):"Preview";$("mlR").textContent="Right"+(mainSide==="R"?" (main)":"");$("mtL").textContent=shown("L").t;$("mtR").textContent=shown("R").t}
 new IntersectionObserver(([x])=>{miniOn=!x.isIntersecting;miniSync()},{root:lb,rootMargin:"-64px 0px 0px 0px",threshold:0}).observe(document.querySelector(".monrow"));
 /* one handler for every control in the view (main row, Dual row, compare bar) */
 lb.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;
- if(a==="mode"){dualOn=v==="2";if(dualOn&&(!S[oth(sel)]||S[oth(sel)]===cur()))S[oth(sel)]=nextDiff(cur())}
+ if(a==="mode"){dualOn=v==="2";if(dualOn&&(!S[oth(sel)]||S[oth(sel)]===cur())){const o=oth(sel);S[o]=nextDiff(cur());anc[o]=[S[o],...similar(S[o])]}}
  else if(a==="sel"){if(!dualOn||same||sel===v){if(b.closest(".mini"))lb.scrollTo({top:0,behavior:"smooth"});return}sel=v}
- else if(a==="swap"){[S.L,S.R]=[S.R,S.L]}
+ else if(a==="swap"){[S.L,S.R]=[S.R,S.L];[anc.L,anc.R]=[anc.R,anc.L]}
  else if(a==="same"){same=!same}
  else if(a==="main"){mainSide=v}
  else if(a==="icons"){setIcons(!icons);return}
@@ -774,15 +778,15 @@ lb.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b||
  render()});
 lb.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches(".mm[data-act]")){ev.preventDefault();ev.target.click()}});
 function openLb(id,o={}){last=document.activeElement;const w=byId[id];
- Q=o.q||gQ();Qlab=o.ql||gLab();anc=[w,...similar(w)];
- sel="L";same=false;S.L=o.L||w;S.R=o.R&&o.R!==S.L?o.R:nextDiff(S.L);if(o.dual)dualOn=true;
+ Q=o.q||gQ();Qlab=o.ql||gLab();
+ sel="L";same=false;S.L=o.L||w;S.R=o.R&&o.R!==S.L?o.R:nextDiff(S.L);if(o.dual)dualOn=true;anc={L:[S.L,...similar(S.L)],R:[S.R,...similar(S.R)]};
  [V.L,V.R,rbg].forEach(v=>v.dataset.id="");miniHid=false;ppage=0;
  render();lb.classList.add("open");document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus()}
 function closeLb(){lb.classList.remove("open");miniOn=false;miniSync();mirror(V.L,C.R,false);mirror(V.R,C.L,false);[V.L,V.R,rbg].forEach(stop);document.body.style.overflow="";last&&last.focus()}
 $("lbx").onclick=closeLb;
 const more=$("more");
-more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){toggleSave(s.dataset.sv);renderPick();return}const b=ev.target.closest(".card");if(b&&byId[b.dataset.id]!==cur())setCur(byId[b.dataset.id])});
-more.addEventListener("keydown",ev=>{const b=ev.target.closest(".card");if(b&&ev.target===b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();setCur(byId[b.dataset.id])}});
+more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){toggleSave(s.dataset.sv);renderPick();return}const b=ev.target.closest(".card");if(b)pickCur(byId[b.dataset.id])});
+more.addEventListener("keydown",ev=>{const b=ev.target.closest(".card");if(b&&ev.target===b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();pickCur(byId[b.dataset.id])}});
 function magnify(row,sel_){row.addEventListener("pointerover",ev=>{const d=ev.target.closest(sel_);if(!d||!row.contains(d))return;row.querySelectorAll(".h,.n").forEach(x=>x.classList.remove("h","n"));d.classList.add("h");d.previousElementSibling?.classList.add("n");d.nextElementSibling?.classList.add("n")});
  row.addEventListener("pointerleave",()=>row.querySelectorAll(".h,.n").forEach(x=>x.classList.remove("h","n")))}
 magnify(more,"#more>div");
@@ -790,7 +794,7 @@ $("ppg").addEventListener("click",ev=>{const b=ev.target.closest("[data-p]");if(
 /* picker tiles play while you hover them */
 let hovT=null;function hovStop(){if(!hovT)return;hovT.classList.remove("pl");const v=hovT.querySelector("video");v&&v.pause();hovT=null}
 ["pick","pickS"].forEach(k=>{const el=$(k);el.addEventListener("pointerover",ev=>{const b=ev.target.closest("button[data-id]");if(!b||b===hovT)return;hovStop();hovT=b;const v=b.querySelector("video");if(!v.getAttribute("src"))v.src=`${b.dataset.id}-preview.mp4`;v.play().then(()=>b===hovT&&b.classList.add("pl")).catch(()=>{})});el.addEventListener("pointerleave",hovStop)});
-function pickSec(ev){const b=ev.target.closest("button[data-id]");if(b)setCur(byId[b.dataset.id])}
+function pickSec(ev){const b=ev.target.closest("button[data-id]");if(b)pickCur(byId[b.dataset.id])}
 $("pick").addEventListener("click",pickSec);$("pickS").addEventListener("click",pickSec);
 pfChips($("pfS"),SC,"sc");pfChips($("pfC"),CH,"ch");pfChips($("pfR"),RS,"rs");
 $("pfx").onclick=()=>{["sc","ch","rs"].forEach(k=>pf[k].clear());$("pop").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));ppage=0;renderPick()};
