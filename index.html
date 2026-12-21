@@ -891,8 +891,9 @@ function sync(){
 function render(){const M=cur();
  lb.classList.toggle("dual",dualOn);room.classList.toggle("dual",dualOn);
  if(!dualOn){setVid(V.L,M);mirror(V.L,C.L,false);mirror(V.L,C.R,false);V.R.pause();O.L.className="ov"}
- else{for(const s of ["L","R"]){if(same&&s!==sel)continue;mirror(V[s],C[s],false);setVid(V[s],S[s])}
-  if(same){const o=oth(sel);stop(V[o]);mirror(V[sel],C[o],true)}
+ else{const mir=same||S.L===S.R;/* one wallpaper on both screens (toggle or picked twice): one video, the other screen copies it, so they move together */
+  for(const s of ["L","R"]){if(mir&&s!==sel)continue;mirror(V[s],C[s],false);setVid(V[s],S[s])}
+  if(mir){const o=oth(sel);stop(V[o]);mirror(V[sel],C[o],true)}
   O.L.className=mainSide==="L"?"ov":"tb";O.R.className=mainSide==="R"?"ov":"tb"}
  if(rbg.dataset.id!==M.id){rbg.dataset.id=M.id;rbg.src=`${M.id}-bg.mp4`;rbg.play().catch(()=>{})}
  $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;const lnl=(n,m)=>`<span class="lgf">${n} screen${m?" (main)":""}</span><span class="lgs">${n}${m?" (main)":""}</span>`;$("lnL").innerHTML=lnl("Left",mainSide==="L");$("lnR").innerHTML=lnl("Right",mainSide==="R");
@@ -989,8 +990,8 @@ const fsv=$("fsv"),fv=$("fv"),FV={L:$("fvL"),R:$("fvR")},FC={L:$("fcL"),R:$("fcR
 function fRender(){const dual=fCtx==="lb"&&dualOn;fsv.classList.toggle("dual",dual);fsv.classList.toggle("same",dual&&same);
  if(fCtx==="hero"){const w=fseq[fi_];setVid(fv,w);$("ft").textContent=w.t;return}
  if(!dual){setVid(fv,cur());$("ft").textContent=cur().t;return}
- for(const s of ["L","R"]){if(same&&s!==sel)continue;mirror(FV[s],FC[s],false);setVid(FV[s],S[s])}
- if(same){const o=oth(sel);stop(FV[o]);mirror(FV[sel],FC[o],true)}
+ const mir=same||S.L===S.R;for(const s of ["L","R"]){if(mir&&s!==sel)continue;mirror(FV[s],FC[s],false);setVid(FV[s],S[s])}
+ if(mir){const o=oth(sel);stop(FV[o]);mirror(FV[sel],FC[o],true)}
  FO.L.className=mainSide==="L"?"ov":"tb";FO.R.className=mainSide==="R"?"ov":"tb";
  $("ft").textContent=same?cur().t:`${Cap(SIDE[sel])}: ${cur().t}`;
  $("fsel").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mainSide));
