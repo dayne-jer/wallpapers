@@ -137,7 +137,7 @@ h1{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0 0 10px;font-weight
   <div><span class="livetag">Interactive</span><h2>She watches your cursor</h2>
   <div class="livepick" id="livepick" role="group" aria-label="Choose a scene"><button type="button" data-k="room" aria-pressed="true">Up close</button><button type="button" data-k="park" aria-pressed="false">In the park</button></div>
   <p class="sub">Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.</p>
-  <div class="btns"><button class="btn" id="livego2" type="button">Try it here</button><a class="btn" id="livedl" href="roxy-interactive.zip" download="roxy-interactive.zip"><svg class="i"><use href="#dl"/></svg>Download</a><a class="btn ghost" id="livefs" href="roxy-live.html" target="_blank" rel="noopener">Open full screen</a></div>
+  <div class="btns"><button class="btn" id="livego2" type="button">Try it here</button><a class="btn" id="livedl" href="roxy-interactive.zip" download="roxy-interactive.zip"><svg class="i"><use href="#dl"/></svg>Download</a><a class="btn ghost" id="livefs" href="roxy-live.html" target="_blank" rel="noopener">Open full screen</a><button class="btn ghost" id="livepg" type="button">Open its page</button><button class="btn ghost" id="livesv" type="button" data-sv="roxy-up-close" aria-pressed="false"><svg class="i"><use href="#star"/></svg><span>Save for later</span></button></div>
   <p class="small"><span>Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.</span> <span class="notr">Art: <a id="liveart" href="https://x.com/aruhshura" target="_blank" rel="noopener">@aruhshura</a></span></p></div>
 </div></section>
 
@@ -251,6 +251,7 @@ select{min-height:46px;border-radius:12px;border:1px solid var(--line);backgroun
   <div class="wrap">
   <h2>Pick your scene</h2>
   <p class="sub">Every preview is live. Click one to see it on a desktop, or press <svg class="i" style="width:16px;height:16px;vertical-align:-3px"><use href="#desk2"/></svg> on two of them to try a dual-monitor setup.</p>
+  <div class="livepick cats noapp" id="cats" role="group" aria-label="Type"><button type="button" data-ty="" aria-pressed="true"><span>All</span> <b></b></button><button type="button" data-ty="loop" aria-pressed="false"><span>Loops</span> <b></b></button><button type="button" data-ty="live" aria-pressed="false"><span>Interactive</span> <b></b></button></div>
   <div class="tools">
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search by character, series or artist" aria-label="Search wallpapers"></label>
     <div class="pfw"><button class="tg2 t46" id="gfb" data-pop="gpop" type="button" aria-expanded="false"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filters <b id="gfn"></b></button>
@@ -566,7 +567,7 @@ footer a{color:var(--ink)}
       <div class="ptools"><span class="plab" style="margin:0" id="plabAll">All wallpapers</span><span class="sp"></span>
         <label class="psearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" type="search" placeholder="Search" aria-label="Search wallpapers"></label>
         <div class="pfw"><button class="tg2" id="pfb" data-pop="pop" type="button" aria-expanded="false"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filters <b id="pfn"></b></button>
-          <div class="pop" id="pop" hidden><div class="pg" id="pfS"><span>Scene</span></div><div class="pg" id="pfC"><span>Characters</span></div><div class="pg" id="pfR"><span>Resolution</span></div><button class="chip" id="pfx" type="button">Clear</button></div></div>
+          <div class="pop" id="pop" hidden><div class="pg noapp" id="pfT"><span>Type</span></div><div class="pg" id="pfS"><span>Scene</span></div><div class="pg" id="pfC"><span>Characters</span></div><div class="pg" id="pfR"><span>Resolution</span></div><button class="chip" id="pfx" type="button">Clear</button></div></div>
         <div class="seg" id="pview"><button data-v="s" aria-pressed="true" type="button">Small</button><button data-v="l" aria-pressed="false" type="button">Large</button></div>
       </div>
       <div class="prow" id="pick"></div><div class="pager" id="ppg"></div>
@@ -660,6 +661,11 @@ footer a{color:var(--ink)}
 .card .t>.cbt{flex:none}
 .prs{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
 #livego2,.livex,#ffill,.rbar{display:none}
+.badge.int{background:var(--ice);color:#07142a}
+.cats{margin:20px 0 0}.cats b{opacity:.6;font-weight:700;margin-left:3px}.cats+.tools{margin-top:14px}
+.lvf{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .4s;background:none}.lvf.on{opacity:1}
+#livesv[aria-pressed=true]{color:#ffd24a;box-shadow:inset 0 0 0 1.5px #ffd24a}
+.acts:has(#lbsv) small{line-height:1.45}
 @media (hover:none),(pointer:coarse){
  .see,.sv::after,.dz::after{display:none!important}
  .card:hover,.btn:hover,.pr:hover,.prow button:hover,#pick.large button:hover{transform:none;box-shadow:none}
@@ -712,6 +718,7 @@ footer a{color:var(--ink)}
  .live{padding-block:32px 40px}
  .stats .wrap{padding-block:18px;gap:14px 12px}
  .live .wrap{gap:18px}
+ .cats{display:flex}.cats button{flex:1 1 auto;padding:11px 5px;font-size:13.5px}.acts:not(:has(>a[href*="itch.io"]))>#lbsv{grid-column:1/-1}
  /* gallery tools */
  .tools{position:relative;display:grid;grid-template-columns:1fr 1fr}
  .tools .search{grid-column:1/-1}.tools .search input{padding:0 12px 0 40px;text-overflow:ellipsis}.search input::placeholder{font-size:15px}
@@ -793,7 +800,7 @@ footer a{color:var(--ink)}
  .fview,.fsv.dual .fview{width:100%}.fview button{flex:1 1 0;flex-shrink:1;min-width:0;justify-content:center;white-space:normal;line-height:1.15;font-size:13px;padding:4px 6px;min-height:42px}
  .fbar>*{order:4}.fbar #ffill,.fbar #fc,.fbar #fi,.fbar #fswap{flex:1 1 auto;white-space:normal;line-height:1.15;justify-content:center;min-height:44px}
 }
-@media (max-width:620px) and (orientation:portrait){.fsv:not(.fill) .one video{object-fit:contain}}
+@media (max-width:620px) and (orientation:portrait){.fsv:not(.fill) .one video{object-fit:contain}.fsv:not(.fill) .one .lvf{height:56.25vw;top:50%;transform:translateY(-50%)}}
 </style>
 <div class="fsv" id="fsv" role="dialog" aria-label="Full screen wallpaper preview" data-f="both">
   <div class="one"><video id="fv" muted loop playsinline></video><img class="ov" src="desktop.png" alt=""></div>
@@ -813,6 +820,7 @@ footer a{color:var(--ink)}
 
 <script>
 {
+const LIVED=matchMedia("(pointer:coarse)").matches?"Drag your finger across the picture and Roxy's eyes follow it. Leave it alone and she looks around by herself.":"Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.";
 const W=[
  {id:"anna-midnight-bar",t:"Anna at the midnight bar",s:"Wuthering Waves",a:"jai chen",h:"jaichen8",r:1080,sc:["night","indoor"],ch:"game",d:"Lamplight flickers over the bar while her drink sparkles and her hair stirs.",edit:"No edits.",ws:"",bm:0,lk:0,n:13,fx:66},
  {id:"roxy-wheat-field",t:"Roxy in the wheat field",s:"Mushoku Tensei",a:"Cass",h:"aruhshura",r:1080,sc:["day","outdoor"],ch:"anime",d:"A warm breeze rolls through the golden wheat while her braids and ribbons swing.",edit:"Widened to 16:9.",alt:"Version 2: made with a different animation model, smoother but the wheat moves in clumps.",ws:"",bm:0,lk:0,n:12,fx:48},
@@ -827,7 +835,10 @@ const W=[
  {id:"yukino-station",t:"Yukino on the platform",s:"Oregairu",a:"nebulucia",h:"nebulucia",r:720,sc:["outdoor","day"],ch:"anime",d:"A train idles at the platform while she waits with her headphones on.",edit:"Text removed, widened to 16:9.",ws:"",bm:2,lk:18,n:7,fx:56},
  {id:"snow-veranda",t:"Yanami on a snowy veranda",s:"Too Many Losing Heroines!",a:"anheneko",h:"anheneko",r:720,sc:["snow","outdoor","day"],ch:"anime",d:"Snow glitters over a stone lantern while tea steams beside her.",edit:"Widened to 16:9.",ws:"",bm:0,lk:3,n:7,fx:62},
  {id:"koiko-four-seasons",t:"Four seasons window",s:"Original character",a:"Koiko",h:"Koikoai13",r:720,sc:["indoor","day"],ch:"original",d:"One window, four seasons: blossom, summer bamboo, autumn sunset and winter pines.",edit:"Widened to 16:9.",ws:"",bm:192,lk:393,n:6,fx:52},
- {id:"sakura-petals",t:"Yanami under the cherry blossoms",s:"Too Many Losing Heroines!",a:"anheneko",h:"anheneko",r:720,sc:["outdoor","day","closeup"],ch:"anime",d:"Petals drift past her face on a bright spring morning.",edit:"Widened to 16:9.",ws:"",bm:22,lk:43,n:6,fx:66}
+ {id:"sakura-petals",t:"Yanami under the cherry blossoms",s:"Too Many Losing Heroines!",a:"anheneko",h:"anheneko",r:720,sc:["outdoor","day","closeup"],ch:"anime",d:"Petals drift past her face on a bright spring morning.",edit:"Widened to 16:9.",ws:"",bm:22,lk:43,n:6,fx:66},
+ {id:"roxy-up-close",t:"Roxy, up close",s:"Mushoku Tensei",a:"Cass",h:"aruhshura",r:1080,sc:["indoor","day","closeup"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:50,live:{pg:"roxy-live.html",zip:"roxy-interactive.zip",ev:"roxy-interactive"}},
+ {id:"roxy-in-the-park",t:"Roxy in the park",s:"Mushoku Tensei",a:"ZowMH",h:"ZowMH_AI",r:1080,sc:["outdoor","day"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:50,live:{pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",ev:"roxy-park-interactive"}}
+
 ];
 const SC=[["snow","Snow"],["night","Night"],["day","Daytime"],["indoor","Indoors"],["outdoor","Outdoors"],["closeup","Close-ups"]];
 const CH=[["anime","Anime characters"],["game","Game characters"],["original","Original characters"]];
@@ -836,6 +847,7 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'
 const $=i=>document.getElementById(i);
 /* app mode: the site opened inside the DayneJer Wallpapers Windows app (?app=1). Download buttons become "Set as wallpaper". */
 var APP=/[?&]app=1(&|$)/.test(location.search)&&!!(window.chrome&&chrome.webview),AS={monitors:[],paused:false,settings:{}},ABUSY=null,AERR="";
+if(APP)for(let i=W.length;i--;)if(W[i].live)W.splice(i,1); /* the Windows app plays videos only */
 if(APP)document.documentElement.classList.add("app");
 const K=n=>n>=1000?(Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,"")+"K+":n>=100?Math.floor(n/100)*100+"+":n>=10?Math.floor(n/10)*10+"+":"";
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -865,7 +877,7 @@ function show(i){hi=(i+H.length)%H.length;const w=H[hi];window._heroT=performanc
  const dl=$("heroDl");dl.href=`${w.id}.mp4`;dl.setAttribute("download",w.id+".mp4");
  clearTimeout(ht);if(!RM&&!fsv.classList.contains("open"))ht=setTimeout(()=>show(hi+1),10000);
  hv[(hi+1)%H.length].preload="auto";}
-function show_np(w){const st=[w.lk>=10?`<svg><use href="#heart"/></svg>${K(w.lk)} likes`:"",saves(w)?`${SV(saves(w))} saves`:""].filter(Boolean).join(" · ");$("np").innerHTML=`<span class="npm"><button class="ht" type="button" data-id="${e(w.id)}">${e(w.t)}</button> · ${e(w.s)} · art by <a href="https://x.com/${e(w.h)}">${e(w.a)}</a></span>${st?`<span class="nps">${st}</span>`:""}`}
+function show_np(w){const st=[w.lk>=10?`<svg><use href="#heart"/></svg>${K(w.lk)} likes`:"",saves(w)?`${SV(saves(w))} save${saves(w)===1?"":"s"}`:""].filter(Boolean).join(" · ");$("np").innerHTML=`<span class="npm"><button class="ht" type="button" data-id="${e(w.id)}">${e(w.t)}</button> · ${e(w.s)} · art by <a href="https://x.com/${e(w.h)}">${e(w.a)}</a></span>${st?`<span class="nps">${st}</span>`:""}`}
 let heroVis=true;const heroIO=new IntersectionObserver(es=>es.forEach(x=>{heroVis=x.isIntersecting;const v=hv[hi];if(!v)return;if(busyView())return;if(x.isIntersecting){v.play().catch(()=>{});clearTimeout(ht);if(!RM)ht=setTimeout(()=>show(hi+1),10000)}else{v.pause();clearTimeout(ht)}}),{threshold:.15});heroIO.observe($("top"));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&scrollY<innerHeight&&!lb.classList.contains("open"))hv[hi]?.play().catch(()=>{})});
 $("np").addEventListener("click",ev=>{const b=ev.target.closest(".ht");if(b)openLb(b.dataset.id,{q:H,ql:"featured"})});
@@ -880,7 +892,8 @@ function tick(){if(scrollY<innerHeight){x.clearRect(0,0,cw,ch);x.fillStyle="rgba
 if(!RM)requestAnimationFrame(tick);
 
 /* filters + gallery */
-const st={q:"",sc:new Set(),ch:new Set(),rs:new Set(),sort:"pop",sv:false};
+const st={q:"",sc:new Set(),ch:new Set(),rs:new Set(),sort:"pop",sv:false,ty:""};
+const isTy=(w,k)=>!k||(k==="live")===!!w.live;
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}};
 const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 let saved=new Set(LS("dj-saved",[]).filter(i=>byId[i]));
@@ -894,7 +907,8 @@ const trayS=id=>T.L===id?"L":T.R===id?"R":"";
 const dzTip=s=>s?(s==="L"?"On the left screen":"On the right screen"):"Try on two monitors";
 const dz=w=>{const s=trayS(w.id);return `<button class="dz" type="button" data-dz="${e(w.id)}" aria-pressed="${!!s}" aria-label="${s?"Remove from":"Add to"} your dual setup" data-tip="${dzTip(s)}"><svg><use href="#desk2"/></svg><em>${s}</em></button>`};
 function syncStar(id){const w=byId[id];document.querySelectorAll(`[data-sv="${id}"]`).forEach(b=>{b.setAttribute("aria-pressed",saved.has(id));const em=b.querySelector("em");if(em)em.textContent=SV(saves(w));if(b.dataset.tip)b.dataset.tip=saved.has(id)?"Saved":"Removed"})}
-function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);persist();syncStar(id);if(st.sv)draw();totals();svDualBtn()}
+function liveSv(){const b=$("livesv"),on=saved.has(b.dataset.sv);b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Saved":"Save for later"}
+function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);persist();syncStar(id);liveSv();if(st.sv)draw();totals();svDualBtn()}
 function savePair(a,b){if(!a||!b||a===b)return;saved.add(a);saved.add(b);if(!pairs.some(p=>p[0]===a&&p[1]===b))pairs.unshift([a,b]);persist();syncStar(a);syncStar(b);totals();svDualBtn();if(st.sv)draw();renderPairs()}
 /* pop-up menus (filters) */
 function closePops(){document.querySelectorAll(".pop").forEach(p=>p.hidden=true);document.querySelectorAll("[data-pop]").forEach(b=>b.setAttribute("aria-expanded","false"))}
@@ -906,28 +920,30 @@ const chips=(el,arr,key)=>{el.insertAdjacentHTML("beforeend",arr.map(([k,l])=>`<
 chips($("fScene"),SC,"sc");chips($("fChar"),CH,"ch");chips($("fRes"),RS,"rs");
 $("gfx").onclick=()=>{["sc","ch","rs"].forEach(k=>st[k].clear());$("gpop").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));draw()};
 $("q").addEventListener("input",ev=>{st.q=ev.target.value.trim().toLowerCase();draw()});
+function setTy(k){st.ty=k;$("cats").querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.ty===k);b.querySelector("b").textContent=W.filter(w=>isTy(w,b.dataset.ty)).length})}
+setTy("");$("cats").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;setTy(b.dataset.ty);if(b.dataset.ty)gc("category/"+(st.ty==="live"?"interactive":"loops"));draw()});
 $("sort").addEventListener("change",ev=>{st.sort=ev.target.value;draw()});
-$("clr").addEventListener("click",()=>{st.q="";$("q").value="";$("gfx").click();setSaved(false)});
+$("clr").addEventListener("click",()=>{st.q="";$("q").value="";setTy("");$("gfx").click();setSaved(false)});
 const LAB=Object.fromEntries([...SC,...CH,...RS].map(([k,l])=>[k,l]));
 function nf(){return st.sc.size+st.ch.size+st.rs.size}
-function list(){let L=W.filter(w=>(!st.q||[w.t,w.s,w.a,w.h].join(" ").toLowerCase().includes(st.q))&&(!st.sc.size||[...st.sc].every(k=>w.sc.includes(k)))&&(!st.ch.size||st.ch.has(w.ch))&&(!st.rs.size||st.rs.has(w.r))&&(!st.sv||saved.has(w.id)));
+function list(){let L=W.filter(w=>(!st.q||[w.t,w.s,w.a,w.h].join(" ").toLowerCase().includes(st.q))&&(!st.sc.size||[...st.sc].every(k=>w.sc.includes(k)))&&(!st.ch.size||st.ch.has(w.ch))&&(!st.rs.size||st.rs.has(w.r))&&(!st.sv||saved.has(w.id))&&isTy(w,st.ty));
  const f={pop:(a,b)=>b.lk-a.lk,sv:(a,b)=>saves(b)-saves(a)||b.lk-a.lk,new:(a,b)=>b.n-a.n||b.lk-a.lk,az:(a,b)=>a.t.localeCompare(b.t),res:(a,b)=>b.r-a.r||b.lk-a.lk}[st.sort];return [...L].sort(f)}
 const SORTLAB={pop:"most liked",sv:"most saved",new:"newest",az:"A to Z",res:"highest resolution"};
 function gQ(){const L=list();return L.length?L:[...W].sort((a,b)=>b.lk-a.lk)}
-function gLab(){return st.sv?"your saved":SORTLAB[st.sort]+(nf()||st.q?" (filtered)":"")}
+function gLab(){return st.sv?"your saved":st.ty==="live"?"interactive":SORTLAB[st.sort]+(nf()||st.q?" (filtered)":"")}
 const gridVis=new Set();const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){gridVis.add(v);if(!v.getAttribute("src"))v.src=v.dataset.src;if(!RM&&!busyView())v.play().catch(()=>{})}else{gridVis.delete(v);v.pause()}}),{rootMargin:"300px 0px"});
 const newest=Math.max(...W.map(w=>w.n));
 function draw(){const L=list();const n=nf();$("gfn").textContent=n?`(${n})`:"";
- const act=[...st.sc,...st.ch,...st.rs].map(k=>LAB[k]);if(st.q)act.unshift(`“${st.q}”`);
+ const act=[...st.sc,...st.ch,...st.rs].map(k=>LAB[k]);if(st.ty)act.unshift(st.ty==="live"?"Interactive":"Loops");if(st.q)act.unshift(`“${st.q}”`);
  $("rc").textContent=`${L.length} of ${W.length} wallpapers`+(act.length?` · ${act.join(", ")}`:"");$("clr").hidden=!act.length&&!st.sv;
  $("grid").innerHTML=L.length?L.map(w=>`<div class="card" role="button" tabindex="0" data-id="${e(w.id)}" aria-label="Preview ${e(w.t)}">
-<div class="m" style="background-image:url(${e(w.id)}.jpg)"><video muted loop playsinline autoplay preload="metadata" data-src="${e(w.id)}-preview.mp4"></video><div class="tagz">${w.n===newest?'<span class="badge new">New</span>':''}<span class="badge ${w.r===1080?"hd":""}">${w.r}p</span></div><span class="see">Preview on desktop</span></div>
+<div class="m" style="background-image:url(${e(w.id)}.jpg)"><video muted loop playsinline autoplay preload="metadata" data-src="${e(w.id)}-preview.mp4"></video><div class="tagz">${w.n===newest?'<span class="badge new">New</span>':''}${w.live?'<span class="badge int">Interactive</span>':""}<span class="badge ${w.r===1080?"hd":""}">${w.r}p</span></div><span class="see">Preview on desktop</span></div>
 <div class="t"><div><h3>${e(w.t)}</h3><p><span class="se" title="${e(w.s)}">${e(w.s)}</span><span class="by"><b>${e(w.a)}</b>${w.lk>=10?` · <span class="likes"><svg><use href="#heart"/></svg>${K(w.lk)}</span>`:""}</span></p></div><div class="cbt">${dz(w)}${star(w)}</div></div></div>`).join(""):`<p class="empty">${st.sv&&!saved.size?"Nothing saved yet. Tap the ☆ next to any wallpaper's title to keep it here.":"Nothing matches that yet. Try fewer filters."}<br><button class="btn ghost" type="button" style="margin-top:14px" onclick="document.getElementById('clr').click()">${st.sv?"Back to all wallpapers":"Clear filters"}</button></p>`;
  $("grid").querySelectorAll("video").forEach(v=>io.observe(v));}
 draw();
 $("grid").addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){ev.stopPropagation();toggleSave(s.dataset.sv);return}const d=ev.target.closest("[data-dz]");if(d){ev.stopPropagation();trayToggle(d.dataset.dz);return}const b=ev.target.closest(".card");if(b)openLb(b.dataset.id)});
 $("grid").addEventListener("keydown",ev=>{const b=ev.target.closest(".card");if(b&&ev.target===b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();openLb(b.dataset.id)}});
-function setSaved(on){st.sv=on;$("fSaved").setAttribute("aria-pressed",on);$("navSaved").setAttribute("aria-pressed",on);$("svbar").classList.toggle("on",on);renderPairs();draw()}
+function setSaved(on){st.sv=on;if(on)setTy("");$("fSaved").setAttribute("aria-pressed",on);$("navSaved").setAttribute("aria-pressed",on);$("svbar").classList.toggle("on",on);renderPairs();draw()}
 $("fSaved").onclick=()=>setSaved(!st.sv);
 $("navSaved").onclick=()=>{setSaved(!st.sv);$("gallery").scrollIntoView()};
 $("svback").onclick=()=>setSaved(false);$("navAll").addEventListener("click",()=>setSaved(false));
@@ -950,14 +966,14 @@ $("tclr").onclick=()=>{T.L=T.R=null;T.sel="L";renderTray()};
 $("thide").onclick=()=>{T.mode="mini";renderTray()};$("tshow").onclick=()=>{T.mode="open";renderTray()};$("tclose").onclick=()=>{T.L=T.R=null;T.sel="L";T.mode="off";renderTray()};
 $("tsave").onclick=()=>{savePair(T.L,T.R);renderTray()};
 $("topen").onclick=()=>{const a=T.L||T.R;if(a)openLb(a,{L:byId[a],R:T.L&&T.R?byId[T.R]:null,dual:true})};
-persist();svDualBtn();totals();renderTray();
+persist();svDualBtn();totals();renderTray();liveSv();
 
 /* artists */
 const A={};W.forEach(w=>{(A[w.h]=A[w.h]||{a:w.a,h:w.h,n:0}).n++});
 $("alist").innerHTML=Object.values(A).map(a=>`<a href="https://x.com/${e(a.h)}"><div><b>${e(a.a)}</b><span>@${e(a.h)}</span></div><em>${a.n} wallpaper${a.n>1?"s":""}</em></a>`).join("");
 
 /* similar wallpapers: shared scene tags + same character type */
-function similar(w){return W.filter(o=>o!==w).map(o=>({o,s:o.sc.filter(t=>w.sc.includes(t)).length*2+(o.ch===w.ch?1:0)+o.lk/100000})).sort((a,b)=>b.s-a.s).map(x=>x.o)}
+function similar(w){return W.filter(o=>o!==w).map(o=>({o,s:o.sc.filter(t=>w.sc.includes(t)).length*2+(o.ch===w.ch?1:0)+(o.live&&w.live?6:0)+(o.s===w.s&&(o.live||w.live)?2:0)+o.lk/100000})).sort((a,b)=>b.s-a.s).map(x=>x.o)}
 
 /* WALLPAPER VIEW
    Screens are called Left and Right. In Dual, one screen is "selected" (pink): Previous / Next, More like this
@@ -1051,7 +1067,16 @@ const shown=s=>!dualOn?cur():same?S[sel]:S[s];
 /* a wallpaper can have a second version (w.alt): same entry, viewer can switch; choice kept per wallpaper */
 let ALT={};try{ALT=JSON.parse(localStorage.getItem("dj-alt")||"{}")||{}}catch(_){}
 function vid(w){return w.alt&&ALT[w.id]?w.id+"-alt":w.id}
-function setVid(v,w){const k=vid(w);if(v.dataset.id===k){if(v.paused)v.play().catch(()=>{});return false}v.dataset.id=k;v.poster=`${w.id}.jpg`;v.src=`${k}.mp4`;v.play().catch(()=>{});return true}
+function setVid(v,w){const k=vid(w);if(v.dataset.id===k){if(v.paused)v.play().catch(()=>{});return false}v.dataset.id=k;v.poster=`${w.id}.jpg`;v.src=w.live?`${k}-preview.mp4`:`${k}.mp4`;v.play().catch(()=>{});return true}
+/* interactive wallpapers: the real thing sits on top of the video, inside whichever screen shows it.
+   The pointer is passed on to it from anywhere on the page, so her eyes follow even outside the picture and zoom / drag still work. */
+function liveIn(box,w){let f=box.querySelector("iframe.lvf");if(!w||!w.live){f&&f.remove();return}if(f&&f.dataset.id===w.id)return;f&&f.remove();
+ f=document.createElement("iframe");f.className="lvf";f.dataset.id=w.id;f.src=w.live.pg;f.tabIndex=-1;f.title=w.t;f.setAttribute("aria-hidden","true");box.insertBefore(f,box.querySelector(".ov,.tb"));
+ const wait=setInterval(()=>{if(!f.isConnected){clearInterval(wait);return}try{const c=f.contentWindow;if(c&&(c.ready==1||c.__ready==1)){clearInterval(wait);f.classList.add("on")}}catch(_){}},150)}
+function liveOff(root){root.querySelectorAll("iframe.lvf").forEach(f=>f.remove())}
+function livePoint(x,y){document.querySelectorAll("iframe.lvf.on").forEach(f=>{const q=f.getBoundingClientRect();if(!q.width)return;try{const c=f.contentWindow;c.dispatchEvent(new c.MouseEvent("mousemove",{clientX:(x-q.left)/q.width*c.innerWidth,clientY:(y-q.top)/q.height*c.innerHeight}))}catch(_){}})}
+addEventListener("pointermove",ev=>livePoint(ev.clientX,ev.clientY),{passive:true,capture:true});addEventListener("pointerdown",ev=>livePoint(ev.clientX,ev.clientY),{passive:true,capture:true});
+addEventListener("touchmove",ev=>livePoint(ev.touches[0].clientX,ev.touches[0].clientY),{passive:true,capture:true});
 function stop(v){v.pause();v.removeAttribute("src");v.load();v.dataset.id=""}
 /* same wallpaper on both screens: the copy is drawn from the playing video every frame, so they always match */
 const mirrors=new Map();
@@ -1061,7 +1086,8 @@ function mirror(src,cv,on){const box=cv.parentElement;box.classList.toggle("mirr
 function qNb(w,d){const n=Q.length,skip=dualOn&&!same?S[oth(sel)]:null;let j=Q.indexOf(w);if(j<0)j=d>0?-1:n;for(let k=0;k<n;k++){j=(j+d+n)%n;if(Q[j]!==skip||n<3)return Q[j]}return Q[0]}
 function nextDiff(w){const x=qNb(w,1);return x&&x!==w?x:similar(w)[0]}
 function stepBtn(el,w,lab){el.innerHTML=`<i style="background-image:url(${e(w.id)}.jpg)"></i><span><small>${lab}</small><b>${e(w.t)}</b></span>`;el.setAttribute("aria-label",`${lab}: ${w.t}${dualOn?` (${SIDE[sel]} screen)`:""}`)}
-function dlA(w,lab,ghost){return `<a class="btn${ghost?" ghost":""}" href="${e(vid(w))}.mp4" download="${e(vid(w))}.mp4"><svg class="i"><use href="#dl"/></svg>${lab}</a>`}
+const dlU=w=>w.live?w.live.zip:`${vid(w)}.mp4`,dlN=w=>dlU(w).split("/").pop();
+function dlA(w,lab,ghost){return `<a class="btn${ghost?" ghost":""}" href="${e(dlU(w))}" download="${e(dlN(w))}"><svg class="i"><use href="#dl"/></svg>${lab}</a>`}
 function sync(){
  lb.querySelectorAll("[data-act=mode]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="2")===dualOn));
  lb.querySelectorAll("[data-act=main]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===mainSide));
@@ -1070,6 +1096,7 @@ function sync(){
  lb.querySelectorAll("[data-act=icons]").forEach(b=>b.setAttribute("aria-pressed",icons));
  lb.querySelectorAll("[data-act=sel]").forEach(b=>b.classList.toggle("sel",dualOn&&b.dataset.v===sel));
  lb.classList.toggle("same",dualOn&&same);layoutRoom()}
+let lbOpening=false;
 function render(){const M=cur();
  lb.classList.toggle("dual",dualOn);room.classList.toggle("dual",dualOn);
  if(!dualOn){setVid(V.L,M);mirror(V.L,C.L,false);mirror(V.L,C.R,false);V.R.pause();O.L.className="ov"}
@@ -1077,44 +1104,45 @@ function render(){const M=cur();
   for(const s of ["L","R"]){if(mir&&s!==sel)continue;mirror(V[s],C[s],false);setVid(V[s],S[s])}
   if(mir){const o=oth(sel);stop(V[o]);mirror(V[sel],C[o],true)}
   O.L.className=mainSide==="L"?"ov":"tb";O.R.className=mainSide==="R"?"ov":"tb"}
+ const lv=lb.classList.contains("open")||lbOpening;liveIn(SCR.L,lv?shown("L"):null);liveIn(SCR.R,lv&&dualOn?shown("R"):null);
  if(rbg.dataset.id!==M.id){rbg.dataset.id=M.id;rbg.src=`${M.id}-bg.mp4`;rbg.play().catch(()=>{})}
  $("labL").textContent=shown("L").t;$("labR").textContent=shown("R").t;const lnl=(n,m)=>`<span class="lgf">${n} screen${m?" (main)":""}</span><span class="lgs">${n}${m?" (main)":""}</span>`;$("lnL").innerHTML=lnl("Left",mainSide==="L");$("lnR").innerHTML=lnl("Right",mainSide==="R");
  lb.querySelectorAll(".lab").forEach(l=>l.querySelector("em").textContent=l.dataset.v===sel?"Changing":TOUCH?"Tap to change":"Click to change");
  $("lbt2").textContent=dualOn&&!same?`${S.L.t}  ·  ${S.R.t}`:M.t;
  $("eyb").textContent=dualOn?(same?"Both screens":`${Cap(SIDE[sel])} screen`):"";
  $("lbt").textContent=M.t;
- $("lbby").innerHTML=`${e(M.s)} · art by <a href="https://x.com/${e(M.h)}">${e(M.a)} (@${e(M.h)})</a>${M.lk>=10?` · ${K(M.lk)} likes`:""}${saves(M)?` · ${SV(saves(M))} saves`:""}`;
- $("lbd").textContent=`${M.d} ${M.edit} Seamless 10-second loop, ${M.r}p, no sound.`;
+ $("lbby").innerHTML=`${e(M.s)} · art by <a href="https://x.com/${e(M.h)}">${e(M.a)} (@${e(M.h)})</a>${M.lk>=10?` · ${K(M.lk)} likes`:""}${saves(M)?` · ${SV(saves(M))} save${saves(M)===1?"":"s"}`:""}`;
+ $("lbd").textContent=`${M.d} ${M.edit}${M.live?"":` Seamless 10-second loop, ${M.r}p, no sound.`}`;
  const two=dualOn&&!same&&S.L!==S.R,O2=S[oth(sel)];
  $("sec2").innerHTML=!dualOn?"":same?"The same wallpaper is on both screens.":`${Cap(SIDE[oth(sel)])} screen: <b>${e(O2.t)}</b> · art by <a href="https://x.com/${e(O2.h)}" style="color:var(--pink)">${e(O2.a)}</a> · ${O2.r}p`;
  const paired=two&&pairs.some(p=>p[0]===S.L.id&&p[1]===S.R.id);
- $("lba").innerHTML=APP?appButtons(M,two):(two?dlA(S.L,"Download left")+dlA(S.R,"Download right",1)+`<button class="btn ghost" id="dlboth" type="button"><svg class="i"><use href="#dl"/></svg>Download both</button>`:dlA(M,`Download ${M.r}p MP4`)+(M.alt?`<button class="btn ghost" id="altv" type="button" aria-pressed="${!!ALT[M.id]}" title="${e(M.alt)}"><span>${ALT[M.id]?"Back to version 1":"Try version 2"}</span></button>`:""))
-  +(M.ws?`<a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${e(M.ws)}"><svg class="i"><use href="#steam"/></svg>Get it on Steam Workshop</a>`:`<span class="btn ghost" style="opacity:.55;cursor:default"><svg class="i"><use href="#steam"/></svg>Steam Workshop soon</span>`)
+ $("lba").innerHTML=APP?appButtons(M,two):(two?dlA(S.L,"Download left")+dlA(S.R,"Download right",1)+`<button class="btn ghost" id="dlboth" type="button"><svg class="i"><use href="#dl"/></svg>Download both</button>`:M.live?dlA(M,"Download")+`<a class="btn ghost" href="${e(M.id)}.mp4" download="${e(M.id)}.mp4"><svg class="i"><use href="#dl"/></svg>Just the video (MP4)</a>`:dlA(M,`Download ${M.r}p MP4`)+(M.alt?`<button class="btn ghost" id="altv" type="button" aria-pressed="${!!ALT[M.id]}" title="${e(M.alt)}"><span>${ALT[M.id]?"Back to version 1":"Try version 2"}</span></button>`:""))
+  +(M.live?"":M.ws?`<a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=${e(M.ws)}"><svg class="i"><use href="#steam"/></svg>Get it on Steam Workshop</a>`:`<span class="btn ghost" style="opacity:.55;cursor:default"><svg class="i"><use href="#steam"/></svg>Steam Workshop soon</span>`)
   +(two?`<button class="btn ghost" id="lbpair" type="button" aria-pressed="${paired}"><svg class="i"><use href="#star"/></svg><span>${paired?"Setup saved":"Save both as a setup"}</span></button>`:"")
-  +`<a class="btn ghost" href="https://daynejer.itch.io/anime-live-wallpapers"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S2 9.7 2 8zm0 9.6c.9.3 2 .3 3-.2 1 .6 2.4.7 3.5.2 1 .5 2.5.5 3.5 0 1.1.5 2.5.4 3.5-.2 1 .5 2.1.5 3 .2V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm6 2.4v4h4v-4z"/></svg>Also on itch.io</a>`
-  +`<button class="btn ghost" id="lbsv" type="button" data-sv="${e(M.id)}" aria-pressed="${saved.has(M.id)}"><svg class="i"><use href="#star"/></svg><span>${saved.has(M.id)?"Saved":two?`Save the ${SIDE[sel]} one`:"Save for later"}</span></button><small>Free for personal use</small>`;
+  +(M.live?"":`<a class="btn ghost" href="https://daynejer.itch.io/anime-live-wallpapers"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h16l2 5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S2 9.7 2 8zm0 9.6c.9.3 2 .3 3-.2 1 .6 2.4.7 3.5.2 1 .5 2.5.5 3.5 0 1.1.5 2.5.4 3.5-.2 1 .5 2.1.5 3 .2V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm6 2.4v4h4v-4z"/></svg>Also on itch.io</a>`)
+  +`<button class="btn ghost" id="lbsv" type="button" data-sv="${e(M.id)}" aria-pressed="${saved.has(M.id)}"><svg class="i"><use href="#star"/></svg><span>${saved.has(M.id)?"Saved":two?`Save the ${SIDE[sel]} one`:"Save for later"}</span></button><small>${M.live&&!APP?"Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.":"Free for personal use"}</small>`;
  $("lbsv").onclick=()=>{toggleSave(M.id);render()};
  $("altv")&&($("altv").onclick=()=>{ALT[M.id]=!ALT[M.id];try{localStorage.setItem("dj-alt",JSON.stringify(ALT))}catch(_){}render()});
- if(two){$("lbpair").onclick=()=>{savePair(S.L.id,S.R.id);render()};$("dlboth")&&($("dlboth").onclick=()=>[S.L,S.R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=`${vid(x)}.mp4`;a.download=vid(x)+".mp4";document.body.appendChild(a);a.click();a.remove()},i*700)))}
+ if(two){$("lbpair").onclick=()=>{savePair(S.L.id,S.R.id);render()};$("dlboth")&&($("dlboth").onclick=()=>[S.L,S.R].forEach((x,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=dlU(x);a.download=dlN(x);document.body.appendChild(a);a.click();a.remove()},i*700)))}
  stepBtn($("lbp"),qNb(M,-1),`Previous in ${Qlab}`);stepBtn($("lbn"),qNb(M,1),`Next in ${Qlab}`);
  const A=anc[sel].length?anc[sel]:[M,...similar(M)],onS=new Set(dualOn?[shown("L"),shown("R")]:[M]),DL=A.filter(o=>!onS.has(o)).slice(0,5);
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
- $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
+ $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}${o.live?'<span class="badge int">Interactive</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
  sync();renderPick();miniSync()}
 function setCur(w){if(!w)return;S[sel]=w;render();if(!dualOn)setHash(w.id)}
 /* a pick from More like this or the picker slots in right after the current one, so Previous takes you back */
 function pickCur(w){if(!w||w===cur())return;const i=Q.indexOf(w);if(i>-1)Q.splice(i,1);const j=Q.indexOf(cur());Q.splice(j<0?0:j+1,0,w);setCur(w)}
 /* picker for the selected screen */
 function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${o===S[sel]}" aria-label="Put ${e(o.t)} on the ${SIDE[sel]} screen"><span class="im" style="background-image:url(${e(o.id)}.jpg)"><video muted loop playsinline preload="none"></video>${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</span><span class="tt">${e(o.t)}<small>${e(o.a)}${o.lk>=10?" · ♥ "+K(o.lk):""}</small></span></button>`}
-let ppage=0;const pf={sc:new Set(),ch:new Set(),rs:new Set()};
+let ppage=0;const pf={ty:new Set(),sc:new Set(),ch:new Set(),rs:new Set()};
 function pfChips(el,arr,key){el.insertAdjacentHTML("beforeend",arr.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${e(l)}</button>`).join(""));
  el.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;const k=key==="rs"?+b.dataset.k:b.dataset.k;pf[key].has(k)?pf[key].delete(k):pf[key].add(k);b.setAttribute("aria-pressed",pf[key].has(k));ppage=0;renderPick()})}
-function renderPick(){if(!dualOn)return;const n=pf.sc.size+pf.ch.size+pf.rs.size;$("pfn").textContent=n?`(${n})`:"";
+function renderPick(){if(!dualOn)return;const n=pf.ty.size+pf.sc.size+pf.ch.size+pf.rs.size;$("pfn").textContent=n?`(${n})`:"";
  $("ptitle").textContent=same?"Pick a wallpaper for both screens":`Pick a wallpaper for the ${SIDE[sel]} screen`;
  $("pnote").textContent=same?"Turn off “Same on both” to give each screen its own.":`To change the ${SIDE[oth(sel)]} screen, ${TOUCH?"tap":"click"} it above.`;
  const sv=W.filter(o=>saved.has(o.id));
  $("pickS").innerHTML=`<div class="plab">★ Your saved wallpapers</div>`+(sv.length?`<div class="prow">${sv.map(tile).join("")}</div>`:`<p class="pnone">Nothing saved yet. Star a wallpaper and it shows up here.</p>`);
- const L=[...W].sort((a,b)=>b.lk-a.lk).filter(o=>(pq||!saved.has(o.id))&&(!pq||[o.t,o.s,o.a,o.h].join(" ").toLowerCase().includes(pq))&&(!pf.sc.size||[...pf.sc].every(k=>o.sc.includes(k)))&&(!pf.ch.size||pf.ch.has(o.ch))&&(!pf.rs.size||pf.rs.has(o.r)));
+ const L=[...W].sort((a,b)=>b.lk-a.lk).filter(o=>(pq||!saved.has(o.id))&&(!pq||[o.t,o.s,o.a,o.h].join(" ").toLowerCase().includes(pq))&&(!pf.ty.size||pf.ty.has(o.live?"live":"loop"))&&(!pf.sc.size||[...pf.sc].every(k=>o.sc.includes(k)))&&(!pf.ch.size||pf.ch.has(o.ch))&&(!pf.rs.size||pf.rs.has(o.r)));
  $("plabAll").textContent=sv.length&&!pq?"Everything else":"All wallpapers";
  const big=$("pick").classList.contains("large"),per=9,np=big?Math.ceil(L.length/per):1;ppage=Math.min(ppage,Math.max(0,np-1));
  const Vv=big?L.slice(ppage*per,ppage*per+per):L;
@@ -1145,9 +1173,9 @@ function openLb(id,o={}){if(!o.first&&!lb.classList.contains("open"))hPush();las
  Q=o.q||gQ();Qlab=o.ql||gLab();
  sel="L";same=false;S.L=o.L||w;S.R=o.R&&o.R!==S.L?o.R:nextDiff(S.L);if(o.dual)dualOn=true;anc={L:[S.L,...similar(S.L)],R:[S.R,...similar(S.R)]};
  [V.L,V.R,rbg].forEach(v=>v.dataset.id="");miniHid=false;ppage=0;
- backPause();render();lb.classList.add("open");requestAnimationFrame(()=>requestAnimationFrame(zLoad));document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus();setHash(S.L.id)}
+ backPause();lbOpening=true;render();lbOpening=false;lb.classList.add("open");requestAnimationFrame(()=>requestAnimationFrame(zLoad));document.body.style.overflow="hidden";lb.scrollTop=0;$("lbx").focus();setHash(S.L.id)}
 function setHash(id){try{history.replaceState(history.state,"",id?"#"+id:location.pathname+location.search)}catch(_){}}
-function closeLb(){zSave();setHash("");lb.classList.remove("open");miniOn=false;miniSync();mirror(V.L,C.R,false);mirror(V.R,C.L,false);[V.L,V.R,rbg].forEach(stop);document.body.style.overflow="";last&&last.focus({preventScroll:true});backResume();hPop()}
+function closeLb(){zSave();setHash("");lb.classList.remove("open");miniOn=false;liveOff(lb);miniSync();mirror(V.L,C.R,false);mirror(V.R,C.L,false);[V.L,V.R,rbg].forEach(stop);document.body.style.overflow="";last&&last.focus({preventScroll:true});backResume();hPop()}
 $("lbx").onclick=closeLb;
 const more=$("more");
 more.addEventListener("click",ev=>{const s=ev.target.closest("[data-sv]");if(s){toggleSave(s.dataset.sv);renderPick();return}const b=ev.target.closest(".card");if(b)pickCur(byId[b.dataset.id])});
@@ -1161,8 +1189,8 @@ let hovT=null;function hovStop(){if(!hovT)return;hovT.classList.remove("pl");con
 ["pick","pickS"].forEach(k=>{const el=$(k);el.addEventListener("pointerover",ev=>{const b=ev.target.closest("button[data-id]");if(!b||b===hovT)return;hovStop();hovT=b;const v=b.querySelector("video");if(!v.getAttribute("src"))v.src=`${b.dataset.id}-preview.mp4`;v.play().then(()=>b===hovT&&b.classList.add("pl")).catch(()=>{})});el.addEventListener("pointerleave",hovStop)});
 function pickSec(ev){const b=ev.target.closest("button[data-id]");if(b)pickCur(byId[b.dataset.id])}
 $("pick").addEventListener("click",pickSec);$("pickS").addEventListener("click",pickSec);
-pfChips($("pfS"),SC,"sc");pfChips($("pfC"),CH,"ch");pfChips($("pfR"),RS,"rs");
-$("pfx").onclick=()=>{["sc","ch","rs"].forEach(k=>pf[k].clear());$("pop").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));ppage=0;renderPick()};
+pfChips($("pfT"),[["loop","Loops"],["live","Interactive"]],"ty");pfChips($("pfS"),SC,"sc");pfChips($("pfC"),CH,"ch");pfChips($("pfR"),RS,"rs");
+$("pfx").onclick=()=>{["ty","sc","ch","rs"].forEach(k=>pf[k].clear());$("pop").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));ppage=0;renderPick()};
 $("pview").addEventListener("click",ev=>{const b=ev.target.closest("[data-v]");if(!b)return;$("pick").classList.toggle("large",b.dataset.v==="l");ppage=0;[...$("pview").children].forEach(x=>x.setAttribute("aria-pressed",x===b));renderPick()});
 $("pq").addEventListener("input",ev=>{pq=ev.target.value.trim().toLowerCase();ppage=0;renderPick()});
 function setIcons(on){icons=on;[$("scrL"),$("scrR"),fsv].forEach(x=>x.classList.toggle("noicons",!on));$("fi").setAttribute("aria-pressed",on);sync()}
@@ -1171,6 +1199,7 @@ function setIcons(on){icons=on;[$("scrL"),$("scrR"),fsv].forEach(x=>x.classList.
    as Previous / Next. Esc / Exit returns you to the view you came from with everything as you left it. */
 const fsv=$("fsv"),fv=$("fv"),FV={L:$("fvL"),R:$("fvR")},FC={L:$("fcL"),R:$("fcR")},FO={L:$("foL"),R:$("foR")};let fseq=[],fi_=0,fCtx="hero",fidle,fFrom=null;
 function fRender(){const dual=fCtx==="lb"&&dualOn;fsv.style.setProperty("--fb",`url(${(fCtx==="hero"?fseq[fi_]:cur()).id}.jpg)`);fsv.classList.toggle("dual",dual);fsv.classList.toggle("same",dual&&same);
+ const one=fsv.querySelector(".one"),two=s=>fsv.querySelector(`.two [data-s=${s}]`);fsv.classList.toggle("lv",!dual&&fCtx==="lb"&&!!cur().live);liveIn(one,!dual&&fCtx==="lb"?cur():null);["L","R"].forEach(s=>liveIn(two(s),dual?shown(s):null));
  if(fCtx==="hero"){const w=fseq[fi_];setVid(fv,w);$("ft").textContent=w.t;return}
  if(!dual){setVid(fv,cur());$("ft").textContent=cur().t;return}
  const mir=same||S.L===S.R;for(const s of ["L","R"]){if(mir&&s!==sel)continue;mirror(FV[s],FC[s],false);setVid(FV[s],S[s])}
@@ -1187,9 +1216,9 @@ $("fswap").addEventListener("click",()=>{if(!dualOn||same)return;const tL=FV.L.c
 $("fview").addEventListener("click",ev=>{const b=ev.target.closest("[data-f]");if(b)setFview(b.dataset.f)});
 $("fsel").addEventListener("click",ev=>{const b=ev.target.closest("[data-m]");if(b){mainSide=b.dataset.m;fRender();if(lb.classList.contains("open"))sync();wake()}});
 function openFs(list,i,ctx){gc("fullscreen/"+(ctx==="lb"&&dualOn?"dual":"single"));fFrom=document.activeElement;fCtx=ctx;if(ctx==="hero"){fseq=list;fi_=i}fsv.dataset.f="both";[fv,FV.L,FV.R].forEach(v=>v.dataset.id="");
- fsv.classList.remove("fill");$("ffillt").textContent="Phone view";if(ctx==="hero")hPush();fsv.classList.add("open");fRender();document.body.style.overflow="hidden";clearTimeout(ht);[...hv,V.L,V.R,rbg].forEach(v=>v.pause());[C.L,C.R].forEach(c=>mirror(V.L,c,false));miniSync();
+ fsv.classList.remove("fill");$("ffillt").textContent="Phone view";if(ctx==="hero")hPush();fsv.classList.add("open");liveOff(lb);fRender();document.body.style.overflow="hidden";clearTimeout(ht);[...hv,V.L,V.R,rbg].forEach(v=>v.pause());[C.L,C.R].forEach(c=>mirror(V.L,c,false));miniSync();
  if(fsv.requestFullscreen)fsv.requestFullscreen().then(()=>{if(TOUCH)turn("landscape")}).catch(()=>{});wake();$("fc").focus()}
-function closeFs(){if(!fsv.classList.contains("open"))return;fsv.classList.remove("open");mirror(FV.L,FC.R,false);mirror(FV.R,FC.L,false);[fv,FV.L,FV.R].forEach(stop);if(TOUCH)unturn();
+function closeFs(){if(!fsv.classList.contains("open"))return;fsv.classList.remove("open");mirror(FV.L,FC.R,false);mirror(FV.R,FC.L,false);[fv,FV.L,FV.R].forEach(stop);liveOff(fsv);if(TOUCH)unturn();
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  if(fCtx==="lb"){[V.L,V.R].forEach(v=>v.dataset.id="");render();rbg.play().catch(()=>{})}else{document.body.style.overflow="";show(hi);hPop()}
  fFrom&&fFrom.focus({preventScroll:true})}
@@ -1200,21 +1229,23 @@ $("ffill").onclick=()=>{const on=fsv.classList.toggle("fill");$("ffillt").textCo
 function wake(){fsv.classList.remove("idle");clearTimeout(fidle);fidle=setTimeout(()=>fsv.classList.add("idle"),2500)}
 /* swipe left / right for the next one */
 let swx=null;fsv.addEventListener("touchstart",ev=>{swx=ev.touches.length===1?[ev.touches[0].clientX,ev.touches[0].clientY]:null},{passive:true});
-fsv.addEventListener("touchend",ev=>{if(!swx||ev.target.closest(".fbar"))return;const t=ev.changedTouches[0],dx=t.clientX-swx[0],dy=t.clientY-swx[1];swx=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))fstep(dx<0?1:-1)},{passive:true});
+fsv.addEventListener("touchend",ev=>{if(!swx||fsv.classList.contains("lv")||ev.target.closest(".fbar"))return;const t=ev.changedTouches[0],dx=t.clientX-swx[0],dy=t.clientY-swx[1];swx=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))fstep(dx<0?1:-1)},{passive:true});
 fsv.addEventListener("pointermove",wake);fsv.addEventListener("click",wake);
 $("heroTry").onclick=()=>openFs(H.slice(hi).concat(H.slice(0,hi)),0,"hero");
 addEventListener("keydown",ev=>{
  if(fsv.classList.contains("open")){if(ev.key==="Escape")closeFs();if(ev.key==="ArrowLeft")fstep(-1);if(ev.key==="ArrowRight")fstep(1);if(ev.key.toLowerCase()==="i")$("fi").click();return}
  if(!lb.classList.contains("open")||ev.target.matches("input"))return;if(ev.key==="Escape")closeLb();if(ev.key==="ArrowLeft")setCur(qNb(cur(),-1));if(ev.key==="ArrowRight")setCur(qNb(cur(),1))});
 /* interactive wallpaper: a light video until someone asks for the real thing */
-{const bx=$("livebox"),LV={room:{ev:"roxy-interactive",pv:"roxy-interactive-preview.mp4",im:"roxy-interactive.jpg",pg:"roxy-live.html",zip:"roxy-interactive.zip",a:"aruhshura"},park:{ev:"roxy-park-interactive",pv:"roxy-park-interactive-preview.mp4",im:"roxy-park-interactive.jpg",pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",a:"ZowMH_AI"}};
+{const bx=$("livebox"),LV={room:{id:"roxy-up-close",ev:"roxy-interactive",pv:"roxy-interactive-preview.mp4",im:"roxy-interactive.jpg",pg:"roxy-live.html",zip:"roxy-interactive.zip",a:"aruhshura"},park:{id:"roxy-in-the-park",ev:"roxy-park-interactive",pv:"roxy-park-interactive-preview.mp4",im:"roxy-park-interactive.jpg",pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",a:"ZowMH_AI"}};
 const go=$("livego"),pk=$("livepick");let lk="room",lv=$("livev"),seen=false;
 const run=()=>{if(lv&&lv.isConnected&&!RM)seen?lv.play().catch(()=>{}):lv.pause()};
 if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(x=>{seen=x.isIntersecting;run()}),{threshold:.25}).observe(bx);
 function pick(k){if(!LV[k]||k===lk)return;lk=k;const d=LV[k];bx.querySelectorAll("iframe,video").forEach(x=>x.remove());
  lv=document.createElement("video");lv.id="livev";lv.muted=lv.loop=lv.playsInline=true;lv.preload="metadata";lv.poster=d.im;lv.src=d.pv;bx.prepend(lv);go.hidden=$("livego2").hidden=false;run();
  $("livedl").href=d.zip;$("livedl").download=d.zip.split("/").pop();$("livefs").href=d.pg;$("liveart").href="https://x.com/"+d.a;$("liveart").textContent="@"+d.a;
- pk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))}
+ $("livesv").dataset.sv=d.id;liveSv();pk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))}
+$("livesv").onclick=()=>toggleSave(LV[lk].id);
+$("livepg").onclick=()=>openLb(LV[lk].id,{q:W.filter(w=>w.live),ql:"interactive"});
 pk.onclick=e=>{const b=e.target.closest("button");if(b)pick(b.dataset.k)};
 go.onclick=()=>{const d=LV[lk],old=lv;gc("try/"+d.ev);const f=document.createElement("iframe");f.src=d.pg;f.allow="fullscreen";f.title="Interactive Roxy";bx.append(f);go.hidden=$("livego2").hidden=true;f.onload=()=>setTimeout(()=>old.remove(),1500)};
 $("livego2").onclick=()=>go.click();
@@ -1340,6 +1371,13 @@ Object.assign(TR["ko"],{"She follows your finger": "손가락을 따라 보는 �
 Object.assign(TR["es"],{"She follows your finger": "Sigue tu dedo con la mirada", "Drag your finger across the picture and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "Pasa el dedo por la imagen y los ojos de Roxy lo siguen. Si la dejas, mira alrededor por su cuenta.", "Every preview is live. Tap one to see it on a desktop, or press": "Todas las vistas previas están en movimiento. Toca una para verla en un escritorio, o pulsa", "Tap to change": "Toca para cambiar", "To change the left screen, tap it above.": "Para cambiar la pantalla izquierda, tócala arriba.", "To change the right screen, tap it above.": "Para cambiar la pantalla derecha, tócala arriba.", "Phone view": "Vista de móvil", "Whole picture": "Imagen completa"});
 Object.assign(TR["pt"],{"She follows your finger": "Ela segue seu dedo com o olhar", "Drag your finger across the picture and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "Passe o dedo pela imagem e os olhos da Roxy o seguem. Se você a deixar, ela olha em volta sozinha.", "Every preview is live. Tap one to see it on a desktop, or press": "Todas as prévias estão em movimento. Toque em uma para ver em uma área de trabalho, ou pressione", "Tap to change": "Toque para trocar", "To change the left screen, tap it above.": "Para trocar a tela esquerda, toque nela acima.", "To change the right screen, tap it above.": "Para trocar a tela direita, toque nela acima.", "Phone view": "Visão de celular", "Whole picture": "Imagem inteira"});
 Object.assign(TR["vi"],{"She follows your finger": "Cô ấy nhìn theo ngón tay bạn", "Drag your finger across the picture and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "Lướt ngón tay trên hình và mắt Roxy sẽ nhìn theo. Để yên thì cô ấy tự nhìn quanh.", "Every preview is live. Tap one to see it on a desktop, or press": "Mọi bản xem trước đều chuyển động. Chạm vào một hình để xem trên màn hình máy tính, hoặc nhấn", "Tap to change": "Chạm để đổi", "To change the left screen, tap it above.": "Để đổi màn hình trái, hãy chạm vào nó ở trên.", "To change the right screen, tap it above.": "Để đổi màn hình phải, hãy chạm vào nó ở trên.", "Phone view": "Xem kiểu điện thoại", "Whole picture": "Toàn bộ hình"});
+Object.assign(TR["ja"],{"All": "すべて", "Loops": "ループ", "Type": "種類", "Open its page": "このページを開く", "Just the video (MP4)": "動画だけ（MP4）", "Roxy, up close": "ロキシー（近くで）", "Roxy in the park": "公園のロキシー"});TR["ja"]._list=Object.assign({"interactive":"インタラクティブ"},TR["ja"]._list);
+Object.assign(TR["zh-Hans"],{"All": "全部", "Loops": "循环", "Type": "类型", "Open its page": "打开专属页面", "Just the video (MP4)": "只要视频 (MP4)", "Roxy, up close": "洛琪希：近景", "Roxy in the park": "公园里的洛琪希"});TR["zh-Hans"]._list=Object.assign({"interactive":"互动壁纸"},TR["zh-Hans"]._list);
+Object.assign(TR["zh-Hant"],{"All": "全部", "Loops": "循環", "Type": "類型", "Open its page": "開啟專屬頁面", "Just the video (MP4)": "只要影片 (MP4)", "Roxy, up close": "洛琪希：近景", "Roxy in the park": "公園裡的洛琪希"});TR["zh-Hant"]._list=Object.assign({"interactive":"互動桌布"},TR["zh-Hant"]._list);
+Object.assign(TR["ko"],{"All": "전체", "Loops": "루프", "Type": "종류", "Open its page": "전용 페이지 열기", "Just the video (MP4)": "영상만 (MP4)", "Roxy, up close": "록시, 가까이서", "Roxy in the park": "공원의 록시"});TR["ko"]._list=Object.assign({"interactive":"인터랙티브"},TR["ko"]._list);
+Object.assign(TR["es"],{"All": "Todos", "Loops": "Bucles", "Type": "Tipo", "Open its page": "Abrir su página", "Just the video (MP4)": "Solo el video (MP4)", "Roxy, up close": "Roxy, de cerca", "Roxy in the park": "Roxy en el parque"});TR["es"]._list=Object.assign({"interactive":"interactivos"},TR["es"]._list);
+Object.assign(TR["pt"],{"All": "Todos", "Loops": "Loops", "Type": "Tipo", "Open its page": "Abrir a página dela", "Just the video (MP4)": "Só o vídeo (MP4)", "Roxy, up close": "Roxy, de perto", "Roxy in the park": "Roxy no parque"});TR["pt"]._list=Object.assign({"interactive":"interativos"},TR["pt"]._list);
+Object.assign(TR["vi"],{"All": "Tất cả", "Loops": "Vòng lặp", "Type": "Loại", "Open its page": "Mở trang riêng", "Just the video (MP4)": "Chỉ video (MP4)", "Roxy, up close": "Roxy cận cảnh", "Roxy in the park": "Roxy trong công viên"});TR["vi"]._list=Object.assign({"interactive":"tương tác"},TR["vi"]._list);
 function trText(t){const D=TR[LANG];if(!D)return t;const k=t.trim();if(!k)return t;
  const pre=t.slice(0,t.indexOf(k)),post=t.slice(t.indexOf(k)+k.length);
  if(typeof D[k]==="string")return pre+D[k]+post;
@@ -1354,7 +1392,7 @@ function trText(t){const D=TR[LANG];if(!D)return t;const k=t.trim();if(!k)return
  const frag=Object.keys(D).filter(x=>x[0]!=="_"&&x.length>5&&typeof D[x]==="string"&&o.includes(x)).sort((a,b)=>b.length-a.length);
  for(const f of frag)o=o.split(f).join(D[f]);
  o=o.replace(/Seamless 10-second loop, (\d+)p, no sound\./,(_,r)=>D._loop(r)).replace(/\s*·?\s*art by$/,D._art.trimEnd()).replace(/^art by /,D._art.replace(/^ · /,"")).replace(/ · art by /g,D._art)
-  .replace(/(\S+) likes/g,(_,n)=>typeof D._likes==="function"?D._likes(n):`${D._likes} ${n}`).replace(/(\S+) saves/g,(_,n)=>typeof D._saves==="function"?D._saves(n):`${D._saves} ${n}`).replace(/^(Left|Right) screen: /,(_,s)=>D[s+" screen"]+(D._c||"："));
+  .replace(/(\S+) likes/g,(_,n)=>typeof D._likes==="function"?D._likes(n):`${D._likes} ${n}`).replace(/(\S+) saves?\b/g,(_,n)=>typeof D._saves==="function"?D._saves(n):`${D._saves} ${n}`).replace(/^(Left|Right) screen: /,(_,s)=>D[s+" screen"]+(D._c||"："));
  return pre+o+post}
 const ATTRS=["placeholder","title","aria-label","data-tip"];
 function trNode(root){if(!root||LANG==="en")return;
