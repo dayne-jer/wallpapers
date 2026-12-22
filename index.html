@@ -135,7 +135,7 @@ h1{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0 0 10px;font-weight
 <section class="live noapp" id="interactive"><div class="wrap">
   <div class="livebox" id="livebox"><video id="livev" src="roxy-interactive-preview.mp4" poster="roxy-interactive.jpg" muted loop playsinline preload="metadata"></video><button class="go" id="livego" type="button"><span class="btn">Try it here</span></button><button class="btn livex" id="livex" type="button"><svg class="i"><use href="#close"/></svg>Close</button></div>
   <div><span class="livetag">Interactive</span><h2>She watches your cursor</h2>
-  <div class="livepick" id="livepick" role="group" aria-label="Choose a scene"><button type="button" data-k="room" aria-pressed="true">Up close</button><button type="button" data-k="park" aria-pressed="false">In the park</button></div>
+  <div class="livepick" id="livepick" role="group" aria-label="Choose a scene"><button type="button" data-k="room" aria-pressed="true">Up close</button><button type="button" data-k="park" aria-pressed="false">In the park</button><button type="button" data-k="wheat" aria-pressed="false">In the wheat</button></div>
   <p class="sub">Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.</p>
   <div class="btns"><button class="btn" id="livego2" type="button">Try it here</button><a class="btn" id="livedl" href="roxy-interactive.zip" download="roxy-interactive.zip"><svg class="i"><use href="#dl"/></svg>Download</a><a class="btn ghost" id="livefs" href="roxy-live.html" target="_blank" rel="noopener">Open full screen</a><button class="btn ghost" id="livepg" type="button">Open its page</button><button class="btn ghost" id="livesv" type="button" data-sv="roxy-up-close" aria-pressed="false"><svg class="i"><use href="#star"/></svg><span>Save for later</span></button></div>
   <p class="small"><span>Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.</span> <span class="notr">Art: <a id="liveart" href="https://x.com/aruhshura" target="_blank" rel="noopener">@aruhshura</a></span></p></div>
@@ -705,7 +705,7 @@ footer a{color:var(--ink)}
  .live .btns{display:grid;grid-template-columns:1fr 1fr}
  #livego2{grid-column:1/-1;min-height:50px;font-size:16px}
  .live .btns:has(#livego2:not([hidden])) #livedl{background:var(--glass);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
- .livepick{display:flex}.livepick button{flex:1;padding:11px 10px}
+ .livepick{display:flex;gap:2px}.livepick button{flex:1 1 auto;padding:11px 8px;font-size:clamp(12px,3.75vw,14px)}
 }
 .livebox.big{position:fixed;inset:0;z-index:90;aspect-ratio:auto;border-radius:0;background:#000;display:grid;place-items:center}
 .livebox.big iframe,.livebox.big video{position:relative;grid-area:1/1;width:100%;height:100%}
@@ -837,7 +837,8 @@ const W=[
  {id:"koiko-four-seasons",t:"Four seasons window",s:"Original character",a:"Koiko",h:"Koikoai13",r:720,sc:["indoor","day"],ch:"original",d:"One window, four seasons: blossom, summer bamboo, autumn sunset and winter pines.",edit:"Widened to 16:9.",ws:"",bm:192,lk:393,n:6,fx:52},
  {id:"sakura-petals",t:"Yanami under the cherry blossoms",s:"Too Many Losing Heroines!",a:"anheneko",h:"anheneko",r:720,sc:["outdoor","day","closeup"],ch:"anime",d:"Petals drift past her face on a bright spring morning.",edit:"Widened to 16:9.",ws:"",bm:22,lk:43,n:6,fx:66},
  {id:"roxy-up-close",t:"Roxy, up close",s:"Mushoku Tensei",a:"Cass",h:"aruhshura",r:1080,sc:["indoor","day","closeup"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:50,live:{pg:"roxy-live.html",zip:"roxy-interactive.zip",ev:"roxy-interactive"}},
- {id:"roxy-in-the-park",t:"Roxy in the park",s:"Mushoku Tensei",a:"ZowMH",h:"ZowMH_AI",r:1080,sc:["outdoor","day"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:50,live:{pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",ev:"roxy-park-interactive"}}
+ {id:"roxy-in-the-park",t:"Roxy in the park",s:"Mushoku Tensei",a:"ZowMH",h:"ZowMH_AI",r:1080,sc:["outdoor","day"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:50,live:{pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",ev:"roxy-park-interactive"}},
+ {id:"roxy-in-the-wheat",t:"Roxy in the wheat field, interactive",s:"Mushoku Tensei",a:"Cass",h:"aruhshura",r:1080,sc:["outdoor","day"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:48,live:{pg:"roxy-wheat-live.html",zip:"roxy-wheat-interactive.zip",ev:"roxy-wheat-interactive"}}
 
 ];
 const SC=[["snow","Snow"],["night","Night"],["day","Daytime"],["indoor","Indoors"],["outdoor","Outdoors"],["closeup","Close-ups"]];
@@ -1236,7 +1237,7 @@ addEventListener("keydown",ev=>{
  if(fsv.classList.contains("open")){if(ev.key==="Escape")closeFs();if(ev.key==="ArrowLeft")fstep(-1);if(ev.key==="ArrowRight")fstep(1);if(ev.key.toLowerCase()==="i")$("fi").click();return}
  if(!lb.classList.contains("open")||ev.target.matches("input"))return;if(ev.key==="Escape")closeLb();if(ev.key==="ArrowLeft")setCur(qNb(cur(),-1));if(ev.key==="ArrowRight")setCur(qNb(cur(),1))});
 /* interactive wallpaper: a light video until someone asks for the real thing */
-{const bx=$("livebox"),LV={room:{id:"roxy-up-close",ev:"roxy-interactive",pv:"roxy-interactive-preview.mp4",im:"roxy-interactive.jpg",pg:"roxy-live.html",zip:"roxy-interactive.zip",a:"aruhshura"},park:{id:"roxy-in-the-park",ev:"roxy-park-interactive",pv:"roxy-park-interactive-preview.mp4",im:"roxy-park-interactive.jpg",pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",a:"ZowMH_AI"}};
+{const bx=$("livebox"),LV={room:{id:"roxy-up-close",ev:"roxy-interactive",pv:"roxy-interactive-preview.mp4",im:"roxy-interactive.jpg",pg:"roxy-live.html",zip:"roxy-interactive.zip",a:"aruhshura"},park:{id:"roxy-in-the-park",ev:"roxy-park-interactive",pv:"roxy-park-interactive-preview.mp4",im:"roxy-park-interactive.jpg",pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",a:"ZowMH_AI"},wheat:{id:"roxy-in-the-wheat",ev:"roxy-wheat-interactive",pv:"roxy-wheat-interactive-preview.mp4",im:"roxy-wheat-interactive.jpg",pg:"roxy-wheat-live.html",zip:"roxy-wheat-interactive.zip",a:"aruhshura"}};
 const go=$("livego"),pk=$("livepick");let lk="room",lv=$("livev"),seen=false;
 const run=()=>{if(lv&&lv.isConnected&&!RM)seen?lv.play().catch(()=>{}):lv.pause()};
 if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(x=>{seen=x.isIntersecting;run()}),{threshold:.25}).observe(bx);
@@ -1253,7 +1254,7 @@ $("livego2").onclick=()=>go.click();
 const big=on=>{if(bx.classList.contains("big")===on)return;bx.classList.toggle("big",on);document.body.style.overflow=on?"hidden":"";if(on){hPush();if(bx.requestFullscreen)bx.requestFullscreen().then(()=>turn("landscape")).catch(()=>{})}else{unturn();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});hPop()}};
 $("livex").onclick=()=>big(false);document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)big(false)});
 $("livefs").onclick=ev=>{gc("try/"+LV[lk].ev+"-full");if(!TOUCH)return;ev.preventDefault();if(!go.hidden)go.click();big(true)};
-const lh=()=>{if(location.hash==="#interactive-park"){pick("park");$("interactive").scrollIntoView()}};addEventListener("hashchange",lh);lh();setTimeout(()=>location.hash==="#interactive-park"&&$("interactive").scrollIntoView(),500)}
+const lk0=()=>(/^#interactive-(park|wheat)$/.exec(location.hash)||[])[1],lh=()=>{const k=lk0();if(k){pick(k);$("interactive").scrollIntoView()}};addEventListener("hashchange",lh);lh();setTimeout(()=>lk0()&&$("interactive").scrollIntoView(),500)}
 show(0);
 /* a link like .../wallpapers/#roxy-potion-shop opens that wallpaper straight away */
 function openFromHash(){const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&!(lb.classList.contains("open")&&cur()===byId[id]))openLb(id,{first:true,q:[...W].sort((a,b)=>b.lk-a.lk),ql:"most liked"})}
@@ -1378,6 +1379,13 @@ Object.assign(TR["ko"],{"All": "전체", "Loops": "루프", "Type": "종류", "O
 Object.assign(TR["es"],{"All": "Todos", "Loops": "Bucles", "Type": "Tipo", "Open its page": "Abrir su página", "Just the video (MP4)": "Solo el video (MP4)", "Roxy, up close": "Roxy, de cerca", "Roxy in the park": "Roxy en el parque"});TR["es"]._list=Object.assign({"interactive":"interactivos"},TR["es"]._list);
 Object.assign(TR["pt"],{"All": "Todos", "Loops": "Loops", "Type": "Tipo", "Open its page": "Abrir a página dela", "Just the video (MP4)": "Só o vídeo (MP4)", "Roxy, up close": "Roxy, de perto", "Roxy in the park": "Roxy no parque"});TR["pt"]._list=Object.assign({"interactive":"interativos"},TR["pt"]._list);
 Object.assign(TR["vi"],{"All": "Tất cả", "Loops": "Vòng lặp", "Type": "Loại", "Open its page": "Mở trang riêng", "Just the video (MP4)": "Chỉ video (MP4)", "Roxy, up close": "Roxy cận cảnh", "Roxy in the park": "Roxy trong công viên"});TR["vi"]._list=Object.assign({"interactive":"tương tác"},TR["vi"]._list);
+Object.assign(TR["ja"],{"In the wheat": "麦畑で", "Roxy in the wheat field, interactive": "麦畑のロキシー（インタラクティブ）"});
+Object.assign(TR["zh-Hans"],{"In the wheat": "在麦田", "Roxy in the wheat field, interactive": "麦田里的洛琪希（互动）"});
+Object.assign(TR["zh-Hant"],{"In the wheat": "在麥田", "Roxy in the wheat field, interactive": "麥田裡的洛琪希（互動）"});
+Object.assign(TR["ko"],{"In the wheat": "밀밭에서", "Roxy in the wheat field, interactive": "밀밭의 록시 (인터랙티브)"});
+Object.assign(TR["es"],{"In the wheat": "En el trigal", "Roxy in the wheat field, interactive": "Roxy en el campo de trigo, interactiva"});
+Object.assign(TR["pt"],{"In the wheat": "No trigal", "Roxy in the wheat field, interactive": "Roxy no campo de trigo, interativa"});
+Object.assign(TR["vi"],{"In the wheat": "Trên đồng lúa", "Roxy in the wheat field, interactive": "Roxy giữa cánh đồng lúa mì, tương tác"});
 function trText(t){const D=TR[LANG];if(!D)return t;const k=t.trim();if(!k)return t;
  const pre=t.slice(0,t.indexOf(k)),post=t.slice(t.indexOf(k)+k.length);
  if(typeof D[k]==="string")return pre+D[k]+post;
