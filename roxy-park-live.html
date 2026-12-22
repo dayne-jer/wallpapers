@@ -20,7 +20,7 @@ const st={mx:0,my:0,on:-99,gx:0,gy:0,vx:0,vy:0,blink:-1,next:2.4,last:-9,dbl:fal
 const rnd=Math.random,clamp=(x,a,q)=>Math.min(q,Math.max(a,x)),ez=x=>x*x*(3-2*x);
 function mouse(x,y){st.mx=(x-ox)/S-CX;st.my=(y-oy)/S-CY;st.on=st.t}
 addEventListener('pointermove',e=>mouse(e.clientX,e.clientY));addEventListener('mousemove',e=>mouse(e.clientX,e.clientY));
-addEventListener('touchmove',e=>mouse(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+addEventListener('touchmove',e=>mouse(e.touches[0].clientX,e.touches[0].clientY),{passive:true});addEventListener('touchstart',e=>mouse(e.touches[0].clientX,e.touches[0].clientY),{passive:true});document.documentElement.style.touchAction=self===top?'none':'pan-y';
 function target(){let X=st.mx,Y=st.my;if(st.t-st.on>3.5){if(st.t>st.wn){st.wn=st.t+1.8+rnd()*2.8;if(rnd()<.5)st.wx=st.wy=0;else{st.wx=(rnd()-.5)*1500;st.wy=(rnd()-.5)*700}}X=st.wx;Y=st.wy}
  const n=Math.hypot(X,Y)||1,f=1-Math.exp(-n/240),x=X/n*f,y=Y/n*f;
  // travel in texture px: further towards her nose side than the outer corner
