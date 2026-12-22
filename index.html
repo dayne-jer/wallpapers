@@ -684,7 +684,7 @@ const nav=$("nav");addEventListener("scroll",()=>nav.classList.toggle("solid",sc
 const H=W.filter(w=>w.hero).sort((a,b)=>a.hero-b.hero);let hi=0,ht;
 $("vids").innerHTML=H.map((w,i)=>`<video src="${e(w.id)}.mp4" poster="${e(w.id)}.jpg" muted loop playsinline preload="${i?'none':'auto'}" ${i?'':'class="on" autoplay'}></video>`).join("");
 const hv=[...$("vids").children];
-$("reel").innerHTML=H.map((w,i)=>`<button role="tab" aria-label="${e(w.t)}" style="background-image:url(media/${e(w.id)}.jpg)" data-i="${i}"><span></span></button>`).join("");
+$("reel").innerHTML=H.map((w,i)=>`<button role="tab" aria-label="${e(w.t)}" style="background-image:url(${e(w.id)}.jpg)" data-i="${i}"><span></span></button>`).join("");
 const rb=[...$("reel").children];
 function show(i){hi=(i+H.length)%H.length;const w=H[hi];window._heroT=performance.now();
  hv.forEach((v,j)=>{if(j===hi){v.preload="auto";v.currentTime=0;v.play().catch(()=>{});v.classList.add("on")}else{v.classList.remove("on");setTimeout(()=>{if(!v.classList.contains("on"))v.pause()},1300)}});
@@ -748,7 +748,7 @@ function draw(){const L=list();const n=nf();$("gfn").textContent=n?`(${n})`:"";
  const act=[...st.sc,...st.ch,...st.rs].map(k=>LAB[k]);if(st.q)act.unshift(`“${st.q}”`);
  $("rc").textContent=`${L.length} of ${W.length} wallpapers`+(act.length?` · ${act.join(", ")}`:"");$("clr").hidden=!act.length&&!st.sv;
  $("grid").innerHTML=L.length?L.map(w=>`<div class="card" role="button" tabindex="0" data-id="${e(w.id)}" aria-label="Preview ${e(w.t)}">
-<div class="m" style="background-image:url(media/${e(w.id)}.jpg)"><video muted loop playsinline autoplay preload="metadata" data-src="${e(w.id)}-preview.mp4"></video><div class="tagz">${w.n===newest?'<span class="badge new">New</span>':''}<span class="badge ${w.r===1080?"hd":""}">${w.r}p</span></div><span class="see">Preview on desktop</span></div>
+<div class="m" style="background-image:url(${e(w.id)}.jpg)"><video muted loop playsinline autoplay preload="metadata" data-src="${e(w.id)}-preview.mp4"></video><div class="tagz">${w.n===newest?'<span class="badge new">New</span>':''}<span class="badge ${w.r===1080?"hd":""}">${w.r}p</span></div><span class="see">Preview on desktop</span></div>
 <div class="t"><div><h3>${e(w.t)}</h3><p><span class="se" title="${e(w.s)}">${e(w.s)}</span><span class="by"><b>${e(w.a)}</b>${w.lk>=10?` · <span class="likes"><svg><use href="#heart"/></svg>${K(w.lk)}</span>`:""}</span></p></div><div class="cbt">${dz(w)}${star(w)}</div></div></div>`).join(""):`<p class="empty">${st.sv&&!saved.size?"Nothing saved yet. Tap the ☆ next to any wallpaper's title to keep it here.":"Nothing matches that yet. Try fewer filters."}<br><button class="btn ghost" type="button" style="margin-top:14px" onclick="document.getElementById('clr').click()">${st.sv?"Back to all wallpapers":"Clear filters"}</button></p>`;
  $("grid").querySelectorAll("video").forEach(v=>io.observe(v));}
 draw();
@@ -761,13 +761,13 @@ $("svback").onclick=()=>setSaved(false);$("navAll").addEventListener("click",()=
 document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.addEventListener("click",()=>{if(st.sv)setSaved(false)}));
 function svDualBtn(){$("svdual").hidden=saved.size<2}
 $("svdual").onclick=()=>{const S=[...saved].map(i=>byId[i]).filter(Boolean);if(S.length<2)return;T.L=S[0].id;T.R=S[1].id;T.sel="L";T.mode="open";renderTray();$("tray").scrollIntoView({block:"nearest"})};
-function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(media/${e(a.id)}.jpg)"><video src="${e(a.id)}-preview.mp4" muted loop playsinline autoplay></video></i><i style="background-image:url(media/${e(b.id)}.jpg)"><video src="${e(b.id)}-preview.mp4" muted loop playsinline autoplay></video></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
+function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(${e(a.id)}.jpg)"><video src="${e(a.id)}-preview.mp4" muted loop playsinline autoplay></video></i><i style="background-image:url(${e(b.id)}.jpg)"><video src="${e(b.id)}-preview.mp4" muted loop playsinline autoplay></video></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
 $("pairs").addEventListener("click",ev=>{const x=ev.target.closest("[data-px]");if(x){pairs.splice(+x.dataset.px,1);persist();renderPairs();renderTray();return}const p=ev.target.closest("[data-pi]");if(p){const [a,b]=pairs[+p.dataset.pi];openLb(a,{L:byId[a],R:byId[b],dual:true})}});
 /* dual setup bar: two slots, Left and Right */
 function trayToggle(id){const s=trayS(id);if(s){T[s]=null;T.sel=s}else{const tgt=!T[T.sel]?T.sel:!T.L?"L":!T.R?"R":T.sel;T[tgt]=id;T.sel=tgt==="L"?"R":"L"}T.mode="open";renderTray()}
 function renderTray(){const has=!!(T.L||T.R),n=[T.L,T.R].filter(Boolean).length;$("tray").hidden=T.mode!=="open";$("tstrip").hidden=T.mode!=="mini";$("tpn").textContent=n?`(${n})`:"";
  ["L","R"].forEach(s=>{const el=document.querySelector(`.tslot[data-tside=${s}]`),id=T[s];el.classList.toggle("on",T.sel===s);el.classList.toggle("full",!!id);
-  if(el.dataset.id!==(id||"")){el.dataset.id=id||"";el.innerHTML=id?`<span class="tv" style="background-image:url(media/${e(id)}.jpg)"><video src="${e(id)}-preview.mp4" muted loop playsinline autoplay></video></span><span class="tx"><small></small><b>${e(byId[id].t)}</b></span><span class="trm" data-rm="${s}" role="button" aria-label="Remove">✕</span>`:`<span class="tv">+</span><span class="tx"><small></small><b class="dim">Empty</b></span>`}
+  if(el.dataset.id!==(id||"")){el.dataset.id=id||"";el.innerHTML=id?`<span class="tv" style="background-image:url(${e(id)}.jpg)"><video src="${e(id)}-preview.mp4" muted loop playsinline autoplay></video></span><span class="tx"><small></small><b>${e(byId[id].t)}</b></span><span class="trm" data-rm="${s}" role="button" aria-label="Remove">✕</span>`:`<span class="tv">+</span><span class="tx"><small></small><b class="dim">Empty</b></span>`}
   el.querySelector("small").textContent=(s==="L"?"Left screen":"Right screen")+(T.sel===s?" · next pick":"")});
  $("topen").disabled=!has;$("tsave").disabled=!(T.L&&T.R);$("tswp").disabled=!has;$("tsave").querySelector("span").textContent=T.L&&T.R&&pairs.some(p=>p[0]===T.L&&p[1]===T.R)?"Setup saved":"Save setup";
  SS("dj-tray",T);document.querySelectorAll("[data-dz]").forEach(b=>{const s=trayS(b.dataset.dz);b.setAttribute("aria-pressed",!!s);b.querySelector("em").textContent=s;b.dataset.tip=dzTip(s)})}
@@ -862,7 +862,7 @@ $("zoomP").addEventListener("click",ev=>{ev.stopPropagation();zStep(1)});$("zoom
 room.addEventListener("dragstart",ev=>ev.preventDefault());
 
 function roomMenu(){$("roomm").innerHTML=[`<button type="button" role="menuitemradio" data-r="off" aria-checked="${roomId==="off"}"><i></i><span>No room</span><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></button>`]
- .concat(ROOMS.map(r=>`<button type="button" role="menuitemradio" data-r="${r.id}" aria-checked="${roomId===r.id}"><i style="background-image:url(media/${((dualOn?r.dual:r.single)||r.dual||r.single).f})"></i><span>${r.name}</span><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></button>`)).join("")}
+ .concat(ROOMS.map(r=>`<button type="button" role="menuitemradio" data-r="${r.id}" aria-checked="${roomId===r.id}"><i style="background-image:url(${((dualOn?r.dual:r.single)||r.dual||r.single).f})"></i><span>${r.name}</span><svg viewBox="0 0 24 24"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></button>`)).join("")}
 $("roomb").addEventListener("click",ev=>{ev.stopPropagation();const m=$("roomm"),o=m.hidden;roomMenu();m.hidden=!o;$("roomb").setAttribute("aria-expanded",o)});
 $("roomm").addEventListener("click",ev=>{ev.stopPropagation();const b=ev.target.closest("[data-r]");if(!b)return;roomId=b.dataset.r;try{localStorage.setItem("dj-room",roomId)}catch(_){}
  gc("room/"+roomId);$("roomm").hidden=true;$("roomb").setAttribute("aria-expanded",false);layoutRoom()});
@@ -884,7 +884,7 @@ function mirror(src,cv,on){const box=cv.parentElement;box.classList.toggle("mirr
   if(src.readyState>1)x.drawImage(src,0,0,w,h)}mirrors.set(cv,requestAnimationFrame(loop))};loop()}
 function qNb(w,d){const n=Q.length,skip=dualOn&&!same?S[oth(sel)]:null;let j=Q.indexOf(w);if(j<0)j=d>0?-1:n;for(let k=0;k<n;k++){j=(j+d+n)%n;if(Q[j]!==skip||n<3)return Q[j]}return Q[0]}
 function nextDiff(w){const x=qNb(w,1);return x&&x!==w?x:similar(w)[0]}
-function stepBtn(el,w,lab){el.innerHTML=`<i style="background-image:url(media/${e(w.id)}.jpg)"></i><span><small>${lab}</small><b>${e(w.t)}</b></span>`;el.setAttribute("aria-label",`${lab}: ${w.t}${dualOn?` (${SIDE[sel]} screen)`:""}`)}
+function stepBtn(el,w,lab){el.innerHTML=`<i style="background-image:url(${e(w.id)}.jpg)"></i><span><small>${lab}</small><b>${e(w.t)}</b></span>`;el.setAttribute("aria-label",`${lab}: ${w.t}${dualOn?` (${SIDE[sel]} screen)`:""}`)}
 function dlA(w,lab,ghost){return `<a class="btn${ghost?" ghost":""}" href="${e(vid(w))}.mp4" download="${e(vid(w))}.mp4"><svg class="i"><use href="#dl"/></svg>${lab}</a>`}
 function sync(){
  lb.querySelectorAll("[data-act=mode]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="2")===dualOn));
@@ -923,13 +923,13 @@ function render(){const M=cur();
  stepBtn($("lbp"),qNb(M,-1),`Previous in ${Qlab}`);stepBtn($("lbn"),qNb(M,1),`Next in ${Qlab}`);
  const A=anc[sel].length?anc[sel]:[M,...similar(M)],onS=new Set(dualOn?[shown("L"),shown("R")]:[M]),DL=A.filter(o=>!onS.has(o)).slice(0,5);
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
- $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(media/${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
+ $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
  sync();renderPick();miniSync()}
 function setCur(w){if(!w)return;S[sel]=w;render();if(!dualOn)setHash(w.id)}
 /* a pick from More like this or the picker slots in right after the current one, so Previous takes you back */
 function pickCur(w){if(!w||w===cur())return;const i=Q.indexOf(w);if(i>-1)Q.splice(i,1);const j=Q.indexOf(cur());Q.splice(j<0?0:j+1,0,w);setCur(w)}
 /* picker for the selected screen */
-function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${o===S[sel]}" aria-label="Put ${e(o.t)} on the ${SIDE[sel]} screen"><span class="im" style="background-image:url(media/${e(o.id)}.jpg)"><video muted loop playsinline preload="none"></video>${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</span><span class="tt">${e(o.t)}<small>${e(o.a)}${o.lk>=10?" · ♥ "+K(o.lk):""}</small></span></button>`}
+function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${o===S[sel]}" aria-label="Put ${e(o.t)} on the ${SIDE[sel]} screen"><span class="im" style="background-image:url(${e(o.id)}.jpg)"><video muted loop playsinline preload="none"></video>${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</span><span class="tt">${e(o.t)}<small>${e(o.a)}${o.lk>=10?" · ♥ "+K(o.lk):""}</small></span></button>`}
 let ppage=0;const pf={sc:new Set(),ch:new Set(),rs:new Set()};
 function pfChips(el,arr,key){el.insertAdjacentHTML("beforeend",arr.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${e(l)}</button>`).join(""));
  el.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;const k=key==="rs"?+b.dataset.k:b.dataset.k;pf[key].has(k)?pf[key].delete(k):pf[key].add(k);b.setAttribute("aria-pressed",pf[key].has(k));ppage=0;renderPick()})}
