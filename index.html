@@ -828,13 +828,13 @@ const W=[
  {id:"firefly-summer-meadow",t:"Firefly in the summer meadow",s:"Honkai: Star Rail",a:"Triangleless",h:"Triangleless",r:1080,sc:["day","outdoor"],ch:"game",d:"Dandelion seeds drift past as the summer wind lifts her hair and straw hat.",edit:"Widened to 16:9; hair ornaments and headband removed, eyes made blue; upscaled to 4K.",ws:"",bm:0,lk:0,n:11,fx:50},
  {id:"galbrena-vending",t:"Galbrena at the vending machine",s:"Wuthering Waves",a:"Aska",h:"SLOTH303",r:1080,sc:["snow","night","outdoor"],ch:"game",d:"Snow falls on a night platform while steam curls from her can and the vending machine hums.",edit:"Widened to 16:9.",ws:"3859442213",bm:22,lk:62,hero:2,n:10,fx:38},
  {id:"aoko-snow-balcony",t:"Aoko on a snowy balcony",s:"Witch on the Holy Night (Mahoyo)",a:"angerman",h:"an_ger_man_sub",r:1080,sc:["snow","night","outdoor"],ch:"anime",d:"Fine snow drifts past a lit mansion as her hair moves in the wind.",edit:"Reframed to 16:9.",ws:"3859423079",bm:3,lk:15,hero:4,n:10,fx:42},
- {id:"silver-palace",t:"Rose dress in the silver palace",s:"Original character",a:"jai chen",h:"jaichen8",r:1080,sc:["indoor","day"],ch:"original",d:"A girl in a black and red rose dress turns through a pale, sunlit palace hall.",edit:"No edits.",ws:"3859458346",bm:424,lk:815,hero:3,n:9,fx:50},
+ {id:"silver-palace",t:"Red Rose in the silver palace",s:"Silver Palace",a:"jai chen",h:"jaichen8",r:1080,sc:["indoor","day"],ch:"game",d:"A girl in a black and red rose dress turns through a pale, sunlit palace hall.",edit:"No edits.",ws:"3859458346",bm:424,lk:815,hero:3,n:9,fx:50},
  {id:"eunhwa-tactical",t:"Eunhwa, tactical",s:"Goddess of Victory: NIKKE",a:"HaToMi",h:"HaToMi_NIKKE",r:720,sc:["closeup"],ch:"game",d:"A close portrait with feathers drifting through the frame.",edit:"Only the TACTICAL text removed.",ws:"",bm:9,lk:10,n:9,fx:80},
  {id:"roxy-potion-shop",t:"Roxy in the potion shop",s:"Mushoku Tensei",a:"jai chen",h:"jaichen8",r:1080,sc:["indoor","day"],ch:"anime",d:"Afternoon light through the shop window, bottles glinting on the sill.",edit:"Widened to 16:9.",ws:"3859415538",bm:915,lk:1682,hero:1,n:8,fx:38},
  {id:"seaside-dusk",t:"Seaside at dusk",s:"Violet Evergarden",a:"Ash",h:"wsrncmrmmp",r:1080,sc:["outdoor","day"],ch:"anime",d:"Wind off the water, a ship on the horizon, the sky going pink.",edit:"Hair and coat adjusted, widened to 16:9.",ws:"",bm:3,lk:10,hero:5,n:8,fx:60},
  {id:"yukino-station",t:"Yukino on the platform",s:"Oregairu",a:"nebulucia",h:"nebulucia",r:720,sc:["outdoor","day"],ch:"anime",d:"A train idles at the platform while she waits with her headphones on.",edit:"Text removed, widened to 16:9.",ws:"",bm:2,lk:18,n:7,fx:56},
  {id:"snow-veranda",t:"Yanami on a snowy veranda",s:"Too Many Losing Heroines!",a:"anheneko",h:"anheneko",r:720,sc:["snow","outdoor","day"],ch:"anime",d:"Snow glitters over a stone lantern while tea steams beside her.",edit:"Widened to 16:9.",ws:"",bm:0,lk:3,n:7,fx:62},
- {id:"koiko-four-seasons",t:"Four seasons window",s:"Original character",a:"Koiko",h:"Koikoai13",r:720,sc:["indoor","day"],ch:"original",d:"One window, four seasons: blossom, summer bamboo, autumn sunset and winter pines.",edit:"Widened to 16:9.",ws:"",bm:192,lk:393,n:6,fx:52},
+ {id:"koiko-four-seasons",t:"Yachiyo at the four seasons window",s:"Cosmic Princess Kaguya!",a:"Koiko",h:"Koikoai13",r:1080,sc:["indoor","day"],ch:"anime",d:"One window, four seasons: blossom, summer bamboo, autumn sunset and winter pines.",edit:"Widened to 16:9.",ws:"",bm:192,lk:393,n:6,fx:52},
  {id:"sakura-petals",t:"Yanami under the cherry blossoms",s:"Too Many Losing Heroines!",a:"anheneko",h:"anheneko",r:720,sc:["outdoor","day","closeup"],ch:"anime",d:"Petals drift past her face on a bright spring morning.",edit:"Widened to 16:9.",ws:"",bm:22,lk:43,n:6,fx:66},
  {id:"roxy-up-close",t:"Roxy, up close",s:"Mushoku Tensei",a:"Cass",h:"aruhshura",r:1080,sc:["indoor","day","closeup"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:50,live:{pg:"roxy-live.html",zip:"roxy-interactive.zip",ev:"roxy-interactive"}},
  {id:"roxy-in-the-park",t:"Roxy in the park",s:"Mushoku Tensei",a:"ZowMH",h:"ZowMH_AI",r:1080,sc:["outdoor","day"],ch:"anime",d:LIVED,edit:"Widened to 16:9.",ws:"",bm:0,lk:0,n:13,fx:50,live:{pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",ev:"roxy-park-interactive"}},
@@ -842,7 +842,7 @@ const W=[
 
 ];
 const SC=[["snow","Snow"],["night","Night"],["day","Daytime"],["indoor","Indoors"],["outdoor","Outdoors"],["closeup","Close-ups"]];
-const CH=[["anime","Anime characters"],["game","Game characters"],["original","Original characters"]];
+const CH=[["anime","Anime characters"],["game","Game characters"],["original","Original characters"]].filter(c=>W.some(w=>w.ch===c[0]));
 const RS=[[1080,"1080p"],[720,"720p"]];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
@@ -1386,6 +1386,13 @@ Object.assign(TR["ko"],{"In the wheat": "밀밭에서", "Roxy in the wheat field
 Object.assign(TR["es"],{"In the wheat": "En el trigal", "Roxy in the wheat field, interactive": "Roxy en el campo de trigo, interactiva"});
 Object.assign(TR["pt"],{"In the wheat": "No trigal", "Roxy in the wheat field, interactive": "Roxy no campo de trigo, interativa"});
 Object.assign(TR["vi"],{"In the wheat": "Trên đồng lúa", "Roxy in the wheat field, interactive": "Roxy giữa cánh đồng lúa mì, tương tác"});
+Object.assign(TR["ja"],{"Red Rose in the silver palace": "白銀の宮殿のレッドローズ", "Silver Palace": "シルバーパレス", "Yachiyo at the four seasons window": "四季の窓とヤチヨ", "Cosmic Princess Kaguya!": "超かぐや姫！"});
+Object.assign(TR["zh-Hans"],{"Red Rose in the silver palace": "白银宫殿中的红玫瑰", "Silver Palace": "白银之城", "Yachiyo at the four seasons window": "四季之窗与八千代", "Cosmic Princess Kaguya!": "超时空辉夜姬！"});
+Object.assign(TR["zh-Hant"],{"Red Rose in the silver palace": "銀白宮殿中的紅玫瑰", "Silver Palace": "白銀之城", "Yachiyo at the four seasons window": "四季之窗與八千代", "Cosmic Princess Kaguya!": "超時空輝耀姬！"});
+Object.assign(TR["ko"],{"Red Rose in the silver palace": "은빛 궁전의 레드 로즈", "Silver Palace": "실버 팰리스", "Yachiyo at the four seasons window": "사계절 창가의 야치요", "Cosmic Princess Kaguya!": "초(超) 가구야 공주!"});
+Object.assign(TR["es"],{"Red Rose in the silver palace": "Red Rose en el palacio plateado", "Silver Palace": "Silver Palace", "Yachiyo at the four seasons window": "Yachiyo ante la ventana de las cuatro estaciones", "Cosmic Princess Kaguya!": "La princesa Kaguya del cosmos"});
+Object.assign(TR["pt"],{"Red Rose in the silver palace": "Red Rose no palácio prateado", "Silver Palace": "Silver Palace", "Yachiyo at the four seasons window": "Yachiyo na janela das quatro estações", "Cosmic Princess Kaguya!": "Cosmic Princess Kaguya!"});
+Object.assign(TR["vi"],{"Red Rose in the silver palace": "Red Rose trong cung điện bạc", "Silver Palace": "Silver Palace", "Yachiyo at the four seasons window": "Yachiyo bên ô cửa bốn mùa", "Cosmic Princess Kaguya!": "Cosmic Princess Kaguya!"});
 function trText(t){const D=TR[LANG];if(!D)return t;const k=t.trim();if(!k)return t;
  const pre=t.slice(0,t.indexOf(k)),post=t.slice(t.indexOf(k)+k.length);
  if(typeof D[k]==="string")return pre+D[k]+post;
