@@ -121,6 +121,25 @@ h1{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0 0 10px;font-weight
 </div></section>
 
 <style>
+.live{padding-block:clamp(44px,6vw,84px);border-bottom:1px solid var(--line)}
+.live .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);align-items:center}
+@media(max-width:900px){.live .wrap{grid-template-columns:minmax(0,1fr)}}
+.livebox{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#1a120e;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.livebox video,.livebox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.livebox .go{position:absolute;inset:0;width:100%;border:0;background:rgba(7,11,26,.12);cursor:pointer;display:grid;place-items:end center;padding:0 0 clamp(18px,5%,44px);transition:background .2s}
+.livebox .go:hover{background:rgba(7,11,26,.3)}
+.livetag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--pink);color:#1d0812;font-weight:900;font-size:13px;margin-bottom:14px}
+.live .btns{margin-top:20px}.live .small{color:var(--mute);font-size:14px;margin:16px 0 0}.live .small a{color:var(--ink)}
+</style>
+<section class="live noapp" id="interactive"><div class="wrap">
+  <div class="livebox" id="livebox"><video id="livev" src="roxy-interactive-preview.mp4" poster="roxy-interactive.jpg" muted loop playsinline preload="metadata"></video><button class="go" id="livego" type="button"><span class="btn">Try it here</span></button></div>
+  <div><span class="livetag">Interactive</span><h2>She watches your cursor</h2>
+  <p class="sub">Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.</p>
+  <div class="btns"><a class="btn" id="livedl" href="roxy-interactive.zip" download="roxy-interactive.zip"><svg class="i"><use href="#dl"/></svg>Download</a><a class="btn ghost" id="livefs" href="roxy-live.html" target="_blank" rel="noopener">Open full screen</a></div>
+  <p class="small"><span>Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.</span> <span class="notr">Art: <a href="https://x.com/aruhshura" target="_blank" rel="noopener">@aruhshura</a></span></p></div>
+</div></section>
+
+<style>
 #gallery{padding-block:clamp(48px,7vw,96px)}
 h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:0;font-weight:900}
 .sub{color:var(--mute);margin:8px 0 0;max-width:62ch}
@@ -1026,6 +1045,11 @@ $("heroTry").onclick=()=>openFs(H.slice(hi).concat(H.slice(0,hi)),0,"hero");
 addEventListener("keydown",ev=>{
  if(fsv.classList.contains("open")){if(ev.key==="Escape")closeFs();if(ev.key==="ArrowLeft")fstep(-1);if(ev.key==="ArrowRight")fstep(1);if(ev.key.toLowerCase()==="i")$("fi").click();return}
  if(!lb.classList.contains("open")||ev.target.matches("input"))return;if(ev.key==="Escape")closeLb();if(ev.key==="ArrowLeft")setCur(qNb(cur(),-1));if(ev.key==="ArrowRight")setCur(qNb(cur(),1))});
+/* interactive wallpaper: a light video until someone asks for the real thing */
+{const bx=$("livebox"),lv=$("livev"),go=$("livego");
+if(!RM&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(x=>{if(!lv.isConnected)return;x.isIntersecting?lv.play().catch(()=>{}):lv.pause()}),{threshold:.25}).observe(bx);
+go.onclick=()=>{gc("try/roxy-interactive");const f=document.createElement("iframe");f.src="roxy-live.html";f.allow="fullscreen";f.title="Interactive Roxy";bx.append(f);go.remove();f.onload=()=>setTimeout(()=>lv.remove(),1500)};
+$("livefs").onclick=()=>gc("try/roxy-interactive-full")}
 show(0);
 /* a link like .../wallpapers/#roxy-potion-shop opens that wallpaper straight away */
 function openFromHash(){const id=decodeURIComponent(location.hash.slice(1));if(byId[id]&&!(lb.classList.contains("open")&&cur()===byId[id]))openLb(id,{q:[...W].sort((a,b)=>b.lk-a.lk),ql:"most liked"})}
@@ -1134,6 +1158,7 @@ Object.assign(TR.ja,{"Yanami under the cherry blossoms":"桜の下の八奈見",
 Object.assign(TR.ja,{"Roxy in the wheat field":"麦畑のロキシー","A warm breeze rolls through the golden wheat while her braids and ribbons swing.":"暖かな風が金色の麦畑を渡り、三つ編みとリボンが揺れる。"});Object.assign(TR["zh-Hans"],{"Roxy in the wheat field":"麦田里的洛琪希","A warm breeze rolls through the golden wheat while her braids and ribbons swing.":"暖风吹过金色麦田，她的辫子和丝带轻轻摆动。"});Object.assign(TR["zh-Hant"],{"Roxy in the wheat field":"麥田裡的洛琪希","A warm breeze rolls through the golden wheat while her braids and ribbons swing.":"暖風吹過金色麥田，她的辮子和絲帶輕輕擺動。"});
 Object.assign(TR.ja,{"Anna at the midnight bar":"真夜中のバーのアンナ","Lamplight flickers over the bar while her drink sparkles and her hair stirs.":"ランプの光がバーに揺らめき、グラスがきらめき、髪がそっと揺れる。"});Object.assign(TR["zh-Hans"],{"Anna at the midnight bar":"午夜酒吧里的安娜","Lamplight flickers over the bar while her drink sparkles and her hair stirs.":"灯光在吧台上摇曳，酒杯闪着光，她的发丝轻轻飘动。"});Object.assign(TR["zh-Hant"],{"Anna at the midnight bar":"午夜酒吧裡的安娜","Lamplight flickers over the bar while her drink sparkles and her hair stirs.":"燈光在吧台上搖曳，酒杯閃著光，她的髮絲輕輕飄動。"});
 Object.assign(TR.ja,{"Try version 2":"バージョン2を見る","Back to version 1":"バージョン1に戻す","Version 2: made with a different animation model, smoother but the wheat moves in clumps.":"バージョン2：別のアニメーションモデルで作成。動きは滑らかですが、麦がまとまって揺れます。"});Object.assign(TR["zh-Hans"],{"Try version 2":"试试版本2","Back to version 1":"回到版本1","Version 2: made with a different animation model, smoother but the wheat moves in clumps.":"版本2：用另一个动画模型制作，更流畅，但麦子成片摆动。"});Object.assign(TR["zh-Hant"],{"Try version 2":"試試版本2","Back to version 1":"回到版本1","Version 2: made with a different animation model, smoother but the wheat moves in clumps.":"版本2：用另一個動畫模型製作，更流暢，但麥子成片擺動。"});
+Object.assign(TR["ja"],{"Interactive": "インタラクティブ", "She watches your cursor": "カーソルを目で追うロキシー", "Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "マウスを動かすと、ロキシーの目がついてきます。そのままにしておくと、ひとりで辺りを見回します。", "Try it here": "ここで試す", "Open full screen": "全画面で開く", "Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.": "無料。WindowsのLively Wallpaperで使えます。解凍して、index.htmlを追加してください。"});Object.assign(TR["zh-Hans"],{"Interactive": "互动壁纸", "She watches your cursor": "她会看着你的鼠标", "Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "移动鼠标，洛琪希的眼睛会跟着看。不动的时候，她会自己四处张望。", "Try it here": "在这里试试", "Open full screen": "全屏打开", "Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.": "免费，适用于 Windows 上的 Lively Wallpaper。解压后添加 index.html。"});Object.assign(TR["zh-Hant"],{"Interactive": "互動桌布", "She watches your cursor": "她會看著你的滑鼠", "Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "移動滑鼠，洛琪希的眼睛會跟著看。不動的時候，她會自己四處張望。", "Try it here": "在這裡試試", "Open full screen": "全螢幕開啟", "Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.": "免費，適用於 Windows 上的 Lively Wallpaper。解壓縮後加入 index.html。"});Object.assign(TR["ko"],{"Interactive": "인터랙티브", "She watches your cursor": "커서를 바라보는 록시", "Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "마우스를 움직이면 록시의 눈이 따라옵니다. 가만히 두면 혼자서 주위를 둘러봅니다.", "Try it here": "여기서 체험하기", "Open full screen": "전체 화면으로 열기", "Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.": "무료이며 Windows의 Lively Wallpaper에서 사용할 수 있습니다. 압축을 풀고 index.html을 추가하세요."});Object.assign(TR["es"],{"Interactive": "Interactivo", "She watches your cursor": "Ella mira tu cursor", "Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "Mueve el ratón y los ojos de Roxy lo siguen. Si lo dejas quieto, ella mira a su alrededor sola.", "Try it here": "Pruébalo aquí", "Open full screen": "Abrir en pantalla completa", "Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.": "Gratis, para Windows con Lively Wallpaper. Descomprímelo y añade index.html."});Object.assign(TR["pt"],{"Interactive": "Interativo", "She watches your cursor": "Ela olha para o seu cursor", "Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "Mova o mouse e os olhos da Roxy o seguem. Se você parar, ela olha ao redor sozinha.", "Try it here": "Teste aqui", "Open full screen": "Abrir em tela cheia", "Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.": "Grátis, para Windows com o Lively Wallpaper. Descompacte e adicione o index.html."});Object.assign(TR["vi"],{"Interactive": "Tương tác", "She watches your cursor": "Cô ấy nhìn theo con trỏ của bạn", "Move your mouse and Roxy's eyes follow it. Leave it alone and she looks around by herself.": "Di chuyển chuột và mắt của Roxy sẽ nhìn theo. Khi bạn để yên, cô ấy tự nhìn quanh.", "Try it here": "Thử ngay tại đây", "Open full screen": "Mở toàn màn hình", "Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.": "Miễn phí, dùng cho Windows với Lively Wallpaper. Giải nén rồi thêm index.html."});
 function trText(t){const D=TR[LANG];if(!D)return t;const k=t.trim();if(!k)return t;
  const pre=t.slice(0,t.indexOf(k)),post=t.slice(t.indexOf(k)+k.length);
  if(typeof D[k]==="string")return pre+D[k]+post;
