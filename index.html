@@ -1131,7 +1131,7 @@ function render(){const M=cur();
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
  $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}${o.live?'<span class="badge int">Interactive</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
  sync();renderPick();miniSync()}
-function setCur(w){if(!w)return;S[sel]=w;render();if(!dualOn)setHash(w.id)}
+function setCur(w){if(!w)return;seenW(w.id);S[sel]=w;render();if(!dualOn)setHash(w.id)}
 /* a pick from More like this or the picker slots in right after the current one, so Previous takes you back */
 function pickCur(w){if(!w||w===cur())return;const i=Q.indexOf(w);if(i>-1)Q.splice(i,1);const j=Q.indexOf(cur());Q.splice(j<0?0:j+1,0,w);setCur(w)}
 /* picker for the selected screen */
@@ -1171,7 +1171,7 @@ lb.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b||
  else if(a==="hide"||a==="unhide"){miniHid=a==="hide";miniSync();return}
  render()});
 lb.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches(".mm[data-act]")){ev.preventDefault();ev.target.click()}});
-function openLb(id,o={}){if(!o.first&&!lb.classList.contains("open"))hPush();last=document.activeElement;gc("open/"+id+(o.dual?"/dual":""));const w=byId[id];
+function openLb(id,o={}){if(!o.first&&!lb.classList.contains("open"))hPush();last=document.activeElement;gc("open/"+id+(o.dual?"/dual":""));seenW(id);const w=byId[id];
  Q=o.q||gQ();Qlab=o.ql||gLab();
  sel="L";same=false;S.L=o.L||w;S.R=o.R&&o.R!==S.L?o.R:nextDiff(S.L);if(o.dual)dualOn=true;anc={L:[S.L,...similar(S.L)],R:[S.R,...similar(S.R)]};
  [V.L,V.R,rbg].forEach(v=>v.dataset.id="");miniHid=false;ppage=0;
@@ -1266,7 +1266,11 @@ fetch("stats.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!
 
 /* visit counts (GoatCounter): page views are counted automatically; these add what people open and download */
 function gc(path){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:path,event:true})}catch(_){}}
-document.addEventListener("click",ev=>{const a=ev.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");if(a.hasAttribute("download"))gc("download/"+h.replace(/^.*\//,"").replace(".mp4",""));else if(/itch\.io/.test(h))gc("out/itch");else if(/steamcommunity/.test(h))gc("out/steam");else if(/x\.com/.test(h))gc("out/x")},true);
+/* how much people look around, each at most once per page load: time with the page in view, reaching the gallery, a second wallpaper */
+function seenW(id){const s=seenW.s||(seenW.s=new Set());if(!s.has(id)&&s.add(id).size===2)gc("browse/2-wallpapers")}
+{let t=0,g=false;const tick=setInterval(()=>{if(document.visibilityState!=="visible")return;t++;if(t===30)gc("stay/30s");if(t===120){gc("stay/2min");clearInterval(tick)}},1000);
+const look=()=>{if(g||lb.classList.contains("open")||$("grid").getBoundingClientRect().top>innerHeight*.7)return;g=true;removeEventListener("scroll",look);gc("browse/gallery")};addEventListener("scroll",look,{passive:true})}
+document.addEventListener("click",ev=>{const p=ev.target.closest("#livepick [data-k]");if(p)seenW("live/"+p.dataset.k);const a=ev.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");if(a.hasAttribute("download"))gc("download/"+h.replace(/^.*\//,"").replace(".mp4",""));else if(/itch\.io/.test(h))gc("out/itch");else if(/steamcommunity/.test(h))gc("out/steam");else if(/x\.com/.test(h))gc("out/x")},true);
 /* LANGUAGES: English is written into the page; this swaps every piece of text (and button tips / placeholders)
    as the page draws it, so new text that appears later is translated too. Exact phrases first, then known
    pieces inside longer lines (titles, series, likes, counts). */
