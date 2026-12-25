@@ -130,14 +130,18 @@ h1{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0 0 10px;font-weight
 .livebox .go:hover{background:rgba(7,11,26,.3)}
 .livetag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--pink);color:#1d0812;font-weight:900;font-size:13px;margin-bottom:14px}
 .livepick{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);margin:16px 0 14px}.livepick:not(.cats){flex-wrap:wrap;max-width:100%;border-radius:24px}.live .wrap>div{min-width:0}.livepick button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}.livepick button:hover{color:var(--ink)}.livepick button[aria-pressed=true]{background:var(--ink);color:#0a0f1f}
+.livewho{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(31%,132px),1fr));gap:8px;margin:18px 0 0}.livewho button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 11px;border:1.5px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;text-align:center;cursor:pointer;min-width:0;transition:border-color .2s,background .2s}.livewho button:hover{background:rgba(255,255,255,.09)}.livewho button[aria-pressed=true]{border-color:var(--pink);background:rgba(255,111,156,.15)}.livewho img{width:64px;height:64px;border-radius:50%;flex:none;object-fit:cover}.livewho button[aria-pressed=true] img{box-shadow:0 0 0 2px var(--pink)}.livewho span{min-width:0;max-width:100%}.livewho b{display:block;font-size:15px;line-height:1.25}.livewho small{display:block;color:var(--mute);font-size:12px;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.livepick button[hidden]{display:none!important}.livebox iframe{opacity:0;transition:opacity .35s}.livebox iframe.in{opacity:1}
+.livebox .spin{position:absolute;left:50%;bottom:22px;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:lspin .8s linear infinite;pointer-events:none;z-index:1}@keyframes lspin{to{transform:rotate(1turn)}}
 .live .btns{margin-top:20px}.live .small{color:var(--mute);font-size:14px;margin:16px 0 0}.live .small a{color:var(--ink)}
 </style>
 <section class="live noapp" id="interactive"><div class="wrap">
   <div class="livebox" id="livebox"><video id="livev" src="roxy-interactive-preview.mp4" poster="roxy-interactive.jpg" muted loop playsinline preload="metadata"></video><button class="go" id="livego" type="button"><span class="btn">Try it here</span></button><button class="btn livex" id="livex" type="button"><svg class="i"><use href="#close"/></svg>Close</button></div>
   <div><span class="livetag">Interactive</span><h2>She watches your cursor</h2>
-  <div class="livepick" id="livepick" role="group" aria-label="Choose a scene"><button type="button" data-k="room" aria-pressed="true">Up close</button><button type="button" data-k="park" aria-pressed="false">In the park</button><button type="button" data-k="wheat" aria-pressed="false">In the wheat</button><button type="button" data-k="palace" aria-pressed="false">In the palace</button><button type="button" data-k="city" aria-pressed="false">In the city</button></div>
+  <div class="livewho" id="livewho" role="group" aria-label="Choose a character"><button type="button" data-w="roxy" aria-pressed="true"><img src="face-roxy.jpg" alt="" width="52" height="52"><span><b>Roxy</b><small>Mushoku Tensei</small></span></button><button type="button" data-w="rose" aria-pressed="false"><img src="face-rose.jpg" alt="" width="52" height="52"><span><b>Red Rose</b><small>Silver Palace</small></span></button><button type="button" data-w="maomao" aria-pressed="false"><img src="face-maomao.jpg" alt="" width="52" height="52"><span><b>Maomao</b><small>The Apothecary Diaries</small></span></button></div>
+  <div class="livepick" id="livepick" role="group" aria-label="Choose a scene"><button type="button" data-k="room" data-w="roxy" aria-pressed="true">Up close</button><button type="button" data-k="park" data-w="roxy" aria-pressed="false">In the park</button><button type="button" data-k="wheat" data-w="roxy" aria-pressed="false">In the wheat</button><button type="button" data-k="palace" data-w="rose" aria-pressed="false" hidden>In the palace</button><button type="button" data-k="city" data-w="maomao" aria-pressed="false" hidden>In the city</button></div>
   <p class="sub">Move your mouse and her eyes follow it. Leave it alone and she looks around by herself.</p>
-  <div class="btns"><button class="btn" id="livego2" type="button">Try it here</button><a class="btn" id="livedl" href="roxy-interactive.zip" download="roxy-interactive.zip"><svg class="i"><use href="#dl"/></svg>Download</a><a class="btn ghost" id="livefs" href="roxy-live.html" target="_blank" rel="noopener">Open full screen</a><button class="btn ghost" id="livepg" type="button">Open its page</button><button class="btn ghost" id="livesv" type="button" data-sv="roxy-up-close" aria-pressed="false"><svg class="i"><use href="#star"/></svg><span>Save for later</span></button></div>
+  <div class="btns"><button class="btn" id="livego2" type="button">Try it here</button><a class="btn" id="livedl" href="roxy-interactive.zip" download="roxy-interactive.zip"><svg class="i"><use href="#dl"/></svg>Download</a><a class="btn ghost" id="livefs" href="roxy-live.html">Open full screen</a><button class="btn ghost" id="livepg" type="button">Open its page</button><button class="btn ghost" id="livesv" type="button" data-sv="roxy-up-close" aria-pressed="false"><svg class="i"><use href="#star"/></svg><span>Save for later</span></button></div>
   <p class="small"><span>Free, for Windows with Lively Wallpaper. Unzip it, then add index.html.</span> <span class="notr">Art: <a id="liveart" href="https://x.com/aruhshura" target="_blank" rel="noopener">@aruhshura</a></span></p></div>
 </div></section>
 
@@ -705,11 +709,11 @@ footer a{color:var(--ink)}
  .live .btns{display:grid;grid-template-columns:1fr 1fr}
  #livego2{grid-column:1/-1;min-height:50px;font-size:16px}
  .live .btns:has(#livego2:not([hidden])) #livedl{background:var(--glass);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
- .livepick:not(.cats){display:grid;grid-template-columns:1fr 1fr;border-radius:26px}.livepick:not(.cats) button:last-child:nth-child(odd){grid-column:1/-1}.livepick.cats{display:flex;gap:2px}.livepick button{flex:1 1 auto;padding:11px 8px;font-size:clamp(12px,3.75vw,14px)}
+ .livepick:not(.cats){display:grid;grid-template-columns:1fr 1fr;border-radius:26px}.livepick:not(.cats) button[data-k=wheat],.livepick:not(.cats) button[data-w=rose],.livepick:not(.cats) button[data-w=maomao]{grid-column:1/-1}.livepick.cats{display:flex;gap:2px}.livepick button{flex:1 1 auto;padding:11px 8px;font-size:clamp(12px,3.75vw,14px)}
 }
 .livebox.big{position:fixed;inset:0;z-index:90;aspect-ratio:auto;border-radius:0;background:#000;display:grid;place-items:center}
 .livebox.big iframe,.livebox.big video{position:relative;grid-area:1/1;width:100%;height:100%}
-.livebox.big .livex{display:inline-flex;position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:2;min-height:44px}
+.livebox.big .go{display:none}.livebox.big .livex{display:inline-flex;position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:2;min-height:44px}
 @media (orientation:portrait){.livebox.big iframe,.livebox.big video{height:56.25vw}}
 @media (max-width:620px),(max-height:500px) and (pointer:coarse){
  nav .wrap{gap:8px}
@@ -863,25 +867,30 @@ const turn=o=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.o
 let hOpen=false;function hPush(){if(hOpen||!TOUCH)return;try{history.pushState({dj:1},"");hOpen=true}catch(_){}}
 function hPop(){if(!hOpen)return;hOpen=false;history.back()}
 addEventListener("popstate",()=>{if(!hOpen)return;hOpen=false;if($("livebox").classList.contains("big"))$("livex").click();if(fsv.classList.contains("open")){const u=fCtx==="lb";closeFs();if(u)hPush();return}if(lb.classList.contains("open"))closeLb()});
+let liveRun=null;const liveOn=()=>!!document.querySelector("#livebox iframe:not(.in)"); /* the interactive one is on its way: everything else waits */
 const byId=Object.fromEntries(W.map(w=>[w.id,w]));
 $("count").textContent=W.length;function totals(){$("tl").textContent=K(W.reduce((a,w)=>a+w.lk,0));$("ts").textContent=K(W.reduce((a,w)=>a+saves(w),0))}
 const nav=$("nav");addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
 
 /* hero: most liked first */
 const H=W.filter(w=>w.hero).sort((a,b)=>a.hero-b.hero);let hi=0,ht;
-$("vids").innerHTML=H.map((w,i)=>`<video src="${TALL.matches?`${e(w.id)}-preview`:`${e(w.id)}`}.mp4" poster="${e(w.id)}.jpg" muted loop playsinline preload="${i?'none':'auto'}" ${i?'':'class="on" autoplay'}></video>`).join("");
+/* one slow line is enough: a video gets its source only when it is wanted, and an unfinished one lets go of the line when it isn't */
+const vFull=v=>{try{const b=v.buffered;return v.duration>0&&b.length>0&&b.end(b.length-1)>=v.duration-.15}catch(_){return false}};
+const vNeed=v=>{if(v.dataset.po){v.poster=v.dataset.po;delete v.dataset.po}if(!v.getAttribute("src")&&v.dataset.src)v.src=v.dataset.src},vDrop=v=>{v.pause();if(v.getAttribute("src")&&v.dataset.src&&!vFull(v)){v.removeAttribute("src");v.load()}};
+$("vids").innerHTML=H.map((w,i)=>`<video data-src="${e(w.id)}-${TALL.matches?"preview":"web"}.mp4" ${i?"data-po":"poster"}="${e(w.id)}.jpg" muted loop playsinline preload="auto" ${i?'':'class="on" autoplay'}></video>`).join("");
 const hv=[...$("vids").children];
-$("reel").innerHTML=H.map((w,i)=>`<button role="tab" aria-label="${e(w.t)}" style="background-image:url(${e(w.id)}.jpg)" data-i="${i}"><span></span></button>`).join("");
+$("reel").innerHTML=H.map((w,i)=>`<button role="tab" aria-label="${e(w.t)}" style="background-image:url(${e(w.id)}-s.webp)" data-i="${i}"><span></span></button>`).join("");
 const rb=[...$("reel").children];
 function show(i){hi=(i+H.length)%H.length;const w=H[hi];window._heroT=performance.now();
- hv.forEach((v,j)=>{if(j===hi){v.preload="auto";v.currentTime=0;v.play().catch(()=>{});v.classList.add("on")}else{v.classList.remove("on");setTimeout(()=>{if(!v.classList.contains("on"))v.pause()},1300)}});
+ hv.forEach((v,j)=>{if(j===hi){if(!busyView())vNeed(v);v.currentTime=0;v.play().catch(()=>{});v.classList.add("on")}else{v.classList.remove("on");setTimeout(()=>{if(!v.classList.contains("on"))vDrop(v)},1300)}});
  rb.forEach((b,j)=>{b.classList.toggle("on",j===hi);b.setAttribute("aria-selected",j===hi)});
  show_np(w);$("top").style.setProperty("--hp",`url(${w.id}.jpg)`);
  const dl=$("heroDl");dl.href=`${w.id}.mp4`;dl.setAttribute("download",w.id+".mp4");
- clearTimeout(ht);if(!RM&&!fsv.classList.contains("open"))ht=setTimeout(()=>show(hi+1),10000);
- hv[(hi+1)%H.length].preload="auto";}
+ clearTimeout(ht);if(!RM&&!fsv.classList.contains("open"))ht=setTimeout(adv,10000);
+ clearInterval(nxT);nxT=setInterval(()=>{if(busyView()||document.hidden||!heroVis||liveOn())return;if(vFull(hv[hi])){clearInterval(nxT);vNeed(hv[(hi+1)%H.length])}},700)}/* the next one is fetched only once this one is all here */
+let nxT;function adv(){const v=hv[hi];/* still arriving: give it time, up to 40 s, rather than starting another download */if(v&&v.readyState<3&&performance.now()-window._heroT<40000){ht=setTimeout(adv,2000);return}show(hi+1)}
 function show_np(w){const st=[w.lk>=10?`<svg><use href="#heart"/></svg>${K(w.lk)} likes`:"",saves(w)?`${SV(saves(w))} save${saves(w)===1?"":"s"}`:""].filter(Boolean).join(" · ");$("np").innerHTML=`<span class="npm"><button class="ht" type="button" data-id="${e(w.id)}">${e(w.t)}</button> · ${e(w.s)} · art by <a href="https://x.com/${e(w.h)}">${e(w.a)}</a></span>${st?`<span class="nps">${st}</span>`:""}`}
-let heroVis=true;const heroIO=new IntersectionObserver(es=>es.forEach(x=>{heroVis=x.isIntersecting;const v=hv[hi];if(!v)return;if(busyView())return;if(x.isIntersecting){v.play().catch(()=>{});clearTimeout(ht);if(!RM)ht=setTimeout(()=>show(hi+1),10000)}else{v.pause();clearTimeout(ht)}}),{threshold:.15});heroIO.observe($("top"));
+let heroVis=true;const heroIO=new IntersectionObserver(es=>es.forEach(x=>{heroVis=x.isIntersecting;const v=hv[hi];if(!v)return;if(busyView())return;if(x.isIntersecting){vNeed(v);v.play().catch(()=>{});clearTimeout(ht);if(!RM)ht=setTimeout(adv,10000)}else{hv.forEach(vDrop);clearTimeout(ht)}}),{threshold:.15});heroIO.observe($("top"));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&scrollY<innerHeight&&!lb.classList.contains("open"))hv[hi]?.play().catch(()=>{})});
 $("np").addEventListener("click",ev=>{const b=ev.target.closest(".ht");if(b)openLb(b.dataset.id,{q:H,ql:"featured"})});
 $("vids").addEventListener("click",()=>{if(TALL.matches)openLb(H[hi].id,{q:H,ql:"featured"})});
@@ -934,13 +943,13 @@ function list(){let L=W.filter(w=>(!st.q||[w.t,w.s,w.a,w.h].join(" ").toLowerCas
 const SORTLAB={pop:"most liked",sv:"most saved",new:"newest",az:"A to Z",res:"highest resolution"};
 function gQ(){const L=list();return L.length?L:[...W].sort((a,b)=>b.lk-a.lk)}
 function gLab(){return st.sv?"your saved":st.ty==="live"?"interactive":SORTLAB[st.sort]+(nf()||st.q?" (filtered)":"")}
-const gridVis=new Set();const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){gridVis.add(v);if(!v.getAttribute("src"))v.src=v.dataset.src;if(!RM&&!busyView())v.play().catch(()=>{})}else{gridVis.delete(v);v.pause()}}),{rootMargin:"300px 0px"});
+const gridVis=new Set();const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){gridVis.add(v);if(!busyView()&&!liveOn()){vNeed(v);if(!RM)v.play().catch(()=>{})}}else{gridVis.delete(v);vDrop(v)}}),{rootMargin:"300px 0px"});
 const newest=Math.max(...W.map(w=>w.n));
 function draw(){const L=list();const n=nf();$("gfn").textContent=n?`(${n})`:"";
  const act=[...st.sc,...st.ch,...st.rs].map(k=>LAB[k]);if(st.ty)act.unshift(st.ty==="live"?"Interactive":"Loops");if(st.q)act.unshift(`“${st.q}”`);
  $("rc").textContent=`${L.length} of ${W.length} wallpapers`+(act.length?` · ${act.join(", ")}`:"");$("clr").hidden=!act.length&&!st.sv;
  $("grid").innerHTML=L.length?L.map(w=>`<div class="card" role="button" tabindex="0" data-id="${e(w.id)}" aria-label="Preview ${e(w.t)}">
-<div class="m" style="background-image:url(${e(w.id)}.jpg)"><video muted loop playsinline autoplay preload="metadata" data-src="${e(w.id)}-preview.mp4"></video><div class="tagz">${w.n===newest?'<span class="badge new">New</span>':''}${w.live?'<span class="badge int">Interactive</span>':""}<span class="badge ${w.r===1080?"hd":""}">${w.r}p</span></div><span class="see">Preview on desktop</span></div>
+<div class="m" style="background-image:url(${e(w.id)}-s.webp)"><video muted loop playsinline autoplay preload="metadata" data-src="${e(w.id)}-preview.mp4"></video><div class="tagz">${w.n===newest?'<span class="badge new">New</span>':''}${w.live?'<span class="badge int">Interactive</span>':""}<span class="badge ${w.r===1080?"hd":""}">${w.r}p</span></div><span class="see">Preview on desktop</span></div>
 <div class="t"><div><h3>${e(w.t)}</h3><p><span class="se" title="${e(w.s)}">${e(w.s)}</span><span class="by"><b>${e(w.a)}</b>${w.lk>=10?` · <span class="likes"><svg><use href="#heart"/></svg>${K(w.lk)}</span>`:""}</span></p></div><div class="cbt">${dz(w)}${star(w)}</div></div></div>`).join(""):`<p class="empty">${st.sv&&!saved.size?"Nothing saved yet. Tap the ☆ next to any wallpaper's title to keep it here.":"Nothing matches that yet. Try fewer filters."}<br><button class="btn ghost" type="button" style="margin-top:14px" onclick="document.getElementById('clr').click()">${st.sv?"Back to all wallpapers":"Clear filters"}</button></p>`;
  $("grid").querySelectorAll("video").forEach(v=>io.observe(v));}
 draw();
@@ -953,13 +962,13 @@ $("svback").onclick=()=>setSaved(false);$("navAll").addEventListener("click",()=
 document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.addEventListener("click",()=>{if(st.sv)setSaved(false)}));
 function svDualBtn(){$("svdual").hidden=saved.size<2}
 $("svdual").onclick=()=>{const S=[...saved].map(i=>byId[i]).filter(Boolean);if(S.length<2)return;T.L=S[0].id;T.R=S[1].id;T.sel="L";T.mode="open";renderTray();$("tray").scrollIntoView({block:"nearest"})};
-function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(${e(a.id)}.jpg)"><video src="${e(a.id)}-preview.mp4" muted loop playsinline autoplay></video></i><i style="background-image:url(${e(b.id)}.jpg)"><video src="${e(b.id)}-preview.mp4" muted loop playsinline autoplay></video></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
+function renderPairs(){$("pairs").innerHTML=st.sv&&pairs.length?`<div class="plab2">Your dual setups</div><div class="prs">${pairs.map((p,i)=>{const a=byId[p[0]],b=byId[p[1]];return `<div class="pr" role="button" tabindex="0" data-pi="${i}" aria-label="Open ${e(a.t)} and ${e(b.t)} on two monitors"><span class="prv"><i style="background-image:url(${e(a.id)}-s.webp)"><video src="${e(a.id)}-preview.mp4" muted loop playsinline autoplay></video></i><i style="background-image:url(${e(b.id)}-s.webp)"><video src="${e(b.id)}-preview.mp4" muted loop playsinline autoplay></video></i></span><span class="prt"><b>${e(a.t)}</b><small>+ ${e(b.t)}</small></span><button class="prx" type="button" data-px="${i}" aria-label="Remove this setup">✕</button></div>`}).join("")}</div>`:""}
 $("pairs").addEventListener("click",ev=>{const x=ev.target.closest("[data-px]");if(x){pairs.splice(+x.dataset.px,1);persist();renderPairs();renderTray();return}const p=ev.target.closest("[data-pi]");if(p){const [a,b]=pairs[+p.dataset.pi];openLb(a,{L:byId[a],R:byId[b],dual:true})}});
 /* dual setup bar: two slots, Left and Right */
 function trayToggle(id){const s=trayS(id);if(s){T[s]=null;T.sel=s}else{const tgt=!T[T.sel]?T.sel:!T.L?"L":!T.R?"R":T.sel;T[tgt]=id;T.sel=tgt==="L"?"R":"L"}T.mode="open";renderTray()}
 function renderTray(){const has=!!(T.L||T.R),n=[T.L,T.R].filter(Boolean).length;$("tray").hidden=T.mode!=="open";$("tstrip").hidden=T.mode!=="mini";$("tpn").textContent=n?`(${n})`:"";
  ["L","R"].forEach(s=>{const el=document.querySelector(`.tslot[data-tside=${s}]`),id=T[s];el.classList.toggle("on",T.sel===s);el.classList.toggle("full",!!id);
-  if(el.dataset.id!==(id||"")){el.dataset.id=id||"";el.innerHTML=id?`<span class="tv" style="background-image:url(${e(id)}.jpg)"><video src="${e(id)}-preview.mp4" muted loop playsinline autoplay></video></span><span class="tx"><small></small><b>${e(byId[id].t)}</b></span><span class="trm" data-rm="${s}" role="button" aria-label="Remove">✕</span>`:`<span class="tv">+</span><span class="tx"><small></small><b class="dim">Empty</b></span>`}
+  if(el.dataset.id!==(id||"")){el.dataset.id=id||"";el.innerHTML=id?`<span class="tv" style="background-image:url(${e(id)}-s.webp)"><video src="${e(id)}-preview.mp4" muted loop playsinline autoplay></video></span><span class="tx"><small></small><b>${e(byId[id].t)}</b></span><span class="trm" data-rm="${s}" role="button" aria-label="Remove">✕</span>`:`<span class="tv">+</span><span class="tx"><small></small><b class="dim">Empty</b></span>`}
   el.querySelector("small").textContent=(s==="L"?"Left screen":"Right screen")+(T.sel===s?" · next pick":"")});
  $("topen").disabled=!has;$("tsave").disabled=!(T.L&&T.R);$("tswp").disabled=!has;$("tsave").querySelector("span").textContent=T.L&&T.R&&pairs.some(p=>p[0]===T.L&&p[1]===T.R)?"Setup saved":"Save setup";
  SS("dj-tray",T);document.querySelectorAll("[data-dz]").forEach(b=>{const s=trayS(b.dataset.dz);b.setAttribute("aria-pressed",!!s);b.querySelector("em").textContent=s;b.dataset.tip=dzTip(s)})}
@@ -1070,7 +1079,7 @@ const shown=s=>!dualOn?cur():same?S[sel]:S[s];
 /* a wallpaper can have a second version (w.alt): same entry, viewer can switch; choice kept per wallpaper */
 let ALT={};try{ALT=JSON.parse(localStorage.getItem("dj-alt")||"{}")||{}}catch(_){}
 function vid(w){return w.alt&&ALT[w.id]?w.id+"-alt":w.id}
-function setVid(v,w){const k=vid(w);if(v.dataset.id===k){if(v.paused)v.play().catch(()=>{});return false}v.dataset.id=k;v.poster=`${w.id}.jpg`;v.src=w.live?`${k}-preview.mp4`:`${k}.mp4`;v.play().catch(()=>{});return true}
+function setVid(v,w){const k=vid(w);if(v.dataset.id===k){if(v.paused)v.play().catch(()=>{});return false}v.dataset.id=k;v.poster=`${w.id}.jpg`;v.src=w.live?`${k}-preview.mp4`:`${k}-web.mp4`;v.play().catch(()=>{});return true}
 /* interactive wallpapers: the real thing sits on top of the video, inside whichever screen shows it.
    The pointer is passed on to it from anywhere on the page, so her eyes follow even outside the picture and zoom / drag still work. */
 function liveIn(box,w){let f=box.querySelector("iframe.lvf");if(!w||!w.live){f&&f.remove();return}if(f&&f.dataset.id===w.id)return;f&&f.remove();
@@ -1088,7 +1097,7 @@ function mirror(src,cv,on){const box=cv.parentElement;box.classList.toggle("mirr
   if(src.readyState>1)x.drawImage(src,0,0,w,h)}mirrors.set(cv,requestAnimationFrame(loop))};loop()}
 function qNb(w,d){const n=Q.length,skip=dualOn&&!same?S[oth(sel)]:null;let j=Q.indexOf(w);if(j<0)j=d>0?-1:n;for(let k=0;k<n;k++){j=(j+d+n)%n;if(Q[j]!==skip||n<3)return Q[j]}return Q[0]}
 function nextDiff(w){const x=qNb(w,1);return x&&x!==w?x:similar(w)[0]}
-function stepBtn(el,w,lab){el.innerHTML=`<i style="background-image:url(${e(w.id)}.jpg)"></i><span><small>${lab}</small><b>${e(w.t)}</b></span>`;el.setAttribute("aria-label",`${lab}: ${w.t}${dualOn?` (${SIDE[sel]} screen)`:""}`)}
+function stepBtn(el,w,lab){el.innerHTML=`<i style="background-image:url(${e(w.id)}-s.webp)"></i><span><small>${lab}</small><b>${e(w.t)}</b></span>`;el.setAttribute("aria-label",`${lab}: ${w.t}${dualOn?` (${SIDE[sel]} screen)`:""}`)}
 const dlU=w=>w.live?w.live.zip:`${vid(w)}.mp4`,dlN=w=>dlU(w).split("/").pop();
 function dlA(w,lab,ghost){return `<a class="btn${ghost?" ghost":""}" href="${e(dlU(w))}" download="${e(dlN(w))}"><svg class="i"><use href="#dl"/></svg>${lab}</a>`}
 function sync(){
@@ -1130,13 +1139,13 @@ function render(){const M=cur();
  stepBtn($("lbp"),qNb(M,-1),`Previous in ${Qlab}`);stepBtn($("lbn"),qNb(M,1),`Next in ${Qlab}`);
  const A=anc[sel].length?anc[sel]:[M,...similar(M)],onS=new Set(dualOn?[shown("L"),shown("R")]:[M]),DL=A.filter(o=>!onS.has(o)).slice(0,5);
  $("moreh").textContent=dualOn&&!same?`More like this · goes on the ${SIDE[sel]} screen`:"More like this";
- $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}.jpg)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}${o.live?'<span class="badge int">Interactive</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
+ $("more").innerHTML=DL.map(o=>{return `<div><div class="card" role="button" tabindex="0" data-id="${e(o.id)}"><div class="m" style="background-image:url(${e(o.id)}-s.webp)"><video src="${e(o.id)}-preview.mp4" muted loop playsinline ${RM?"":"autoplay"}></video><div class="tagz">${o===A[0]?'<span class="badge">You started with</span>':""}${o.live?'<span class="badge int">Interactive</span>':""}<span class="badge ${o.r===1080?"hd":""}">${o.r}p</span></div></div><div class="t"><div><h3>${e(o.t)}</h3><p>${o.lk>=10?`<span class="likes"><svg><use href="#heart"/></svg>${K(o.lk)}</span> · `:""}${e(o.a)}</p></div>${star(o)}</div></div></div>`}).join("");
  sync();renderPick();miniSync()}
 function setCur(w){if(!w)return;seenW(w.id);S[sel]=w;render();if(!dualOn)setHash(w.id)}
 /* a pick from More like this or the picker slots in right after the current one, so Previous takes you back */
 function pickCur(w){if(!w||w===cur())return;const i=Q.indexOf(w);if(i>-1)Q.splice(i,1);const j=Q.indexOf(cur());Q.splice(j<0?0:j+1,0,w);setCur(w)}
 /* picker for the selected screen */
-function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${o===S[sel]}" aria-label="Put ${e(o.t)} on the ${SIDE[sel]} screen"><span class="im" style="background-image:url(${e(o.id)}.jpg)"><video muted loop playsinline preload="none"></video>${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</span><span class="tt">${e(o.t)}<small>${e(o.a)}${o.lk>=10?" · ♥ "+K(o.lk):""}</small></span></button>`}
+function tile(o){return `<button type="button" data-id="${e(o.id)}" aria-pressed="${o===S[sel]}" aria-label="Put ${e(o.t)} on the ${SIDE[sel]} screen"><span class="im" style="background-image:url(${e(o.id)}-s.webp)"><video muted loop playsinline preload="none"></video>${saved.has(o.id)?'<svg class="st"><use href="#star"/></svg>':""}</span><span class="tt">${e(o.t)}<small>${e(o.a)}${o.lk>=10?" · ♥ "+K(o.lk):""}</small></span></button>`}
 let ppage=0;const pf={ty:new Set(),sc:new Set(),ch:new Set(),rs:new Set()};
 function pfChips(el,arr,key){el.insertAdjacentHTML("beforeend",arr.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${e(l)}</button>`).join(""));
  el.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;const k=key==="rs"?+b.dataset.k:b.dataset.k;pf[key].has(k)?pf[key].delete(k):pf[key].add(k);b.setAttribute("aria-pressed",pf[key].has(k));ppage=0;renderPick()})}
@@ -1201,7 +1210,7 @@ function setIcons(on){icons=on;[$("scrL"),$("scrR"),fsv].forEach(x=>x.classList.
 /* FULL SCREEN: Both screens / Left only / Right only. The arrows step the selected screen through the same list
    as Previous / Next. Esc / Exit returns you to the view you came from with everything as you left it. */
 const fsv=$("fsv"),fv=$("fv"),FV={L:$("fvL"),R:$("fvR")},FC={L:$("fcL"),R:$("fcR")},FO={L:$("foL"),R:$("foR")};let fseq=[],fi_=0,fCtx="hero",fidle,fFrom=null;
-function fRender(){const dual=fCtx==="lb"&&dualOn;fsv.style.setProperty("--fb",`url(${(fCtx==="hero"?fseq[fi_]:cur()).id}.jpg)`);fsv.classList.toggle("dual",dual);fsv.classList.toggle("same",dual&&same);
+function fRender(){const dual=fCtx==="lb"&&dualOn;fsv.style.setProperty("--fb",`url(${(fCtx==="hero"?fseq[fi_]:cur()).id}-s.webp)`);fsv.classList.toggle("dual",dual);fsv.classList.toggle("same",dual&&same);
  const one=fsv.querySelector(".one"),two=s=>fsv.querySelector(`.two [data-s=${s}]`);fsv.classList.toggle("lv",!dual&&fCtx==="lb"&&!!cur().live);liveIn(one,!dual&&fCtx==="lb"?cur():null);["L","R"].forEach(s=>liveIn(two(s),dual?shown(s):null));
  if(fCtx==="hero"){const w=fseq[fi_];setVid(fv,w);$("ft").textContent=w.t;return}
  if(!dual){setVid(fv,cur());$("ft").textContent=cur().t;return}
@@ -1240,22 +1249,29 @@ addEventListener("keydown",ev=>{
  if(!lb.classList.contains("open")||ev.target.matches("input"))return;if(ev.key==="Escape")closeLb();if(ev.key==="ArrowLeft")setCur(qNb(cur(),-1));if(ev.key==="ArrowRight")setCur(qNb(cur(),1))});
 /* interactive wallpaper: a light video until someone asks for the real thing */
 {const bx=$("livebox"),LV={room:{id:"roxy-up-close",ev:"roxy-interactive",pv:"roxy-interactive-preview.mp4",im:"roxy-interactive.jpg",pg:"roxy-live.html",zip:"roxy-interactive.zip",a:"aruhshura"},park:{id:"roxy-in-the-park",ev:"roxy-park-interactive",pv:"roxy-park-interactive-preview.mp4",im:"roxy-park-interactive.jpg",pg:"roxy-park-live.html",zip:"roxy-park-interactive.zip",a:"ZowMH_AI"},wheat:{id:"roxy-in-the-wheat",ev:"roxy-wheat-interactive",pv:"roxy-wheat-interactive-preview.mp4",im:"roxy-wheat-interactive.jpg",pg:"roxy-wheat-live.html",zip:"roxy-wheat-interactive.zip",a:"aruhshura"},palace:{id:"silver-palace-interactive",ev:"red-rose-interactive",pv:"red-rose-interactive-preview.mp4",im:"red-rose-interactive.jpg",pg:"red-rose-live.html",zip:"red-rose-interactive.zip",a:"jaichen8"},city:{id:"maomao-city-lights",ev:"maomao-interactive",pv:"maomao-interactive-preview.mp4",im:"maomao-interactive.jpg",pg:"maomao-live.html",zip:"maomao-interactive.zip",a:"liuyixueueso"}};
-const go=$("livego"),pk=$("livepick");let lk="room",lv=$("livev"),seen=false;
-const run=()=>{if(lv&&lv.isConnected&&!RM)seen?lv.play().catch(()=>{}):lv.pause()};
-if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(x=>{seen=x.isIntersecting;run()}),{threshold:.25}).observe(bx);
-function pick(k){if(!LV[k]||k===lk)return;lk=k;const d=LV[k];bx.querySelectorAll("iframe,video").forEach(x=>x.remove());
- lv=document.createElement("video");lv.id="livev";lv.muted=lv.loop=lv.playsInline=true;lv.preload="metadata";lv.poster=d.im;lv.src=d.pv;bx.prepend(lv);go.hidden=$("livego2").hidden=false;run();
+const go=$("livego"),pk=$("livepick"),wh=$("livewho");let lk="room",lv=$("livev"),seen=false;
+const run=()=>{if(lv&&lv.isConnected&&!RM)seen&&!busyView()?(vNeed(lv),lv.play().catch(()=>{})):lv.pause()};liveRun=run;
+if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(x=>{seen=x.isIntersecting;if(!seen&&lv&&lv.isConnected){lv.dataset.src=lv.dataset.src||lv.getAttribute("src");vDrop(lv)}run()}),{threshold:.25}).observe(bx);
+const marks=()=>{const w=pk.querySelector(`[data-k=${lk}]`).dataset.w;pk.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.k===lk);b.hidden=b.dataset.w!==w});wh.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w))};
+function pick(k){if(!LV[k]||k===lk)return;lk=k;const d=LV[k];bx.querySelectorAll("iframe,video,.spin").forEach(x=>{if(x.tagName==="VIDEO"){x.pause();x.removeAttribute("src");x.load()}x.remove()});
+ lv=document.createElement("video");lv.id="livev";lv.muted=lv.loop=lv.playsInline=true;lv.preload="metadata";lv.poster=d.im;lv.src=lv.dataset.src=d.pv;bx.prepend(lv);go.hidden=$("livego2").hidden=false;run();
  $("livedl").href=d.zip;$("livedl").download=d.zip.split("/").pop();$("livefs").href=d.pg;$("liveart").href="https://x.com/"+d.a;$("liveart").textContent="@"+d.a;
- $("livesv").dataset.sv=d.id;liveSv();pk.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))}
+ $("livesv").dataset.sv=d.id;liveSv();marks()}
+wh.onclick=e=>{const b=e.target.closest("button");if(b&&b.getAttribute("aria-pressed")!=="true")pick(pk.querySelector(`[data-w=${b.dataset.w}]`).dataset.k)};
 $("livesv").onclick=()=>toggleSave(LV[lk].id);
 $("livepg").onclick=()=>openLb(LV[lk].id,{q:W.filter(w=>w.live),ql:"interactive"});
 pk.onclick=e=>{const b=e.target.closest("button");if(b)pick(b.dataset.k)};
-go.onclick=()=>{const d=LV[lk],old=lv;gc("try/"+d.ev);const f=document.createElement("iframe");f.src=d.pg;f.allow="fullscreen";f.title="Interactive wallpaper";bx.append(f);go.hidden=$("livego2").hidden=true;f.onload=()=>setTimeout(()=>old.remove(),1500)};
+/* her picture stays until the real one has drawn itself; until then nothing else uses the line */
+go.onclick=()=>{const d=LV[lk],old=lv;gc("try/"+d.ev);old.dataset.src=old.dataset.src||old.getAttribute("src");[...hv,...document.querySelectorAll("#grid video"),old].forEach(vDrop);if(old.getAttribute("src")&&seen&&!RM)old.play().catch(()=>{});
+ const f=document.createElement("iframe"),sp=document.createElement("i");sp.className="spin";f.src=d.pg;f.allow="fullscreen";f.title="Interactive wallpaper";bx.append(f,sp);go.hidden=$("livego2").hidden=true;
+ const t0=performance.now(),w=setInterval(()=>{if(!f.isConnected){clearInterval(w);return}let on=false;try{const c=f.contentWindow;on=c.ready==1||c.__ready==1}catch(_){}
+  if(on||performance.now()-t0>90000){clearInterval(w);sp.remove();f.classList.add("in");setTimeout(()=>{old.remove();if(!busyView())backResume()},450)}},120)};
 $("livego2").onclick=()=>go.click();
 /* phones: grow the same picture to full screen, turned sideways, so all of her fits */
 const big=on=>{if(bx.classList.contains("big")===on)return;bx.classList.toggle("big",on);document.body.style.overflow=on?"hidden":"";if(on){hPush();if(bx.requestFullscreen)bx.requestFullscreen().then(()=>turn("landscape")).catch(()=>{})}else{unturn();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});hPop()}};
 $("livex").onclick=()=>big(false);document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)big(false)});
-$("livefs").onclick=ev=>{gc("try/"+LV[lk].ev+"-full");if(!TOUCH)return;ev.preventDefault();if(!go.hidden)go.click();big(true)};
+$("livefs").onclick=ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;gc("try/"+LV[lk].ev+"-full");ev.preventDefault();if(!go.hidden)go.click();big(true)};
+addEventListener("keydown",ev=>{if(ev.key==="Escape"&&bx.classList.contains("big"))big(false)});
 const lk0=()=>(/^#interactive-(park|wheat|palace|city)$/.exec(location.hash)||[])[1],lh=()=>{const k=lk0();if(k){pick(k);$("interactive").scrollIntoView()}};addEventListener("hashchange",lh);lh();setTimeout(()=>lk0()&&$("interactive").scrollIntoView(),500)}
 show(0);
 /* a link like .../wallpapers/#roxy-potion-shop opens that wallpaper straight away */
@@ -1387,6 +1403,7 @@ Object.assign(TR["pt"],{"All": "Todos", "Loops": "Loops", "Type": "Tipo", "Open 
 Object.assign(TR["vi"],{"All": "Tất cả", "Loops": "Vòng lặp", "Type": "Loại", "Open its page": "Mở trang riêng", "Just the video (MP4)": "Chỉ video (MP4)", "Roxy, up close": "Roxy cận cảnh", "Roxy in the park": "Roxy trong công viên"});TR["vi"]._list=Object.assign({"interactive":"tương tác"},TR["vi"]._list);
 Object.assign(TR["ja"],{"In the wheat": "麦畑で", "Roxy in the wheat field, interactive": "麦畑のロキシー（インタラクティブ）"});
 Object.assign(TR["ja"],{"In the palace": "宮殿で", "Red Rose in the silver palace, interactive": "白銀の宮殿のレッドローズ（インタラクティブ）"});
+Object.assign(TR["ja"],{"Roxy": "ロキシー", "Red Rose": "レッドローズ", "Maomao": "猫猫", "Choose a character": "キャラクターを選ぶ"});Object.assign(TR["zh-Hans"],{"Roxy": "洛琪希", "Red Rose": "红玫瑰", "Maomao": "猫猫", "Choose a character": "选择角色"});Object.assign(TR["zh-Hant"],{"Roxy": "洛琪希", "Red Rose": "紅玫瑰", "Maomao": "貓貓", "Choose a character": "選擇角色"});Object.assign(TR["ko"],{"Roxy": "록시", "Red Rose": "레드 로즈", "Maomao": "마오마오", "Choose a character": "캐릭터 선택"});Object.assign(TR["es"],{"Choose a character": "Elige un personaje"});Object.assign(TR["pt"],{"Choose a character": "Escolha uma personagem"});Object.assign(TR["vi"],{"Choose a character": "Chọn nhân vật"});
 Object.assign(TR["ja"],{"In the city": "街で", "Maomao in the city lights, interactive": "夜の街明かりと猫猫（インタラクティブ）", "The Apothecary Diaries": "薬屋のひとりごと"});
 Object.assign(TR["zh-Hans"],{"In the wheat": "在麦田", "Roxy in the wheat field, interactive": "麦田里的洛琪希（互动）"});
 Object.assign(TR["zh-Hans"],{"In the palace": "在宫殿", "Red Rose in the silver palace, interactive": "白银宫殿中的红玫瑰（互动）"});
@@ -1459,16 +1476,17 @@ trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attr
 
 /* videos: only play what's on screen, and un-stick any that freeze */
 function busyView(){return lb.classList.contains("open")||fsv.classList.contains("open")}
-function backPause(){clearTimeout(ht);hv.forEach(v=>v.pause());document.querySelectorAll("#grid video").forEach(v=>v.pause())}
-function backResume(){if(RM)return;gridVis.forEach(v=>{if(v.isConnected)v.play().catch(()=>{})});if(heroVis&&hv[hi]){hv[hi].play().catch(()=>{});clearTimeout(ht);ht=setTimeout(()=>show(hi+1),10000)}}
+function backPause(){clearTimeout(ht);hv.forEach(vDrop);document.querySelectorAll("#grid video").forEach(vDrop);const l=$("livev");if(l){l.dataset.src=l.dataset.src||l.getAttribute("src");vDrop(l)}}
+function backResume(){const l=$("livev");if(l){l.dataset.src&&vNeed(l);liveRun&&liveRun()}gridVis.forEach(v=>{if(v.isConnected){vNeed(v);if(!RM)v.play().catch(()=>{})}});if(heroVis&&hv[hi]){window._heroT=performance.now();vNeed(hv[hi]);if(RM)return;hv[hi].play().catch(()=>{});clearTimeout(ht);ht=setTimeout(adv,10000)}}
 function wanted(){if(document.hidden||RM)return[];
  if(fsv.classList.contains("open"))return[];
  if(lb.classList.contains("open")){const a=dualOn?(same?[V[sel]]:[V.L,V.R]):[V.L];return [...a,rbg]}
  const a=[...gridVis].filter(v=>v.isConnected);if(heroVis&&hv[hi])a.push(hv[hi]);return a}
 function frameWatch(v){if(v._fw||!v.requestVideoFrameCallback)return;v._fw=1;const f=()=>{v._lastFrame=performance.now();v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}
 setInterval(()=>{const now=performance.now();
- if(!busyView()&&heroVis&&!RM&&!document.hidden&&hv[hi]&&now-(window._heroT||now)>16000)show(hi+1); /* rotation stalled: move on */
+ if(!busyView()&&heroVis&&!RM&&!document.hidden&&hv[hi]&&now-(window._heroT||now)>(hv[hi].readyState<3?44000:16000))show(hi+1); /* rotation stalled: move on */
  for(const v of wanted()){if(!v.getAttribute("src"))continue;frameWatch(v);
+  if(v.readyState<3&&v.networkState===2){v._st=0;v._dl=v._dl||now;if(now-v._dl<60000){if(v.paused)v.play().catch(()=>{});continue}v._dl=0}else v._dl=0; /* still downloading: starting it again would only make it slower */
   const vr=v.getBoundingClientRect(),seen=vr.width>20&&vr.bottom>0&&vr.top<innerHeight&&!(v===rbg&&room.classList.contains("rm"));
   if(seen&&!v.paused&&v.readyState>=2&&v._lastFrame&&now-v._lastFrame>3500&&now-(v._kick||0)>6000){v._kick=now;const t=v.currentTime;v.load();try{v.currentTime=t}catch(_){}v.play().catch(()=>{});continue}
   if(v.paused){v.play().catch(()=>{});v._st=0;continue}
