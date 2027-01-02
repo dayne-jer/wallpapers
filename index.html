@@ -8,6 +8,7 @@
 if(/\.github\.io$/.test(L.hostname)){if(window.chrome&&chrome.webview)return;const u=new URLSearchParams(L.search);
 let a=[];try{a=JSON.parse(G("dj-saved"))||[]}catch(_){}if(a.length)u.set("stars",a.slice(0,300).join(","));let l=G("dj-lang");if(l)u.set("lang",l);if(document.referrer)u.set("via",document.referrer.slice(0,200));
 L.replace("https://daynejer.com/wallpapers/"+(u.size?"?"+u:"")+L.hash);return}
+if(L.hostname==="www.daynejer.com"){L.replace("https://daynejer.com"+L.pathname+L.search+L.hash);return}
 const u=new URLSearchParams(L.search);if(!u.has("stars")&&!u.has("lang")&&!u.has("via"))return;
 try{const s=u.get("stars");if(s){let o=[];try{o=JSON.parse(G("dj-saved"))||[]}catch(_){}localStorage.setItem("dj-saved",JSON.stringify([...new Set([...o,...s.split(",").filter(x=>/^[\w-]{1,80}$/.test(x))])].slice(0,300)))}
 const l=u.get("lang");if(l&&/^[\w-]{2,8}$/.test(l)&&!G("dj-lang"))localStorage.setItem("dj-lang",l)}catch(_){}
@@ -19,7 +20,13 @@ if(u.get("via"))window.__via=u.get("via");["stars","lang","via"].forEach(k=>u.de
 <meta name="description" content="Free seamless anime live wallpapers for Wallpaper Engine, Lively, Mac and phones. Download the MP4 or subscribe on Steam Workshop.">
 <meta property="og:title" content="Dayne live wallpapers">
 <meta property="og:description" content="Free seamless anime live wallpapers. 10-second loops, credited to every artist.">
-<meta property="og:image" content="roxy-potion-shop.jpg">
+<meta property="og:image" content="https://daynejer.com/wallpapers/roxy-potion-shop.jpg">
+<meta property="og:url" content="https://daynejer.com/wallpapers/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://daynejer.com/wallpapers/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
