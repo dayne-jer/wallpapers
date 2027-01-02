@@ -1,7 +1,8 @@
 // First to the Egg, on the wallpaper site: (1) a pop-up after a download, (2) a tall ad on each side on wide PC screens,
 // (3) a card among the wallpapers, (4) a small bar at the bottom on phones. All in the visitor's language. Files: egg.js and egg-*.mp4 / egg-*.jpg.
+// (5) two ads beside an open wallpaper on wide PC screens, below the picture (egg-w, egg-q, egg-t .webp, egg-font.woff2).
 // To switch any of them off, change true to false here:
-const EGG={popup:true,sides:true,card:true,bar:true};
+const EGG={popup:true,sides:true,card:true,bar:true,wall:true};
 (()=>{
 const GAME='https://firsttotheegg.io',V=4,/* one higher whenever a trailer or card video changes, so nobody keeps an old copy */DAYS=14,KEY='eggpop',root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lang=()=>TXT[root.lang]?root.lang:'en',count=p=>{try{goatcounter.count({path:p,title:p,event:true})}catch{}};
@@ -52,7 +53,20 @@ const CSS=`.egp{position:fixed;inset:0;z-index:2147483000;display:flex;align-ite
 .egc .egk{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:99px;background:#b8f04a;color:#1c0a18;font-size:13px;font-weight:700;line-height:1.5}
 .egc .egt{display:flex;gap:12px;align-items:center;padding:12px 14px 14px 16px}.egc .egt>span{flex:1;min-width:0}.egc b{display:block;font-size:18px;line-height:1.25;color:#ffd35c}.egc i{display:block;margin-top:4px;font-style:normal;font-size:14px;line-height:1.45;color:#d9b9c6}
 .egc .egt>em{flex:none;max-width:42%;padding:9px 14px;border-radius:10px;background:#b8f04a;color:#1c0a18;font-style:normal;font-weight:700;font-size:15px;line-height:1.2;text-align:center}
-.egs a:focus-visible,.egb a:focus-visible,.egc:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}@media(hover:hover){.egc:hover{transform:translateY(-4px);box-shadow:0 18px 50px #0008,0 0 0 1px #b8f04a88}}`;
+.egs a:focus-visible,.egb a:focus-visible,.egc:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}@media(hover:hover){.egc:hover{transform:translateY(-4px);box-shadow:0 18px 50px #0008,0 0 0 1px #b8f04a88}}
+@font-face{font-family:EggPx;src:url(egg-font.woff2) format("woff2");font-display:swap}
+.egw{--m:calc((100vw - 984px) / 2);--w:min(430px,calc(var(--m) - 44px));position:fixed;top:0;width:var(--w);height:246px;z-index:3;border-radius:16px;overflow:hidden;background:#c65a4e;box-shadow:0 14px 46px #0009;display:none}
+.egw.l{left:calc((var(--m) - var(--w)) / 2)}.egw.r{right:calc((var(--m) - var(--w)) / 2)}.lb:not(.dual) .egw.fit{display:block}
+.egw a{position:absolute;inset:0;display:block;color:#fff3df!important;text-decoration:none!important}.egw.l a{background:url(egg-w.webp) center/cover}
+.egw.r a{background:url(egg-t.webp) center/cover;image-rendering:pixelated;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 24px}
+.egw .tx{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;flex:1}.egw strong{font-size:27px;line-height:1.14;font-weight:900;text-shadow:0 2px 0 #1c0a18;text-wrap:balance}
+.egw em{font-style:normal;font-weight:700;font-size:18.5px;line-height:1.28;text-shadow:0 1px 0 #1c0a18;text-wrap:balance}
+.egw i{font-style:normal;font-weight:900;font-size:20px;line-height:1.3;background:#b7f34a;color:#1c0a18;border-radius:9px;box-shadow:0 5px 0 #6f9a22;padding:10px 22px;margin:7px 0 5px;white-space:nowrap}.egw a:hover i{background:#cbff6b}
+.egw .ft{flex:none;font:400 74px/.72 EggPx,monospace;text-align:center;text-shadow:0 4px 0 #c8323c,0 8px 0 #1c0a18,4px 0 0 #1c0a18,-4px 0 0 #1c0a18,0 -4px 0 #1c0a18,4px 5px 0 #1c0a18,-4px 5px 0 #1c0a18}.egw .ft span{display:block;height:53px}
+@media(max-width:1879px){.egw.r a{padding:12px 18px;gap:8px}.egw strong{font-size:22px}.egw em{font-size:16px}.egw i{font-size:17px;padding:8px 16px}.egw .ft{font-size:54px;text-shadow:0 3px 0 #c8323c,0 6px 0 #1c0a18,3px 0 0 #1c0a18,-3px 0 0 #1c0a18,0 -3px 0 #1c0a18}.egw .ft span{height:40px}}
+@media(max-width:1719px){.egw.l a{background-image:url(egg-q.webp);background-position:center bottom}}
+@media(max-width:1619px){.egw.r a{padding:10px 14px}.egw strong{font-size:19px}.egw em{font-size:14.5px}.egw i{font-size:15.5px;padding:7px 13px}.egw .ft{font-size:42px}.egw .ft span{height:32px}:lang(vi) .egw strong{font-size:16.5px}:lang(vi) .egw em{font-size:13px}:lang(vi) .egw i{font-size:13px;padding:7px 10px;white-space:normal}}
+.egw a:focus-visible{outline:3px solid #8fd3ff;outline-offset:-3px}`;
 {const s=document.createElement('style');s.textContent=CSS;document.head.append(s)}
 const clip=(name,l)=>`<video muted loop playsinline preload="none" poster="egg-${name}-${l}.jpg?v=${V}" src="egg-${name}-${l}.mp4?v=${V}"></video>`;
 const run=(v,on)=>{if(on&&!still){v.muted=true;v.play().catch(()=>{})}else v.pause()};
@@ -90,4 +104,11 @@ if(EGG.card){const grid=document.getElementById('grid'),io=new IntersectionObser
   if(!made||l!==l0){made?.remove();if(made)io.unobserve(made.querySelector('video'));l0=l;const t=TXT[l];made=document.createElement('a');made.className='egc';made.href=GAME;made.target='_blank';made.rel='noopener';made.translate=false;made.dataset.egg='card';made.innerHTML=`<span class="egm">${clip('card',l)}<span class="egk">${MINE[l]}</span></span><span class="egt"><span><b>First to the Egg</b><i>${t[2]}</i></span><em>${t[3]}</em></span>`;made.addEventListener('click',()=>count('egg/card-play'));io.observe(made.querySelector('video'))}
   cards[3].after(made)};
  new MutationObserver(put).observe(grid,{childList:true});new MutationObserver(put).observe(root,{attributes:true,attributeFilter:['lang']});put()}
+// (5) beside an open wallpaper, like the two big ads in Dayne's picture. They start right below the picture, never on it, and stay on screen while scrolling
+if(EGG.wall&&!root.classList.contains('app')){const DL={"en": ["Your wallpaper is downloading", "Play my game while you wait?"], "es": ["Tu fondo se está descargando", "¿Juegas a mi juego mientras esperas?"], "pt": ["Seu papel de parede está baixando", "Que tal jogar meu jogo enquanto espera?"], "vi": ["Hình nền của bạn đang tải xuống", "Chơi thử trò chơi của mình trong lúc chờ nhé?"], "ja": ["壁紙をダウンロード中です", "待っている間に、私のゲームで遊びませんか？"], "zh-Hans": ["壁纸正在下载", "等待时要不要玩玩我做的游戏？"], "zh-Hant": ["桌布正在下載", "等待時要不要玩玩我做的遊戲？"], "ko": ["배경화면을 다운로드하는 중입니다", "기다리는 동안 제 게임을 해 보실래요?"]};
+ const lb=document.getElementById('lb'),rm=document.getElementById('room'),mk=c=>{const d=document.createElement('div');d.className='egw '+c;d.translate=false;d.dataset.egg='wallpaper';lb.append(d);d.addEventListener('click',e=>{if(e.target.closest('a'))count('egg/wallpaper-play')});return d},L=mk('l'),R=mk('r');let dl=false,due=0,was=false;
+ const fill=()=>{const l=lang(),t=TXT[l],w=dl?DL[l]:[t[1],TALL[l][1]],a=x=>`<a href="${GAME}" target="_blank" rel="noopener" ${x}`;L.innerHTML=a('tabindex="-1" aria-hidden="true"></a>');R.innerHTML=a('>')+`<span class="tx"><strong>${w[0]}</strong><em>${w[1]}</em><i>${t[3]}</i></span><span class="ft" aria-hidden="true"><span>First</span><span>to</span><span>the</span><span>Egg</span></span></a>`};
+ const place=()=>{due=0;const on=lb.classList.contains('open');if(on&&!was){dl=false;fill()}was=on;const fit=on&&innerWidth>=1520&&innerHeight>=480;for(const d of[L,R]){d.classList.toggle('fit',fit);if(fit)d.style.top=Math.round(Math.max(rm.getBoundingClientRect().bottom+17,innerHeight-22-246))+'px'}};
+ const soon=()=>{due||=requestAnimationFrame(place)};lb.addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);new MutationObserver(soon).observe(lb,{attributes:true,attributeFilter:['class']});new ResizeObserver(soon).observe(rm);new MutationObserver(fill).observe(root,{attributes:true,attributeFilter:['lang']});
+ document.addEventListener('click',e=>{if(e.isTrusted&&lb.contains(e.target)&&e.target.closest?.('a[download],#dlboth')){dl=true;fill()}},true);fill();place()}
 })();

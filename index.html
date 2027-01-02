@@ -167,6 +167,11 @@ h1{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0 0 10px;font-weight
 </div></section>
 
 <style>
+/* everything under the interactive picture sits in the middle, on every screen */
+.livel{display:flex;flex-direction:column;align-items:center}.livel .livebox{width:100%}.livel .livepick{justify-content:center}.livel .btns{justify-content:center}.livel .small{text-align:center}
+@media(max-width:900px){.livel{display:contents}.live .livel .livepick{justify-self:center}.live .livel .btns,.live .livel .small{justify-self:stretch}.live .livel .btns{display:flex;flex-wrap:wrap}.live .livel .btns .btn{flex:1 1 42%}.live .livel #livego2{flex-basis:100%}}
+</style>
+<style>
 #gallery{padding-block:clamp(48px,7vw,96px)}
 h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:0;font-weight:900}
 .sub{color:var(--mute);margin:8px 0 0;max-width:62ch}
