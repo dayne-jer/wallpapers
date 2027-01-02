@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* old address -> daynejer.com. Not inside the Windows app, which only talks to the old address. Stars, language and where the visitor came from travel along. */
+(()=>{const L=location,G=k=>{try{return localStorage.getItem(k)}catch(_){}};
+if(/\.github\.io$/.test(L.hostname)){if(window.chrome&&chrome.webview)return;const u=new URLSearchParams(L.search);
+let a=[];try{a=JSON.parse(G("dj-saved"))||[]}catch(_){}if(a.length)u.set("stars",a.slice(0,300).join(","));let l=G("dj-lang");if(l)u.set("lang",l);if(document.referrer)u.set("via",document.referrer.slice(0,200));
+L.replace("https://daynejer.com/wallpapers/"+(u.size?"?"+u:"")+L.hash);return}
+const u=new URLSearchParams(L.search);if(!u.has("stars")&&!u.has("lang")&&!u.has("via"))return;
+try{const s=u.get("stars");if(s){let o=[];try{o=JSON.parse(G("dj-saved"))||[]}catch(_){}localStorage.setItem("dj-saved",JSON.stringify([...new Set([...o,...s.split(",").filter(x=>/^[\w-]{1,80}$/.test(x))])].slice(0,300)))}
+const l=u.get("lang");if(l&&/^[\w-]{2,8}$/.test(l)&&!G("dj-lang"))localStorage.setItem("dj-lang",l)}catch(_){}
+if(u.get("via"))window.__via=u.get("via");["stars","lang","via"].forEach(k=>u.delete(k));history.replaceState(history.state,"",L.pathname+(u.size?"?"+u:"")+L.hash)})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dayne live wallpapers</title>
 <meta name="claude:search" content="A free download site for seamless looping anime live wallpapers. A full-screen hero cycles through the most liked loops with falling snow; a searchable, filterable gallery plays every preview with its like count; clicking one shows it on a Windows desktop mock-up with icons and taskbar, with a full-screen try-it view, similar wallpapers, download, Steam Workshop and artist links. Night-sky look with sakura pink accents, like a Wallpaper Engine store page.">
@@ -33,7 +44,7 @@ svg.i{width:18px;height:18px;fill:currentColor;flex:none}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script>window.goatcounter=window.goatcounter||{path:p=>p.replace(/([?&])saved=[^&#]*/,"$1").replace(/[?&]$/,"")}</script>
+<script>window.goatcounter=window.goatcounter||{referrer:()=>window.__via||document.referrer,path:p=>p.replace(/([?&])saved=[^&#]*/,"$1").replace(/[?&]$/,"")}</script>
 <script data-goatcounter="https://daynejer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -1539,7 +1550,7 @@ setInterval(()=>{const now=performance.now();
 $("reqf").addEventListener("submit",ev=>{ev.preventDefault();const v=$("reqin").value.trim().replace(/\s+/g," ");
  if(v.length<2){$("reqmsg").textContent="Type a character name first.";$("reqin").focus();return}
  gc("request/"+v.toLowerCase().slice(0,60));
- const t=`@DayneJer live wallpaper request: ${v} ✦ https://dayne-jer.github.io/wallpapers/`;
+ const t=`@DayneJer live wallpaper request: ${v} ✦ https://daynejer.com/wallpapers/`;
  window.open("https://x.com/intent/post?text="+encodeURIComponent(t),"_blank","noopener");
  $("reqmsg").textContent="Thanks! X opened in a new tab so you can send it.";$("reqin").value=""});
 /* ---------- app mode (inside the DayneJer Wallpapers Windows app) ---------- */
