@@ -1,7 +1,8 @@
 {
   // daynejer.com/wallpapers on Cloudflare. cf-build.sh copies the site into dist/wallpapers.
   "name": "daynejer",
+  "main": "cf-worker.js",
   "compatibility_date": "2026-12-01",
   "build": { "command": "bash cf-build.sh" },
-  "assets": { "directory": "./dist", "html_handling": "none", "not_found_handling": "none" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none" }
 }
