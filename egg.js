@@ -3,7 +3,7 @@
 // To switch any of them off, change true to false here:
 const EGG={popup:true,sides:true,card:true,bar:true};
 (()=>{
-const GAME='https://firsttotheegg.io',DAYS=14,KEY='eggpop',root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const GAME='https://firsttotheegg.io',V=3,/* one higher whenever a trailer or card video changes, so nobody keeps an old copy */DAYS=14,KEY='eggpop',root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lang=()=>TXT[root.lang]?root.lang:'en',count=p=>{try{goatcounter.count({path:p,title:p,event:true})}catch{}};
 const TXT={
 en:['Your download has started','I made a game too','1,000 sperm race to one egg. Type an answer nobody else will think of.','Play free','No thanks'],
@@ -54,14 +54,14 @@ const CSS=`.egp{position:fixed;inset:0;z-index:2147483000;display:flex;align-ite
 .egc .egt>em{flex:none;max-width:42%;padding:9px 14px;border-radius:10px;background:#b8f04a;color:#1c0a18;font-style:normal;font-weight:700;font-size:15px;line-height:1.2;text-align:center}
 .egs a:focus-visible,.egb a:focus-visible,.egc:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}@media(hover:hover){.egc:hover{transform:translateY(-4px);box-shadow:0 18px 50px #0008,0 0 0 1px #b8f04a88}}`;
 {const s=document.createElement('style');s.textContent=CSS;document.head.append(s)}
-const clip=(name,l)=>`<video muted loop playsinline preload="none" poster="egg-${name}-${l}.jpg" src="egg-${name}-${l}.mp4"></video>`;
+const clip=(name,l)=>`<video muted loop playsinline preload="none" poster="egg-${name}-${l}.jpg?v=${V}" src="egg-${name}-${l}.mp4?v=${V}"></video>`;
 const run=(v,on)=>{if(on&&!still){v.muted=true;v.play().catch(()=>{})}else v.pause()};
 const SND={en:'Sound',es:'Sonido',pt:'Som',vi:'Âm thanh',ja:'音声','zh-Hans':'声音','zh-Hant':'聲音',ko:'소리'},ICON=on=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="${on?'M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11':'m17 9.5 5 5m0-5-5 5'}"/></svg>`;
 const seen=()=>{try{return Date.now()-(+localStorage.getItem(KEY)||0)<DAYS*864e5}catch{return false}},mark=()=>{try{localStorage.setItem(KEY,Date.now())}catch{}};
 let open=null;
 self.eggPop=force=>{if(open||(!force&&seen()))return;if(!force)mark();
  const l=lang(),t=TXT[l],was=document.activeElement,d=document.createElement('div');
- d.className='egp';d.innerHTML=`<div class="egp-c" role="dialog" aria-modal="true" aria-labelledby="egp-h"><button class="egp-x" type="button" aria-label="${t[4]}">×</button><button class="egp-s" type="button" aria-pressed="false" aria-label="${SND[l]}">${ICON(0)}<span>${SND[l]}</span></button><div class="egp-v"><a href="${GAME}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><video muted loop playsinline autoplay poster="egg-trailer-${l}.jpg" src="egg-trailer-${l}.mp4"></video></a></div><div class="egp-t"><small>✓ ${t[0]}</small><h2 id="egp-h">${t[1]}</h2><p>${t[2]}</p><a class="egp-g" href="${GAME}" target="_blank" rel="noopener">${t[3]}</a><button class="egp-n" type="button">${t[4]}</button></div></div>`;
+ d.className='egp';d.innerHTML=`<div class="egp-c" role="dialog" aria-modal="true" aria-labelledby="egp-h"><button class="egp-x" type="button" aria-label="${t[4]}">×</button><button class="egp-s" type="button" aria-pressed="false" aria-label="${SND[l]}">${ICON(0)}<span>${SND[l]}</span></button><div class="egp-v"><a href="${GAME}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><video muted loop playsinline autoplay poster="egg-trailer-${l}.jpg?v=${V}" src="egg-trailer-${l}.mp4?v=${V}"></video></a></div><div class="egp-t"><small>✓ ${t[0]}</small><h2 id="egp-h">${t[1]}</h2><p>${t[2]}</p><a class="egp-g" href="${GAME}" target="_blank" rel="noopener">${t[3]}</a><button class="egp-n" type="button">${t[4]}</button></div></div>`;
  // the site translates its own text and counts its own links: leave this box alone
  d.translate=false;d.setAttribute('data-egg','popup');
  const close=()=>{d.remove();open=null;removeEventListener('keydown',key,true);was?.focus?.({preventScroll:true})};
