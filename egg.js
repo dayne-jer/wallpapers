@@ -3,7 +3,7 @@
 // To switch any of them off, change true to false here:
 const EGG={popup:true,sides:true,card:true,bar:true};
 (()=>{
-const GAME='https://firsttotheegg.io',V=3,/* one higher whenever a trailer or card video changes, so nobody keeps an old copy */DAYS=14,KEY='eggpop',root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const GAME='https://firsttotheegg.io',V=4,/* one higher whenever a trailer or card video changes, so nobody keeps an old copy */DAYS=14,KEY='eggpop',root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lang=()=>TXT[root.lang]?root.lang:'en',count=p=>{try{goatcounter.count({path:p,title:p,event:true})}catch{}};
 const TXT={
 en:['Your download has started','I made a game too','1,000 sperm race to one egg. Type an answer nobody else will think of.','Play free','No thanks'],
