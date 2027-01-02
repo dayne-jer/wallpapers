@@ -64,7 +64,8 @@ const CSS=`.egp{position:fixed;inset:0;z-index:2147483000;display:flex;align-ite
 .egw.big{transition:height .55s cubic-bezier(.2,.8,.25,1)}
 .egw.l{left:calc((var(--m) - var(--w)) / 2)}.egw.r{right:calc((var(--m) - var(--w)) / 2)}.lb:not(.dual) .egw.fit{display:block}
 .egw a{position:absolute;inset:0;display:block;color:#fff3df!important;text-decoration:none!important}
-.egw .sm,.egw .tl{position:absolute;inset:0;transition:opacity .3s}.egw .tl{opacity:0}.egw.big .tl{opacity:1}.egw.big .sm{opacity:0}
+/* one text goes before the other comes, so they are never on top of each other */
+.egw .sm,.egw .tl{position:absolute;inset:0;transition:opacity .22s .1s}.egw .tl{opacity:0;transition:opacity .1s}.egw.big .tl{opacity:1;transition:opacity .22s .1s}.egw.big .sm{opacity:0;transition:opacity .1s}
 .egw.l .sm{background:url(egg-w.webp) center bottom/cover}.egw .tl video{position:absolute;left:0;top:min(0px,calc(100cqh - 187cqw));width:100%;height:auto;aspect-ratio:1/3;display:block}
 .egw.r a{background:url(egg-t.webp) center top/100% auto;image-rendering:pixelated}
 .egw.r .sm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 24px}
